@@ -52,7 +52,8 @@ input[readonly]{background:#f9fafb;color:var(--sub)}
 .dd .it{padding:6px 10px;cursor:pointer;display:flex;justify-content:space-between;gap:8px}
 .dd .it:hover{background:#f3f6ff}.dd .it.off{color:#b4b9c2;cursor:not-allowed;background:#fafafa}
 .dd .it small{color:var(--sub)}
-.dd .empty{padding:10px;color:#6b7280}
+.dd .add{border-top:1px solid var(--line);color:var(--blue);font-weight:500;position:sticky;bottom:0;background:#fff}
+.dd .empty{padding:10px;color:#9ca3af}
 .opt{margin:8px 0 0;display:flex;gap:6px;align-items:center;color:#374151}
 /* 课酬预填 */
 .pay{border:1px solid var(--line);border-radius:4px;overflow:visible}
@@ -80,6 +81,11 @@ td input[type=number]{width:84px;height:28px}td select{height:28px;width:84px;pa
 .side ul{margin:0;padding-left:16px;color:#4b5563;font-size:12px}.side li{margin-bottom:6px}
 .foot{position:sticky;bottom:0;background:#fff;border-top:1px solid var(--line);padding:10px 24px;display:flex;align-items:center;justify-content:center;gap:12px;margin-top:0}
 .foot .l{position:absolute;left:24px;color:var(--sub);font-size:12px}
+.mask{position:fixed;inset:0;background:rgba(0,0,0,.4);display:none;align-items:center;justify-content:center;z-index:50}.mask.on{display:flex}
+.modal{background:#fff;border-radius:6px;width:420px;padding:20px 22px}
+.modal h4{margin:0 0 14px;font-size:15px}
+.modal .err{color:var(--red);font-size:12px;margin-top:4px;min-height:16px}
+.modal .ops{display:flex;justify-content:flex-end;gap:10px;margin-top:6px}
 .toast{position:fixed;left:50%;bottom:70px;transform:translateX(-50%);background:rgba(31,41,55,.9);color:#fff;padding:6px 14px;border-radius:4px;font-size:12px;opacity:0;transition:.25s;pointer-events:none;z-index:60}
 .toast.on{opacity:1}
 .note3{margin-top:10px;background:#f5f8ff;border:1px solid #d7e3ff;border-radius:4px;padding:8px 12px;color:#44558a;font-size:12px}
@@ -109,7 +115,7 @@ td input[type=number]{width:84px;height:28px}td select{height:28px;width:84px;pa
 <div class="main">
 
 <h3 class="sec">基本信息</h3>
-<div class="f"><label class="req">销售合同号（项目名称）</label>
+<div class="f"><label class="req">合同编号（项目名称）</label>
 <select><option>A-BC-QP1026-1268（【一体化咨询】平安科技AI领航计划B类管理者盘点2）</option></select></div>
 <div class="f"><label>负责人</label><select><option>张雅淇</option></select></div>
 <div class="row">
@@ -127,7 +133,7 @@ td input[type=number]{width:84px;height:28px}td select{height:28px;width:84px;pa
 <div class="row">
 <div class="f"><label class="req">培训方式</label>
 <select id="mode" onchange="onMode()"><option value="线下">线下</option><option value="线上">线上</option></select></div>
-<div class="f"><label class="req">培训城市</label><select id="city" onchange="onMode()"><option>广东 · 深圳</option><option>北京</option><option>上海</option></select></div>
+<div class="f"><label class="req">培训城市</label><select><option>广东 · 深圳</option><option>北京</option><option>上海</option></select></div>
 </div>
 
 <h3 class="sec">人员安排</h3>
@@ -136,22 +142,22 @@ td input[type=number]{width:84px;height:28px}td select{height:28px;width:84px;pa
 <div class="pbox"><div class="in" id="onsiteBox">
 <div class="chips" id="onsiteChips"></div>
 <input type="text" id="onsiteIn" placeholder="其他人，回车添加；注：若项目经理和其他人均未填写，则显示缺失">
-</div><label class="no"><input type="checkbox" id="onsiteNo">不需要</label></div>
+</div><label class="no"><input type="checkbox" id="onsiteNo" onchange="renderAll()">不需要</label></div>
 <label class="opt"><input type="checkbox">个别培训日使用不同现场安排</label></div>
 
-<div class="f"><label>讲师 <em class="hint">（从讲师系统统一人员库选择合作身份）</em></label>
+<div class="f"><label>讲师 <em class="hint">（从讲师运营系统选择，选中即绑定人员ID）</em></label>
 <div class="pbox"><div class="in" id="lecBox">
 <div class="chips" id="lecChips"></div>
 <input type="text" id="lecIn" placeholder="搜索讲师姓名后选择；不填写则显示缺讲师" autocomplete="off">
 <div class="dd" id="lecDd"></div>
-</div><label class="no"><input type="checkbox" id="lecNo" onchange="renderAll();saved()">不需要</label></div></div>
+</div><label class="no"><input type="checkbox" id="lecNo" onchange="renderAll()">不需要</label></div></div>
 
-<div class="f"><label>助教/班主任 <em class="hint">（从同一人员库选择合作身份，无需先开通账户）</em></label>
+<div class="f"><label>助教/班主任 <em class="hint">（选择已有助教账户；没有可直接新增）</em></label>
 <div class="pbox"><div class="in" id="astBox">
 <div class="chips" id="astChips"></div>
 <input type="text" id="astIn" placeholder="搜索助教姓名后选择，可添加多人；不填写则显示缺助教" autocomplete="off">
 <div class="dd" id="astDd"></div>
-</div><label class="no"><input type="checkbox" id="astNo" onchange="renderAll();saved()">不需要</label></div></div>
+</div><label class="no"><input type="checkbox" id="astNo" onchange="renderAll()">不需要</label></div></div>
 
 
 <h3 class="sec">备注</h3>
@@ -166,14 +172,14 @@ td input[type=number]{width:84px;height:28px}td select{height:28px;width:84px;pa
 <h4>录入与权限规则</h4>
 <ul>
 <li>编辑时修改自动保存；讲师、助教、现场均非必填，留空只标记为「缺」，不阻断保存。</li>
-<li>讲师、助教/班主任均从讲师系统统一人员库选择，不在排期另建档；找不到人或资料缺项请到讲师系统维护。</li>
-<li>同一人既是个人讲师又是机构讲师时，按<b>两个人、两个账号</b>处理，手机号必须不同（姓名、收款账户允许相同）；所选身份随排期带入执行单。实际授课/服务人显示化名，收款主体为本人真实姓名或所属机构，不允许第三人代收。</li>
-<li>一个排期对应一张执行单。排期可以不填师资；执行单可据实补选、更换人员和更正日期。</li>
-<li>同一师资同一时段重复占用仅提醒，不拦截排期；发起课酬审批时校验。</li>
+<li>讲师只能从讲师运营系统选择；助教选已有账户，或在弹窗中直接新增（姓名必填，手机号可后补）。</li>
+<li>助教/班主任统一按助教账户处理，选定后可带入执行单。</li>
+<li>一个排期只能生成一张执行单；一个排期有多位讲师分日授课时全部带入同一张执行单，项目经理在执行单手动移除未参与的人员。</li>
+<li>同一师资同一时段重复占用仅提醒，不拦截；账单阶段才强校验。</li>
 <li>选择线上时，现场安排自动按「不需要」处理。</li>
 <li>培训日期支持按区间批量添加，并合并显示；超过 14 天自动折叠。</li>
 <li>排期不填写课酬与授课例外；课酬在执行单页填写并确认。</li>
-<li>缺少手机号等资料不影响排期，发起课酬审批前在讲师系统补齐。讲师、助教及机构都须签年度协议（机构由对接人签），未签只拦截提现。</li>
+<li>缺少手机号不影响排期；发起结算申请前需补充。</li>
 </ul></div>
 </div>
 </div>
@@ -182,35 +188,31 @@ td input[type=number]{width:84px;height:28px}td select{height:28px;width:84px;pa
 <button class="btn" onclick="toast('返回上一页')">返 回</button>
 <button class="btn danger" onclick="toast('演示：删除排期')">删除排期</button></div>
 
+<div class="mask" id="mask"><div class="modal">
+<h4>新增助教</h4>
+<div class="f"><label class="req">助教姓名</label><input type="text" id="nName" maxlength="20" placeholder="请输入姓名"></div>
+<div class="f"><label>手机号 <em class="hint">（可后补；缺失不影响排期，发起结算申请前需补充）</em></label><input type="text" id="nPhone" maxlength="11" placeholder="请输入11位手机号"></div>
+<div class="err" id="nErr"></div>
+<div class="ops"><button class="btn" onclick="closeModal()">取消</button><button class="btn pri" onclick="saveAssistant()">确定并选择</button></div>
+</div></div>
 <div class="toast" id="toast"></div>
 
 <script>
 /* ===== 模拟数据 ===== */
-/* 两页面使用同一人员库演示口径；id 是合作身份，personId 是实际人员。 */
-const PEOPLE=[
-  {id:'L001',personId:'L001',role:'lec',name:'肖婷',phone:'13611110001'},
-  {id:'L002',personId:'L002',role:'lec',name:'马宇峰',phone:'13611110002'},
-  {id:'L003',personId:'L003',role:'lec',name:'王磊',phone:'13611110003'},
-  {id:'L004',personId:'L004',role:'lec',name:'李娜',phone:''},
-  {id:'L005',personId:'L005',role:'lec',name:'周明',phone:'13611110005'},
-  {id:'L005-ORG',personId:'L005-ORG',role:'lec',name:'周明',phone:'13611110015',org:'北京云课堂教育科技有限公司'},
-  {id:'A001',personId:'A001',role:'ast',name:'刘洋',phone:'13800001111'},
-  {id:'A002',personId:'A002',role:'ast',name:'陈静',phone:'13900002222'},
-  {id:'A003',personId:'A003',role:'ast',name:'赵敏',phone:''}
-];
-const identity=p=>p.org?'机构 · '+p.org:'个人 · '+p.name;
-const esc=x=>String(x??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[ch]);
+const LECTURERS=[{id:'L001',name:'肖婷',phone:'13611110001'},{id:'L002',name:'马宇峰',phone:'13611110002'},{id:'L003',name:'王磊',phone:'13611110003'},{id:'L004',name:'李娜',phone:''},{id:'L005',name:'周明',phone:'13611110005'}];
+let ASSISTANTS=[{id:'A001',name:'刘洋',phone:'13800001111'},{id:'A002',name:'陈静',phone:'13900002222'},{id:'A003',name:'赵敏',phone:''}];
 /* 其他项目已有排期：人员ID -> [{date,slot,project}] */
 const OCCUPY={L001:[{date:'2026-11-10',slot:'上午',project:'华为云训练营'}],L002:[{date:'2026-11-24',slot:'全天',project:'中国银行数字化培训'}],A001:[{date:'2026-11-11',slot:'下午',project:'腾讯管理班'}]};
 
 /* ===== 状态 ===== */
 const S={dates:['2026-11-09','2026-11-10','2026-11-11','2026-11-12','2026-11-23','2026-11-24','2026-11-25'],
- onsite:['张雅淇'],onsiteNo:false,lec:PEOPLE.filter(p=>['L001','L002'].includes(p.id)),ast:[]};
+ onsite:['张雅淇'],lec:[LECTURERS[0],LECTURERS[1]],ast:[],pay:{}};
 const $=id=>document.getElementById(id);
 const wd=['日','一','二','三','四','五','六'];
 function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('on'),1400)}
 function saved(){toast('已自动保存')}
 
+function persons(){return [...S.lec.map(p=>({...p,role:'讲师'})),...S.ast.map(p=>({...p,role:'助教'}))]}
 function slotsOf(s){return s==='全天'?['上午','下午']:[s]}
 /* ===== 日期工具 ===== */
 function pd(x){return new Date(x+'T00:00:00')}
@@ -251,22 +253,17 @@ function runsIn(sub){
 function runLabel(r){return r.length===1?r[0].slice(5):r[0].slice(5)+'~'+r[r.length-1].slice(5)}
 function activePersons(){return (($('lecNo').checked)?[]:S.lec.map(p=>({...p,role:'讲师'}))).concat($('astNo').checked?[]:S.ast.map(p=>({...p,role:'助教'})))}
 function conflicts(){
-  const out=[],byPerson=new Map();
+  const out=[];
   activePersons().forEach(p=>{
-    if(!byPerson.has(p.personId))byPerson.set(p.personId,[]);
-    byPerson.get(p.personId).push(p);
-    const occ=OCCUPY[p.personId]||[],g={};
+    const occ=OCCUPY[p.id]||[],m={},g={};S.dates.forEach(d=>{m[d]=['上午','下午']});
     S.dates.forEach(d=>occ.filter(o=>o.date===d).forEach(o=>{
-      if(slotsOf(o.slot).some(s=>['上午','下午'].includes(s))){const k=o.project+'|'+o.slot;(g[k]=g[k]||{o,ds:[]}).ds.push(d)}
+      if(m[d].some(s=>slotsOf(o.slot).includes(s))){const k=o.project+'|'+o.slot;(g[k]=g[k]||{o,ds:[]}).ds.push(d)}
     }));
-    Object.values(g).forEach(x=>out.push(`${p.name}（${p.role} / ${identity(p)}）${runsIn(x.ds).map(runLabel).join('、')} ${x.o.slot}已在「${x.o.project}」有排期，仅提醒，不拦截`));
+    Object.values(g).forEach(x=>out.push(`${p.name}（${p.role}）${runsIn(x.ds).map(runLabel).join('、')} ${x.o.slot}已在「${x.o.project}」有排期，仅提醒，不拦截`));
   });
-  if(S.dates.length)for(const people of byPerson.values()){
-    if(people.length>1)out.push(`${people[0].name} 以不同合作身份出现在相同排期日期，仅提醒，请在执行单核对实际日期和收款主体`);
-  }
   return out;
 }
-let datesOpen=false;const segOpen=new Set();
+let warnsOpen=false,datesOpen=false;const segOpen=new Set();
 /* ===== 培训日期 ===== */
 function addDate(){
   const f=$('dateFrom').value,t=$('dateTo').value;
@@ -307,43 +304,44 @@ function renderDates(){
 function onMode(){renderAll();saved()}
 
 /* ===== 渲染 ===== */
-function phoneTag(p){return p.phone?`<small style="opacity:.7">${p.phone}</small>`:'<span class="tag o" title="请在讲师系统补齐">手机号待补充</span>'}
-function identityChip(p){return `${p.name} <small>${identity(p)}</small> ${phoneTag(p)}`}
+function phoneTag(p){return p.phone?`<small style="opacity:.7">${p.phone}</small>`:'<span class="tag o">手机号待补充</span>'}
 function chip(label,onx,cls=''){return `<span class="chip ${cls}">${label}<i onclick="${onx}">✕</i></span>`}
 function renderAll(){
   const online=$('mode').value==='线上';
   renderDates();
-  const oNo=$('onsiteNo');oNo.checked=S.onsiteNo||online;oNo.disabled=online;
+  const oNo=$('onsiteNo');oNo.checked=oNo.checked||online;oNo.disabled=online;
   $('onsiteBox').classList.toggle('dis',oNo.checked);
-  $('onsiteChips').innerHTML=S.onsite.map((n,i)=>chip(esc(n),`delOnsite(${i})`,'p')).join('');
+  $('onsiteChips').innerHTML=S.onsite.map((n,i)=>chip(n,`delOnsite(${i})`,'p')).join('');
   $('lecBox').classList.toggle('dis',$('lecNo').checked);
   $('astBox').classList.toggle('dis',$('astNo').checked);
-  $('lecChips').innerHTML=S.lec.map(p=>chip(identityChip(p),`delLec('${p.id}')`)).join('');
-  $('astChips').innerHTML=S.ast.map(p=>chip(identityChip(p),`delAst('${p.id}')`)).join('');
-  renderSide();
+  $('lecChips').innerHTML=S.lec.map(p=>chip(p.name+' '+phoneTag(p),`delLec('${p.id}')`)).join('');
+  $('astChips').innerHTML=S.ast.map(p=>chip(p.name+' '+phoneTag(p)+(p.isNew?' <span class="tag g">新增</span>':''),`delAst('${p.id}')`)).join('');
+  renderPay();renderSide();
 }
+function renderPay(){}
 function renderSide(){
-  const personLabel=p=>`${p.name}（${p.org?'机构 · '+p.org:'个人合作'}）`;
-  const lec=$('lecNo').checked?'不需要':(S.lec.length?S.lec.map(personLabel).join('、'):'缺');
-  const ast=$('astNo').checked?'不需要':(S.ast.length?S.ast.map(personLabel).join('、'):'缺');
-  const on=$('onsiteNo').checked?'不需要':(S.onsite.length?S.onsite.map(esc).join('、'):'缺');
+  const online=$('mode').value==='线上';
+  const lec=$('lecNo').checked?'不需要':(S.lec.length?S.lec.map(p=>p.name).join('、'):'缺');
+  const ast=$('astNo').checked?'不需要':(S.ast.length?S.ast.map(p=>p.name).join('、'):'缺');
+  const on=$('onsiteNo').checked?'不需要':(S.onsite.length?S.onsite.join('、'):'缺');
   const miss=[];if(lec==='缺')miss.push('缺讲师');if(ast==='缺')miss.push('缺助教');if(on==='缺')miss.push('缺现场');
+  const dt=S.dates.map(d=>d.slice(5)).join('、')||'—';
   $('sumCard').innerHTML=`<span class="badge">金融制造组</span>
   <div style="margin:8px 0 6px"><b>线下面试</b><div class="hint">平安科技</div></div>
-  <div class="kv"><span>销售合同号</span><span>A-BC-QP1026-1268（【一体化咨询】平安科技AI领航计划B类管理者盘点2）</span></div>
+  <div class="kv"><span>合同编号</span><span>A-BC-QP1026-1268（【一体化咨询】平安科技AI领航计划B类管理者盘点2）</span></div>
   <div class="kv"><span>负责人</span><span>张雅淇</span></div>
   <div class="kv"><span>培训日期</span><span>${segText()}</span></div>
-  <div class="kv"><span>方式地点</span><span>${$('mode').value==='线上'?'线上':`线下 · ${$('city').value}`}</span></div>
+  <div class="kv"><span>方式地点</span><span>${$('mode').value} · 深圳</span></div>
   <div class="kv"><span>讲师</span><span>${lec}</span></div>
   <div class="kv"><span>助教/班主任</span><span>${ast}</span></div>
   <div class="kv"><span>现场安排</span><span>${on}</span></div>
   <div style="margin-top:8px">${miss.map(m=>`<span class="tag o" style="margin-right:6px">${m}</span>`).join('')}</div>`;
-  const nl=$('lecNo').checked?0:S.lec.length,na=$('astNo').checked?0:S.ast.length,w=conflicts();
+  const nl=$('lecNo').checked?0:S.lec.length,na=$('astNo').checked?0:S.ast.length,w=conflicts().length;
   $('paySumCard').innerHTML=`<h4>人员摘要</h4>
   <div class="kv"><span>讲师</span><span>${nl} 人</span></div>
   <div class="kv"><span>助教/班主任</span><span>${na} 人</span></div>
   <div class="kv"><span>课酬</span><span>不在排期填写，添加执行单时带入人员后填写</span></div>
-  <div class="kv"><span>重复占用</span><span>${w.length?`<span class="tag o">${w.length} 处提醒</span><ul>${w.map(m=>`<li>${m}</li>`).join('')}</ul>`:'无'}</span></div>`;
+  <div class="kv"><span>重复占用</span><span>${w?`<span class="tag o">${w} 处提醒</span>`:'无'}</span></div>`;
 }
 /* 人员选择 */
 function delLec(id){S.lec=S.lec.filter(p=>p.id!==id);renderAll();saved()}
@@ -352,23 +350,23 @@ function delOnsite(i){S.onsite.splice(i,1);renderAll();saved()}
 $('onsiteIn').addEventListener('keydown',e=>{
   if(e.key==='Enter'&&e.target.value.trim()){S.onsite.push(e.target.value.trim());e.target.value='';renderAll();saved()}
 });
-$('onsiteNo').addEventListener('change',e=>{S.onsiteNo=e.target.checked;renderAll();saved()});
 function ddList(kind){
   const input=$(kind==='lec'?'lecIn':'astIn'),dd=$(kind==='lec'?'lecDd':'astDd');
   const q=input.value.trim();
-  const chosen=S[kind].map(p=>p.id);
-  const list=PEOPLE.filter(p=>p.role===kind&&(!q||[p.name,p.phone,p.org].some(v=>v?.includes(q))));
+  const src=kind==='lec'?LECTURERS:ASSISTANTS;
+  const chosen=(kind==='lec'?S.lec:S.ast).map(p=>p.id);
+  const list=src.filter(p=>!q||p.name.includes(q));
   let h=list.map(p=>{
     const off=chosen.includes(p.id);
-    const meta=identity(p)+' · '+(p.phone||'手机号待补充');
+    const meta=p.phone||'手机号待补充';
     return `<div class="it ${off?'off':''}" ${off?'':`onclick="pick('${kind}','${p.id}')"`}><span>${p.name}${off?'（已选）':''}</span><small>${meta}</small></div>`}).join('');
-  if(!list.length)h='<div class="empty">统一人员库中未找到匹配人员，请到讲师系统维护档案。</div>';
+  if(!list.length)h=`<div class="empty">${kind==='lec'?'讲师运营系统中未找到该讲师':'未找到该助教'}</div>`;
+  if(kind==='ast')h+=`<div class="it add" onclick="openModal()">＋ 新增助教${q?'「'+q+'」':''}</div>`;
   dd.innerHTML=h;dd.classList.add('on');
 }
 function pick(kind,id){
-  const p=PEOPLE.find(p=>p.role===kind&&p.id===id);
-  if(!p||$(`${kind}No`).checked||S[kind].some(x=>x.id===id))return;
-  S[kind].push(p);$(`${kind}In`).value='';
+  if(kind==='lec'){S.lec.push(LECTURERS.find(p=>p.id===id));$('lecIn').value=''}
+  else{S.ast.push(ASSISTANTS.find(p=>p.id===id));$('astIn').value=''}
   closeDd();renderAll();saved();
 }
 function closeDd(){document.querySelectorAll('.dd').forEach(d=>d.classList.remove('on'))}
@@ -381,6 +379,23 @@ function closeDd(){document.querySelectorAll('.dd').forEach(d=>d.classList.remov
 });
 document.addEventListener('click',()=>{closeDd()});
 
+/* 新增助教弹窗 */
+function openModal(){
+  closeDd();$('nName').value=$('astIn').value.trim();$('nPhone').value='';$('nErr').textContent='';
+  $('mask').classList.add('on');setTimeout(()=>$('nName').focus(),0);
+}
+function closeModal(){$('mask').classList.remove('on')}
+function saveAssistant(){
+  const name=$('nName').value.trim(),phone=$('nPhone').value.trim(),err=$('nErr');
+  if(!name){err.textContent='请填写助教姓名';return}
+  if(phone){
+    if(!/^1\d{10}$/.test(phone)){err.textContent='手机号格式不正确';return}
+    if(ASSISTANTS.some(a=>a.phone===phone)){err.textContent='该手机号已被其他人员占用';return}
+  }
+  const a={id:'A'+String(ASSISTANTS.length+1).padStart(3,'0'),name,phone,isNew:true};
+  ASSISTANTS.push(a);S.ast.push(a);$('astIn').value='';
+  closeModal();renderAll();toast('已新增助教并选择：'+name);
+}
 renderAll();
 </script>
 <script src="./返回目录.js" data-style="top:3px;left:50%;transform:translateX(-50%)"></script>

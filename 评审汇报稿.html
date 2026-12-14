@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>讲师 / 助教课酬自助提现方案 · 业务评审汇报稿 V3.0</title>
+<style>
+:root{
+  --bg:#f3f5fa; --ink:#1f2329; --sub:#5a626d; --mute:#8a9099; --line:#e3e6ea;
+  --blue:#1664ff; --blue-bg:#eaf1ff; --org:#ff8800; --org-bg:#fff4e5; --grn:#00a870; --grn-bg:#e7f7f0;
+  --pur:#7c4dff; --pur-bg:#f0eaff; --pink:#d6409f; --pink-bg:#fdecf6; --cy:#0f8fb0; --cy-bg:#e3f5fa;
+  --gray:#8a9099; --gray-bg:#f1f2f4; --red:#e34d59; --red-bg:#fde8ea;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#0f1319;overflow:hidden;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;-webkit-font-smoothing:antialiased;color:var(--ink)}
+#stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:center center;background:var(--bg);overflow:hidden;box-shadow:0 20px 80px rgba(0,0,0,.45)}
+.slide{position:absolute;inset:0;padding:0;opacity:0;visibility:hidden;transition:opacity .35s ease}
+.slide.on{opacity:1;visibility:visible}
+
+/* 通用页眉页脚 */
+.hd{position:absolute;left:72px;top:46px;right:72px;display:flex;align-items:flex-end;justify-content:space-between;gap:40px}
+.hd h2{margin:0;font-size:44px;letter-spacing:-.5px;line-height:1.15;position:relative;padding-left:22px}
+.hd h2::before{content:"";position:absolute;left:0;top:6px;bottom:6px;width:8px;border-radius:4px;background:var(--blue)}
+.hd p{margin:0;font-size:22px;color:var(--sub);line-height:1.5;text-align:right;max-width:880px}
+.ft{position:absolute;left:72px;right:72px;bottom:26px;display:flex;justify-content:space-between;font-size:15px;color:var(--mute)}
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:0 8px 28px rgba(31,35,41,.06)}
+.tag{white-space:nowrap;display:inline-block;font-size:16px;font-weight:700;padding:2px 12px;border-radius:999px;vertical-align:2px}
+.tag.red{background:var(--red-bg);color:#c0313d} .tag.blue{background:var(--blue-bg);color:#1650c9} .tag.org{background:var(--org-bg);color:#b45f00} .tag.grn{background:var(--grn-bg);color:#07805a} .tag.pur{background:var(--pur-bg);color:#5b34c4} .tag.pink{background:var(--pink-bg);color:#b02c7e}
+
+/* 封面 */
+.cover{background:linear-gradient(135deg,#0d2a6b 0%,#1664ff 55%,#4f8dff 100%);color:#fff}
+.cover .box{position:absolute;left:140px;top:260px;width:1300px}
+.cover .kicker{font-size:26px;letter-spacing:6px;opacity:.85;margin-bottom:28px}
+.cover h1{margin:0;font-size:92px;line-height:1.18;letter-spacing:-1px;font-weight:800}
+.cover .sub{margin-top:40px;font-size:34px;opacity:.92}
+.cover .meta{position:absolute;left:140px;bottom:110px;display:flex;gap:48px;font-size:22px;opacity:.85}
+.cover .deco{position:absolute;right:-120px;top:-120px;width:760px;height:760px;border-radius:50%;background:rgba(255,255,255,.08)}
+.cover .deco2{position:absolute;right:160px;bottom:-260px;width:620px;height:620px;border-radius:50%;background:rgba(255,255,255,.06)}
+
+/* 痛点页 */
+.pain{position:absolute;left:72px;top:170px;width:1080px;display:grid;gap:22px}
+.pain .it{display:flex;align-items:flex-start;gap:24px;padding:30px 34px}
+.pain .it i{flex:none;width:52px;height:52px;border-radius:14px;background:var(--red-bg);color:#c0313d;font-style:normal;font-weight:800;font-size:26px;display:grid;place-items:center}
+.pain .it b{display:block;font-size:29px;margin-bottom:6px}
+.pain .it span{font-size:23px;color:var(--sub);line-height:1.55}
+.solve{position:absolute;left:1190px;top:170px;right:72px;bottom:100px;padding:36px 40px;display:flex;flex-direction:column;gap:22px;background:linear-gradient(160deg,#fff,#f2f7ff)}
+.solve h3{margin:0 0 4px;font-size:30px;color:var(--blue)}
+.solve .p{display:flex;gap:16px;align-items:flex-start;font-size:22px;line-height:1.5}
+.solve .p b{display:block;font-size:24px}
+.solve .p i{flex:none;width:12px;height:12px;border-radius:50%;background:var(--blue);margin-top:11px}
+.solve .big{margin-top:auto;padding:22px 26px;border-radius:14px;background:var(--blue);color:#fff;font-size:26px;line-height:1.5;font-weight:700}
+.solve .big small{display:block;font-size:19px;font-weight:400;opacity:.9;margin-top:4px}
+
+/* 范围页 */
+.scope{position:absolute;left:72px;right:72px;top:176px;bottom:100px;display:grid;grid-template-columns:1fr 1fr;gap:36px}
+.scope .col{padding:34px 40px}
+.scope h3{margin:0 0 30px;font-size:40px;display:flex;align-items:center;gap:14px}
+.scope h3 em{font-style:normal;font-size:18px;padding:3px 14px;border-radius:999px}
+.scope ul{margin:0;padding:0;list-style:none;display:grid;gap:26px}
+.scope li{font-size:29px;line-height:1.5;padding-left:54px;position:relative}
+.scope li::before{position:absolute;left:0;top:4px;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-size:18px;font-weight:800;color:#fff}
+.scope .yes li::before{content:"✓";background:var(--grn)}
+.scope .no li::before{content:"✕";background:var(--mute)}
+.scope li small{display:block;font-size:22px;color:var(--sub)}
+
+/* 总览页 */
+.ov{position:absolute;left:72px;right:72px;top:176px;display:grid;grid-template-columns:1fr 54px 1.15fr 54px 1.15fr 54px 1.15fr;align-items:stretch;height:620px}
+.ov .arr{display:grid;place-items:center;font-size:44px;color:#b3bac5}
+.ov .st{padding:28px 28px 24px;display:flex;flex-direction:column;gap:12px;border-top:8px solid var(--c)}
+.ov .st .k{font-size:20px;font-weight:700;color:var(--c)}
+.ov .st h3{margin:0;font-size:36px}
+.ov .st .who{font-size:21px;color:var(--sub);margin-bottom:2px}
+.ov .st ul{margin:0;padding:0;list-style:none;display:grid;gap:9px}
+.ov .st li{font-size:23px;line-height:1.45;padding-left:20px;position:relative}
+.ov .st li::before{content:"";position:absolute;left:2px;top:.62em;width:8px;height:8px;border-radius:50%;background:var(--c)}
+.ov .st .res{margin-top:auto;padding:14px 18px;border-radius:10px;background:color-mix(in srgb,var(--c) 10%,#fff);font-size:20px;line-height:1.5;color:#2c333b}
+.pr{position:absolute;left:72px;right:72px;top:824px;display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.pr div{padding:18px 22px;font-size:21px;line-height:1.45;color:var(--sub)}
+.pr b{display:block;font-size:23px;color:var(--ink);margin-bottom:4px}
+
+/* 泳道图 */
+.slot{position:absolute;left:60px;top:132px;width:1800px;height:900px}
+.lanebg{position:absolute;top:0;bottom:0;border-radius:10px;opacity:.55}
+.lh{position:absolute;top:0;height:52px;padding-top:2px;border-bottom:4px solid var(--c);color:var(--c)}
+.lh b{display:block;font-size:17.5px;line-height:1.3}
+.lh small{display:block;font-size:12.5px;color:var(--mute);line-height:1.3}
+.phs{position:absolute;left:0;width:82px;border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:4px;transition:opacity .4s}
+.phs b{font-size:21px;line-height:1.3}
+.phs small{font-size:12.5px;opacity:.85;line-height:1.35}
+.n{position:absolute;width:225px;height:64px;padding:7px 10px 6px 15px;border:2px solid var(--c);border-radius:10px;background:#fff;box-shadow:0 3px 8px rgba(31,35,41,.09);transition:opacity .4s,filter .4s;z-index:3}
+.n::before{content:"";position:absolute;left:0;top:7px;bottom:7px;width:4px;border-radius:0 3px 3px 0;background:var(--c)}
+.n b{display:block;font-size:18px;line-height:1.3;white-space:nowrap}
+.n span{display:block;font-size:13.5px;line-height:1.35;color:var(--sub);white-space:nowrap}
+.n .no{position:absolute;left:-11px;top:-11px;width:24px;height:24px;border-radius:50%;background:var(--c);color:#fff;font-size:13px;font-weight:800;display:grid;place-items:center;box-shadow:0 0 0 3px var(--bg)}
+.n.key{border-width:3px;box-shadow:0 0 0 4px color-mix(in srgb,var(--c) 15%,transparent),0 3px 8px rgba(31,35,41,.09)}
+.n.cfg{border-style:dashed;background:#fbfdfe;box-shadow:none}
+.n.warn{background:#fffafa}.n.warn b{color:#c0313d}
+.n.sys{background:#fafbfc}
+.n .q{position:absolute;right:8px;top:-13px;background:var(--red);color:#fff;font-size:13px;font-weight:700;padding:1px 9px;border-radius:999px;box-shadow:0 0 0 3px var(--bg);animation:pulse 1.8s infinite}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
+.dim{opacity:.2;filter:grayscale(.7)}
+.dim .q{animation:none}
+svg.eg{position:absolute;left:0;top:0;z-index:2;pointer-events:none;overflow:visible}
+svg.eg path{fill:none;stroke-width:2.2;stroke-linejoin:round;transition:opacity .4s}
+svg.eg text{font-size:14px;font-weight:700;fill:#59616d;paint-order:stroke;stroke:#f3f5fa;stroke-width:5px;stroke-linejoin:round;transition:opacity .4s}
+.rv{position:absolute;z-index:6;padding:20px 26px 18px;border-radius:16px;background:#fff;border:2px solid var(--c);box-shadow:0 14px 40px rgba(31,35,41,.16);animation:rise .5s ease both}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.rv h4{margin:0 0 10px;font-size:24px;color:var(--c);display:flex;align-items:center;gap:10px}
+.rv ul{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+.rv li{font-size:20px;line-height:1.42;padding-left:20px;position:relative}
+.rv li::before{content:"";position:absolute;left:2px;top:.62em;width:8px;height:8px;border-radius:50%;background:var(--c)}
+.rv li .q2{display:inline-block;margin-left:6px;background:var(--red);color:#fff;font-size:13px;font-weight:700;padding:0 8px;border-radius:999px;vertical-align:2px}
+.lg{position:absolute;left:520px;bottom:22px;z-index:9;display:flex;gap:22px;font-size:16px;color:var(--sub);align-items:center}
+.lg i{display:inline-block;width:30px;border-top:3px solid var(--gray);vertical-align:middle;margin-right:8px}
+.lg i.g{border-color:var(--grn)} .lg i.r{border-color:var(--red);border-top-style:dashed}
+.lg em{display:inline-block;background:var(--red);color:#fff;font-style:normal;font-size:13px;font-weight:700;padding:0 9px;border-radius:999px;margin-right:6px}
+
+/* 档案页 */
+.arch{position:absolute;left:72px;top:176px;width:1100px;padding:30px 34px}
+.arch h3{margin:0 0 16px;font-size:28px;display:flex;align-items:center;gap:12px}
+.arch table{width:100%;border-collapse:collapse;font-size:24px}
+.arch th{text-align:left;font-size:17px;color:var(--mute);font-weight:600;padding:6px 10px;border-bottom:2px solid var(--line)}
+.arch td{padding:20px 10px;border-bottom:1px solid var(--line);vertical-align:top;line-height:1.5}
+.arch td:first-child{width:100px;font-weight:800;font-size:27px}
+.arch td small{display:block;color:var(--sub);font-size:19px;margin-top:4px}
+.arch2{position:absolute;left:1204px;right:72px;top:176px;display:grid;gap:20px}
+.arch2 .b{padding:24px 28px}
+.arch2 h4{margin:0 0 10px;font-size:25px}
+.arch2 ul{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+.arch2 li{font-size:20.5px;line-height:1.45;padding-left:18px;position:relative;color:#2c333b}
+.arch2 li::before{content:"";position:absolute;left:1px;top:.62em;width:7px;height:7px;border-radius:50%;background:var(--c,var(--blue))}
+.chk{position:absolute;left:72px;top:760px;width:1100px;padding:24px 34px;background:#fffafa;border-color:#ffd0d4}
+.chk h4{margin:0 0 12px;font-size:25px;color:#c0313d}
+.chk .row{display:flex;gap:14px;align-items:center;font-size:20px;flex-wrap:wrap;line-height:1.7}
+.chk .row span.p{padding:4px 14px;border-radius:10px;background:#fff;border:1.5px solid var(--line)}
+.chk .row span.p.x{border-color:#f3a3aa;background:var(--red-bg);color:#c0313d;font-weight:700}
+
+/* 角色页 */
+.roles{position:absolute;left:72px;right:72px;top:176px;bottom:96px;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:1fr 1fr;gap:24px}
+.role{padding:26px 30px;border-top:8px solid var(--c);display:flex;flex-direction:column;gap:10px}
+.role .t{display:flex;align-items:center;justify-content:space-between}
+.role h3{margin:0;font-size:34px;color:var(--c)}
+.role ul{margin:0;padding:0;list-style:none;display:grid;gap:12px}
+.role li{font-size:24px;line-height:1.45;padding-left:18px;position:relative}
+.role li::before{content:"";position:absolute;left:1px;top:.62em;width:8px;height:8px;border-radius:50%;background:var(--c)}
+.role .no{margin-top:auto;font-size:20px;color:var(--sub);padding-top:8px;border-top:1px dashed var(--line)}
+
+/* 规则页 */
+.rules{position:absolute;left:72px;right:72px;top:176px;bottom:96px;display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:1fr 1fr;gap:22px}
+.rl{padding:30px 30px;display:flex;flex-direction:column;gap:8px;border-left:8px solid var(--c)}
+.rl .k{font-size:21px;font-weight:700;color:var(--c)}
+.rl .v{font-size:42px;font-weight:800;line-height:1.2;letter-spacing:-.5px}
+.rl p{margin:0;font-size:23px;line-height:1.55;color:var(--sub)}
+
+/* 风控 */
+.risk{position:absolute;left:72px;right:72px;top:176px;bottom:96px;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);gap:20px}
+.rk{padding:18px 26px;display:flex;gap:20px;align-items:center}
+.rk i{flex:none;width:68px;height:68px;border-radius:16px;background:var(--blue-bg);color:var(--blue);display:grid;place-items:center;font-style:normal;font-size:28px;font-weight:800}
+.rk b{display:block;font-size:29px;margin-bottom:3px}
+.rk span{font-size:22px;line-height:1.5;color:var(--sub)}
+
+/* 依赖 */
+.dep{position:absolute;left:72px;right:72px;top:176px;bottom:96px;display:grid;gap:18px;grid-template-rows:1.35fr 1.35fr 1fr 1fr .8fr}
+.dp{display:grid;grid-template-columns:380px 1fr 400px;gap:0;align-items:stretch;overflow:hidden}
+.dp .a{padding:20px 28px;background:var(--c);color:#fff;font-size:31px;font-weight:800;display:flex;align-items:center}
+.dp .b{padding:16px 34px;font-size:24px;line-height:1.55;display:flex;align-items:center}
+.dp .c{padding:16px 26px;font-size:21px;line-height:1.5;background:#fafbfc;border-left:1px solid var(--line);color:var(--sub);display:flex;align-items:center}
+
+/* 待拍板 */
+.dc{position:absolute;left:72px;right:72px;top:168px;padding:6px 10px 0}
+.dc table{width:100%;border-collapse:collapse}
+.dc th{text-align:left;font-size:18px;color:var(--mute);padding:10px 14px;border-bottom:2px solid var(--line);font-weight:600}
+.dc td{padding:17px 14px;font-size:23px;line-height:1.4;border-bottom:1px solid var(--line);vertical-align:middle}
+.dc tr:last-child td{border-bottom:none}
+.dc td:first-child{width:70px}
+.dc td:nth-child(2){width:560px;font-weight:700}
+.dc td:last-child{width:200px;color:var(--sub);font-size:20px}
+.dc .nb{display:inline-grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--red);color:#fff;font-weight:800;font-size:20px}
+.dc .hot td:nth-child(2){color:#c0313d}
+.dc small{display:block;font-size:17px;color:var(--mute);font-weight:400}
+
+/* 时间线 */
+.tl{position:absolute;left:72px;right:72px;top:270px;display:grid;grid-template-columns:repeat(6,1fr);gap:0}
+.tl::before{content:"";position:absolute;left:60px;right:60px;top:39px;height:6px;border-radius:3px;background:linear-gradient(90deg,var(--blue),#8ab4ff)}
+.ts{position:relative;padding:0 14px;text-align:center}
+.ts .dot{width:80px;height:80px;margin:0 auto 26px;border-radius:50%;background:#fff;border:6px solid var(--blue);display:grid;place-items:center;font-size:23px;font-weight:800;color:var(--blue);position:relative;z-index:1}
+.ts.now .dot{background:var(--blue);color:#fff;box-shadow:0 0 0 10px rgba(22,100,255,.18)}
+.ts.fut .dot{border-color:#b6c7ee;color:#8aa0d6}
+.ts h4{margin:0 0 12px;font-size:30px}
+.ts p{margin:0;font-size:22px;line-height:1.55;color:var(--sub)}
+.tlnote{position:absolute;left:72px;right:72px;top:660px;display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.tlnote div{padding:24px 30px;font-size:22px;line-height:1.55;color:var(--sub)}
+.tlnote b{display:block;font-size:27px;color:var(--ink);margin-bottom:6px}
+
+/* 演示页 */
+.demo{position:absolute;left:72px;right:72px;top:176px;display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.dm{padding:34px 34px;display:flex;flex-direction:column;gap:10px;text-decoration:none;color:inherit;border-top:8px solid var(--c)}
+.dm .n0{font-size:17px;font-weight:700;color:var(--c)}
+.dm h3{margin:0;font-size:34px}
+.dm p{margin:0;font-size:22px;line-height:1.55;color:var(--sub)}
+.dm code{font-size:18px;color:var(--mute);margin-top:auto}
+.demonote{position:absolute;left:72px;right:72px;top:830px;padding:22px 30px;font-size:22px;line-height:1.6;color:var(--sub);border-left:8px solid var(--org)}
+
+/* 结束页 */
+.end{background:linear-gradient(135deg,#0d2a6b 0%,#1664ff 60%,#4f8dff 100%);color:#fff}
+.end h2{position:absolute;left:140px;top:150px;margin:0;font-size:68px}
+.asks{position:absolute;left:140px;right:140px;top:330px;display:grid;gap:24px}
+.ask{display:flex;gap:30px;align-items:center;padding:32px 40px;background:rgba(255,255,255,.12);border:1.5px solid rgba(255,255,255,.28);border-radius:20px}
+.ask i{flex:none;width:76px;height:76px;border-radius:50%;background:#fff;color:var(--blue);font-style:normal;font-size:38px;font-weight:800;display:grid;place-items:center}
+.ask b{display:block;font-size:34px;margin-bottom:6px}
+.ask span{font-size:23px;opacity:.9}
+
+/* 导航 */
+#bar{position:absolute;left:0;bottom:0;height:6px;background:var(--blue);transition:width .3s;z-index:50}
+#pg{position:absolute;right:72px;bottom:26px;font-size:15px;color:var(--mute);z-index:50}
+#help{position:fixed;left:16px;bottom:12px;color:#8a93a3;font:12px/1.4 -apple-system,"PingFang SC",sans-serif;z-index:99;opacity:.0;transition:opacity .3s}
+body:hover #help{opacity:.85}
+
+@media print{
+  @page{size:1920px 1080px;margin:0}
+  html,body{overflow:visible;background:#fff;height:auto}
+  #stage{position:static;transform:none!important;box-shadow:none;width:auto;height:auto;overflow:visible}
+  .slide{position:relative;width:1920px;height:1080px;opacity:1;visibility:visible;page-break-after:always;overflow:hidden}
+  #bar,#pg,#help{display:none}
+}
+</style>
+</head>
+<body>
+<div id="stage">
+
+<!-- 1 封面 -->
+<section class="slide cover">
+  <div class="deco"></div><div class="deco2"></div>
+  <div class="box">
+    <div class="kicker">业务评审 · BUSINESS REVIEW</div>
+    <h1>讲师 / 助教课酬<br>自助提现方案</h1>
+    <div class="sub">从“项目经理逐笔报销”到“课后确认、本人自助提现、月度汇总付款”</div>
+  </div>
+  <div class="meta"><span>方案版本 V3.0</span><span>企业培训业务 · 师资结算</span><span>2026 年 11 月</span></div>
+</section>
+
+<!-- 2 背景 -->
+<section class="slide">
+  <div class="hd"><h2>为什么要改：课酬流程全压在项目经理手里</h2><p>讲师都是外部人员，不在任何公司系统里</p></div>
+  <div class="pain">
+    <div class="card it"><i>1</i><div><b>靠人工登记表，容易乱、漏、重复提</b><span>服务过哪些老师、价格多少、哪些提过报销全靠自己记；重复提在几十张报销单里很难被审出来</span></div></div>
+    <div class="card it"><i>2</i><div><b>审批时事情已过去两个月</b><span>主管面对的是两个月前的事，天数、金额记不清，审不出问题</span></div></div>
+    <div class="card it"><i>3</i><div><b>项目经理离职，交接极易遗漏</b><span>手里未报销的课酬没有任何系统记录</span></div></div>
+    <div class="card it"><i>4</i><div><b>报销单分散，财务只能事后统计</b><span>每人每月几十张报销单分散送审，每位老师的年度合作金额只能人工汇总</span></div></div>
+    <div class="card it"><i>5</i><div><b>讲师完全看不见进度</b><span>只能反复询问项目经理</span></div></div>
+  </div>
+  <div class="card solve">
+    <h3>新方案的思路</h3>
+    <div class="p"><i></i><div><b>课后即录、审批前置</b>服务一完成就生成账单、走审批，金额审批通过即“确认要付”</div></div>
+    <div class="p"><i></i><div><b>审批与放钱分开</b>钱按账期到期才放开；确需提前，走“紧急结算”</div></div>
+    <div class="p"><i></i><div><b>提现零审核，本人自助</b>公司侧金额已在审批环节确认，讲师在小程序自己提现</div></div>
+    <div class="p"><i></i><div><b>每月汇总付款</b>全公司按提现方式汇总成三张月度付款单</div></div>
+    <div class="big">报销单：每人每月几十张 → 每月全公司 3 张<small>另有紧急提现，每笔一张紧急付款单</small></div>
+  </div>
+  <div class="ft"><span>背景与目标</span><span></span></div>
+</section>
+
+<!-- 4 总览 -->
+<section class="slide">
+  <div class="hd"><h2>方案总览：一个前置，三段流程</h2><p>金额在审批时确认，钱在提现与付款时放出</p></div>
+  <div class="ov">
+    <div class="card st" style="--c:var(--pink)"><div class="k">前置</div><h3>档案准备</h3><div class="who">讲师运营</div>
+      <ul><li>讲师：从讲师运营系统选择带入</li><li>助教：无上游，手工新建</li><li>机构：新建或从讲师系统抓取</li></ul>
+      <div class="res">档案未建，账单无法发起结算申请</div></div>
+    <div class="arr">›</div>
+    <div class="card st" style="--c:var(--blue)"><div class="k">① 课酬确认段</div><h3>先确认，再审批</h3><div class="who">项目经理 + 合同系统审批</div>
+      <ul><li>排期只选人 → 执行单填写确认课酬 → 生成课酬账单（可直接发起付款申请）</li><li>付款合同号自动抓取、可更换，账单页直接发起结算申请</li><li>发起时选常规 / 紧急，每位师资一张结算单、单独审批</li><li>已通过（账期中 / 可提现）的账单发现多付，可申请<b>扣款</b>：发起即冻结订单，财务一位审批</li></ul>
+      <div class="res">常规先“账期中”，到期转“可提现”；紧急直接“可提现”</div></div>
+    <div class="arr">›</div>
+    <div class="card st" style="--c:var(--grn)"><div class="k">② 提现段</div><h3>本人自助，零审核</h3><div class="who">讲师 / 助教 / 机构对接人</div>
+      <ul><li>普通 1~10 号，随时可提现不限窗口</li><li>勾选订单整笔提现 + 提现密码</li><li>跨普通 / 随时可提现自动分单</li></ul>
+      <div class="res">生成提现单，金额冻结为“提现中”</div></div>
+    <div class="arr">›</div>
+    <div class="card st" style="--c:var(--pur)"><div class="k">③ 出款段</div><h3>每月汇总，线下付款</h3><div class="who">月度账单经办人 + 财务</div>
+      <ul><li>11 号生成三张月度付款单</li><li>经办人提交易快报，财务线下付款</li><li>经办人在系统内确认结果</li></ul>
+      <div class="res">成功转“已到账”；确定不再支付，审批后退回余额</div></div>
+  </div>
+  <div class="pr">
+    <div class="card"><b>课后即录、审批前置</b>金额审批通过即确认要付</div>
+    <div class="card"><b>审批与放钱分开</b>钱按账期到期才放开</div>
+    <div class="card"><b>提现零审核</b>公司侧确认已在审批完成</div>
+    <div class="card"><b>资金归属看结算用户 ID</b>手机号只用于登录与通知</div>
+  </div>
+  <div class="ft"><span>方案总览</span><span></span></div>
+</section>
+
+<!-- 5 一图看懂 -->
+<section class="slide" data-chart="0">
+  <div class="hd"><h2>一张图看懂：各角色要做什么</h2><p>时间自上而下，角色横向并排；虚线为异常 / 回补分支</p></div>
+  <div class="slot"></div>
+</section>
+
+<!-- 10 角色 -->
+<section class="slide">
+  <div class="hd"><h2>各角色分工：谁做什么，谁不做什么</h2><p>页面嵌入合同系统；项目主管、财务在后台「课酬审核」页审批，钉钉只是入口</p></div>
+  <div class="roles">
+    <div class="card role" style="--c:var(--pink)"><div class="t"><h3>讲师运营</h3><span class="tag pink">新增</span></div><ul><li>维护讲师、助教、机构档案</li><li>录入机构对接人、补充手机号</li><li>重新发送小程序邀请</li></ul><div class="no">不参与账单、审批、提现与付款</div></div>
+    <div class="card role" style="--c:var(--blue)"><div class="t"><h3>项目经理</h3></div><ul><li>核对账单、确认付款合同号（可更换）</li><li>发起结算申请（常规 / 紧急分开发起）</li><li>对已通过账单申请<b>扣款</b>（仅账期中 / 可提现）</li><li>查看审批结果；账户页只读</li></ul><div class="no">不再逐笔报销；仅看自己负责的项目</div></div>
+    <div class="card role" style="--c:var(--org)"><div class="t"><h3>项目主管（审批）</h3></div><ul><li>在「课酬审核」页审批本部门结算单</li><li>同意 / 驳回，可批量处理；风险仅提醒，不拦截</li><li>驳回后项目经理修改，从驳回节点继续</li></ul><div class="no">不看账户、提现与付款页面</div></div>
+    <div class="card role" style="--c:var(--pur)"><div class="t"><h3>月度账单经办人</h3></div><ul><li>核对并导出月度付款单，提交易快报</li><li>收票核票；可对个别提现单“暂不付款”</li><li>确认付款结果，发起付款失败审批</li></ul><div class="no">不能修改金额、方式、收款账户、所含订单关系</div></div>
+    <div class="card role" style="--c:var(--cy)"><div class="t"><h3>财务</h3></div><ul><li>在「课酬审核」页审批（项目主管之后，两位财务均需通过）；<b>扣款单仅财务一节点，一位通过即可</b></li><li>其余页面全量只读 / 下载；维护默认账期、特殊账期、提现窗口等配置</li><li>在易快报内审批并线下付款；付款失败审批</li></ul><div class="no">不修改账单、提现单与付款确认</div></div>
+    <div class="card role" style="--c:var(--grn)"><div class="t"><h3>讲师 / 助教 / 机构对接人</h3></div><ul><li>小程序绑定手机号、录入收款账户</li><li>查看订单明细，勾选订单整笔提现；扣款审批中的订单保持原状态、不可勾选并提示原因</li><li>接收付款结果通知</li></ul><div class="no">不使用后台；机构仅开发票、对公收款</div></div>
+  </div>
+  <div class="ft"><span>角色与权限</span><span></span></div>
+</section>
+
+<!-- 16 演示 -->
+<section class="slide">
+  <div class="hd"><h2>现场演示与配套材料</h2><p>推荐演示顺序：流程图 → 项目排期 → 执行单 → 后台 → 小程序</p></div>
+  <div class="demo">
+    <a class="card dm" style="--c:var(--blue)" href="./业务流程图_V3.0.html"><div class="n0">01 · 流程图</div><h3>业务流程图 V3.0</h3><p>共 10 张图：总览、泳道、账号与首次登录、课酬来源、审批、紧急、提现、出款、状态流转、个人 / 机构 / 代收</p><code>业务流程图_V3.0.html</code></a>
+    <a class="card dm" style="--c:var(--blue)" href="./项目排期.html"><div class="n0">02 · 项目排期</div><h3>排期只选讲师 / 助教</h3><p>排期只选人、不填课酬；一排期一张执行单，重复占用仅提醒</p><code>项目排期.html</code></a>
+    <a class="card dm" style="--c:var(--blue)" href="./执行单.html"><div class="n0">03 · 执行单</div><h3>按排期生成并确认课酬</h3><p>按排期生成执行单，填写并确认课酬，可直接发起付款申请；挂在合同下</p><code>执行单.html</code></a>
+    <a class="card dm" style="--c:var(--org)" href="./后台.html#/bills"><div class="n0">04 · 后台</div><h3>合同系统管理平台</h3><p>课酬账单（含发起结算申请）、课酬审核、账户、提现单、付款单、付款确认、系统配置</p><code>后台.html</code></a>
+    <a class="card dm" style="--c:var(--grn)" href="./小程序.html#/invite"><div class="n0">05 · 小程序</div><h3>讲师 / 机构对接人端</h3><p>邀请登录、录入收款账户、勾选订单整笔提现（提现密码）、提现记录与结果通知</p><code>小程序.html</code></a>
+    <a class="card dm" style="--c:var(--pink)" href="./角色泳道流程图.html"><div class="n0">06 · 泳道图</div><h3>角色泳道流程图</h3><p>一页看清每个角色在每一步要做什么（含讲师运营泳道）</p><code>角色泳道流程图.html</code></a>
+  </div>
+  <div class="card demonote"><b style="color:var(--ink)">提示：</b>后台原型暂未体现“讲师运营”角色的权限拆分，仍可由项目经理 / 超管新增档案；以本汇报稿和流程图为准。完整规则见《讲师助教自助提现方案 V3.0》。</div>
+  <div class="ft"><span>配套材料</span><span></span></div>
+</section>
+
+<div id="bar"></div><div id="pg"></div>
+</div>
+<div id="help">← → / 空格 翻页　F 全屏　Home / End　P 打印为 PDF</div>
+
+<script>
+(function(){
+  var stage=document.getElementById('stage');
+  var slides=[].slice.call(document.querySelectorAll('.slide'));
+  var cur=0;
+
+  /* ---------- 缩放适配 ---------- */
+  function fit(){
+    var s=Math.min(window.innerWidth/1920,window.innerHeight/1080);
+    stage.style.transform='translate(-50%,-50%) scale('+s+')';
+  }
+  window.addEventListener('resize',fit);fit();
+
+  /* ---------- 泳道图 ---------- */
+  var LW=243, X0=96, Y0=64, PITCH=76, NH=64, NW=225, NOFF=9;
+  var LANES=[
+    {k:'pink',n:'讲师运营',s:'维护档案'},
+    {k:'blue',n:'项目经理',s:'录入 · 核对 · 提交'},
+    {k:'org',n:'合同系统审批',s:'项目主管 · 财务'},
+    {k:'gray',n:'系统',s:'自动处理 · 校验'},
+    {k:'grn',n:'讲师 / 助教 / 机构对接人',s:'小程序'},
+    {k:'pur',n:'月度账单经办人',s:'核对 · 易快报 · 确认'},
+    {k:'cy',n:'财务',s:'配置 · 付款'}
+  ];
+  var COL={pink:'#d6409f',blue:'#1664ff',org:'#ff8800',gray:'#8a9099',grn:'#00a870',pur:'#7c4dff',cy:'#0f8fb0'};
+  var BG={pink:'#fdecf6',blue:'#eaf1ff',org:'#fff4e5',gray:'#f1f2f4',grn:'#e7f7f0',pur:'#f0eaff',cy:'#e3f5fa'};
+  /* c 泳道列 r 行；ph 所属阶段；q 待拍板编号 */
+  var NODES=[
+    {id:'n0',c:0,r:0,ph:1,no:'0',t:'维护结算档案',s:'讲师 · 助教 · 机构建档',cls:'key'},
+    {id:'f0',c:6,r:0,ph:1,t:'配置账期与窗口',s:'讲师 60 天 · 助教 30 天',cls:'cfg'},
+    {id:'n1',c:1,r:1,ph:1,no:'1',t:'项目排期 · 执行单',s:'排期只选人，执行单确认课酬'},
+    {id:'n2',c:3,r:1,ph:1,no:'2',t:'生成课酬账单',s:'按执行单确认的课酬生成',cls:'sys'},
+    {id:'n3',c:1,r:2,ph:1,no:'3',t:'确认合同号并提交',s:'常规 / 紧急分开提交',cls:'key'},
+    {id:'n4',c:2,r:3,ph:1,no:'4',t:'逐单审批',s:'项目主管→财务',cls:'key'},
+    {id:'n5',c:3,r:4,ph:1,no:'5',t:'审批通过 · 入账',s:'常规账期中 · 紧急可提现',cls:'sys'},
+    {id:'n6',c:4,r:5,ph:2,no:'6',t:'绑定手机号 · 填账户',s:'首次入账收到邀请'},
+    {id:'n7',c:4,r:6,ph:2,no:'7',t:'整笔提现 · 零审核',s:'勾选订单 + 提现密码',cls:'key'},
+    {id:'n8',c:3,r:6,ph:2,no:'8',t:'生成提现单 · 冻结',s:'按订单整笔，普通 / 随时可提现分单',cls:'sys'},
+    {id:'n9',c:3,r:7,ph:3,no:'9',t:'11 号生成付款单',s:'月度三张 · 紧急单独',cls:'sys'},
+    {id:'n10',c:5,r:8,ph:3,no:'10',t:'核对并提交易快报',s:'收票核票 · 可暂不付款'},
+    {id:'n11',c:6,r:8,ph:3,no:'11',t:'易快报审批 · 付款',s:'线下付款，月底前 / 紧急 3 个工作日'},
+    {id:'n12',c:5,r:9,ph:3,no:'12',t:'付款确认',s:'成功确认 · 失败提审批',cls:'key'},
+    {id:'n13',c:2,r:9,ph:3,no:'13',t:'付款失败审批',s:'合同系统 / 钉钉财务审批',cls:'warn'},
+    {id:'n14',c:3,r:10,ph:3,no:'14',t:'落账 · 通知',s:'已到账或退回余额',cls:'sys'},
+    {id:'n15',c:4,r:10,ph:3,no:'15',t:'收到结果通知',s:'余额可再次提现'}
+  ];
+  var EDGES=[
+    {f:'n3',t:'n0',fs:'l',ts:'b',type:'rej',label:'缺档案：补建'},
+    {f:'n1',t:'n2',fs:'r',ts:'l'},
+    {f:'n2',t:'n3',fs:'b',ts:'t'},
+    {f:'n3',t:'n4',fs:'b',ts:'l',label:'发起结算'},
+    {f:'n4',t:'n5',fs:'b',ts:'l',type:'ok',label:'单张通过'},
+    {f:'n5',t:'n6',fs:'b',ts:'l',label:'首次入账发邀请'},
+    {f:'n6',t:'n7',fs:'b',ts:'t'},
+    {f:'n7',t:'n8',fs:'l',ts:'r'},
+    {f:'n8',t:'n9',fs:'b',ts:'t'},
+    {f:'n9',t:'n10',fs:'b',ts:'l'},
+    {f:'n10',t:'n11',fs:'r',ts:'l'},
+    {f:'n11',t:'n12',fs:'b',ts:'r',label:'付款后'},
+    {f:'n12',t:'n13',fs:'l',ts:'r',type:'rej',label:'确定不再支付'},
+    {f:'n12',t:'n14',fs:'b',ts:'t',type:'ok'},
+    {f:'n13',t:'n14',fs:'b',ts:'l',type:'rej',label:'退回余额'},
+    {f:'n14',t:'n15',fs:'r',ts:'l',type:'ok'}
+  ];
+  var ETYPE={main:'#8a9099',ok:'#00a870',rej:'#e34d59'};
+  var PHASES=[
+    {n:1,r0:0,r1:4,b:'①<br>课酬<br>确认',s:'即录即审',bg:'#e8f0ff',fg:'#1650c9'},
+    {n:2,r0:5,r1:6,b:'②<br>提现',s:'绑定 · 收款<br>· 提现',bg:'#e6f6f0',fg:'#07805a'},
+    {n:3,r0:7,r1:10,b:'③<br>出款',s:'11 号起<br>月度汇总',bg:'#f0eaff',fg:'#5b34c4'}
+  ];
+  /* 各阶段点评卡：位置（列 c0、行 r0、宽 cols、高 rows）与内容 */
+  var CARDS={
+    1:{c0:4,r0:1,cols:3,rows:4,color:'#1664ff',title:'本段评审要点',items:[
+      '课后即录、审批前置：服务完成即生成账单，审批通过即确认要付',
+      '付款合同号系统按销售合同<b>自动抓取</b>、项目经理可更换，<b>选择即占额度</b>，超限拦截<span class="q2">待拍板 2</span>',
+      '审批链统一：项目主管 → 财务，每位师资一张结算单，单独通过 / 驳回',
+      '<b>已通过账单扣款</b>：仅账期中 / 可提现、累计不超原金额；发起即冻结订单并提示讲师；财务一位审批，通过释放付款合同额度',
+      '账期按天：最后执行日 + N 天整体到期；紧急无账期<span class="q2">待拍板 6</span>',
+      '档案未建或手机号无效，账单无法发起结算申请<span class="q2">待拍板 8 · 9</span>'
+    ]},
+    2:{c0:0,r0:5,cols:3,rows:4,color:'#00a870',title:'本段评审要点',items:[
+      '首次入账发邀请：微信授权手机号须与登记手机号一致',
+      '收款账户：户名、账号、开户行分开填，可维护多个；机构仅对公',
+      '普通余额每月 <b>1~10 号</b>，紧急余额随时；两类余额不混提',
+      '勾选订单整笔提现 + 提现密码，<b>零审核</b>、不可撤销；跨普通 / 随时可提现自动拆成多张提现单，金额冻结为“提现中”',
+      '个人三选一（云账户 / 开发票 / 劳务费）；机构仅开发票<span class="q2">待拍板 1 · 4</span>'
+    ]},
+    3:{c0:0,r0:5,cols:3,rows:4,color:'#7c4dff',title:'本段评审要点',items:[
+      '每月 <b>11 号</b>按三种方式生成三张付款单；紧急提现每笔一张，预计 3 个工作日内付款，易快报线下发起<span class="q2">待拍板 5</span>',
+      '<b>暂不付款</b>：退回可提现余额，讲师只能下月窗口重新申请',
+      '经办人确认成功才扣减；确定不再支付走付款失败审批，通过后退回<span class="q2">待拍板 3</span>',
+      '对外承诺：常规提现“<b>当月月底前到账</b>”；随时可提现订单“<b>预计 3 个工作日内付款</b>”，均不承诺具体日期'
+    ]}
+  };
+
+  function laneX(c){return X0+c*LW}
+  function rowY(r){return Y0+r*PITCH}
+  function nodeBox(n){var x=laneX(n.c)+NOFF,y=rowY(n.r)+6;return{x:x,y:y,r:x+NW,b:y+NH,cx:x+NW/2,cy:y+NH/2}}
+  function pt(b,s){return s==='r'?[b.r,b.cy]:s==='l'?[b.x,b.cy]:s==='t'?[b.cx,b.y]:[b.cx,b.b]}
+  var isH=function(s){return s==='l'||s==='r'};
+  function route(a,b,e){
+    var P=pt(a,e.fs),Q=pt(b,e.ts),pts=[P];
+    if(isH(e.fs)&&isH(e.ts)){ if(Math.abs(P[1]-Q[1])>=2){var xm=(P[0]+Q[0])/2;pts.push([xm,P[1]],[xm,Q[1]])} }
+    else if(!isH(e.fs)&&!isH(e.ts)){ if(Math.abs(P[0]-Q[0])>=2){var ym=(P[1]+Q[1])/2;pts.push([P[0],ym],[Q[0],ym])} }
+    else if(isH(e.fs)){pts.push([Q[0],P[1]])}
+    else{pts.push([P[0],Q[1]])}
+    pts.push(Q);return pts;
+  }
+  function labelAt(pts){
+    var best=0,len=-1;
+    for(var i=0;i<pts.length-1;i++){var l=Math.abs(pts[i+1][0]-pts[i][0])+Math.abs(pts[i+1][1]-pts[i][1]);if(l>len){len=l;best=i}}
+    var A=pts[best],B=pts[best+1],mx=(A[0]+B[0])/2,my=(A[1]+B[1])/2;
+    return Math.abs(A[1]-B[1])<2?{x:mx,y:my-6,a:'middle'}:{x:mx+8,y:my+5,a:'start'};
+  }
+
+  function renderChart(slide){
+    var focus=+slide.dataset.chart, slot=slide.querySelector('.slot'), NS='http://www.w3.org/2000/svg';
+    var html='';
+    LANES.forEach(function(L,i){
+      html+='<div class="lanebg" style="left:'+(laneX(i)+2)+'px;width:'+(LW-4)+'px;background:linear-gradient('+BG[L.k]+',#fff 75%)"></div>';
+      html+='<div class="lh" style="left:'+(laneX(i)+6)+'px;width:'+(LW-12)+'px;--c:'+COL[L.k]+'"><b>'+L.n+'</b><small>'+L.s+'</small></div>';
+    });
+    PHASES.forEach(function(P){
+      var lit=!focus||focus===P.n, y=rowY(P.r0)+2, h=(P.r1-P.r0+1)*PITCH-10;
+      html+='<div class="phs" style="top:'+y+'px;height:'+h+'px;background:'+P.bg+';color:'+P.fg+';opacity:'+(lit?1:.35)+'"><b>'+P.b+'</b><small>'+P.s+'</small></div>';
+    });
+    function isLit(n){return !focus||n.ph===focus}
+    NODES.forEach(function(n){
+      var b=nodeBox(n),L=LANES[n.c];
+      html+='<div class="n '+(n.cls||'')+(isLit(n)?'':' dim')+'" data-id="'+n.id+'" style="left:'+b.x+'px;top:'+b.y+'px;--c:'+COL[L.k]+'">'+
+        (n.no?'<i class="no">'+n.no+'</i>':'')+(n.q?'<em class="q">待拍板 '+n.q+'</em>':'')+'<b>'+n.t+'</b><span>'+n.s+'</span></div>';
+    });
+    var card=CARDS[focus];
+    if(card){
+      var cx=laneX(card.c0)+8, cy=rowY(card.r0)+6, cw=card.cols*LW-18, chh=card.rows*PITCH-14;
+      html+='<div class="rv" style="left:'+cx+'px;top:'+cy+'px;width:'+cw+'px;min-height:'+chh+'px;--c:'+card.color+'"><h4>'+card.title+'</h4><ul>'+card.items.map(function(t){return '<li>'+t+'</li>'}).join('')+'</ul></div>';
+    }
+    var lgHtml='';
+    if(!focus){
+      lgHtml='<div class="lg"><span><i></i>主流程</span><span><i class="g"></i>成功 / 通过</span><span><i class="r"></i>异常分支</span></div>';
+    }
+    slot.innerHTML=html;
+    var oldLg=slide.querySelector('.lg');if(oldLg)oldLg.remove();
+    if(lgHtml)slide.insertAdjacentHTML('beforeend',lgHtml);
+    var svg=document.createElementNS(NS,'svg');svg.setAttribute('class','eg');svg.setAttribute('width',1800);svg.setAttribute('height',900);svg.setAttribute('viewBox','0 0 1800 900');
+    var defs=document.createElementNS(NS,'defs');
+    Object.keys(ETYPE).forEach(function(k){
+      var m=document.createElementNS(NS,'marker');m.setAttribute('id','ar-'+focus+'-'+k);m.setAttribute('viewBox','0 0 10 10');m.setAttribute('refX','9');m.setAttribute('refY','5');m.setAttribute('markerWidth','7');m.setAttribute('markerHeight','7');m.setAttribute('orient','auto-start-reverse');
+      var p=document.createElementNS(NS,'path');p.setAttribute('d','M0,0 L10,5 L0,10 z');p.setAttribute('fill',ETYPE[k]);m.appendChild(p);defs.appendChild(m);
+    });
+    svg.appendChild(defs);
+    var byId={};NODES.forEach(function(n){byId[n.id]=n});
+    EDGES.forEach(function(e){
+      var A=byId[e.f],B=byId[e.t],type=e.type||'main',pts=route(nodeBox(A),nodeBox(B),e);
+      var lit=(isLit(A)?1:0)+(isLit(B)?1:0), op=lit===2?1:lit===1?.4:.1;
+      var p=document.createElementNS(NS,'path');
+      p.setAttribute('d','M'+pts.map(function(q){return q[0].toFixed(1)+','+q[1].toFixed(1)}).join(' L'));
+      p.setAttribute('stroke',ETYPE[type]);p.setAttribute('marker-end','url(#ar-'+focus+'-'+type+')');p.setAttribute('opacity',op);
+      if(type==='rej')p.setAttribute('stroke-dasharray','7 4');
+      svg.appendChild(p);
+      if(e.label){
+        var lp=labelAt(pts),t=document.createElementNS(NS,'text');
+        t.setAttribute('x',lp.x);t.setAttribute('y',lp.y);t.setAttribute('text-anchor',lp.a);t.setAttribute('opacity',op);
+        if(type==='ok')t.setAttribute('fill','#07805a');if(type==='rej')t.setAttribute('fill','#c0313d');
+        t.textContent=e.label;svg.appendChild(t);
+      }
+    });
+    slot.appendChild(svg);
+  }
+  slides.forEach(function(s){if(s.hasAttribute('data-chart'))renderChart(s)});
+
+  /* ---------- 页脚 / 页码 ---------- */
+  slides.forEach(function(s,i){
+    if(!s.querySelector('.ft')&&!s.classList.contains('cover')&&!s.classList.contains('end')){
+      var f=document.createElement('div');f.className='ft';f.innerHTML='<span>讲师 / 助教课酬自助提现方案 V3.0</span><span></span>';s.appendChild(f);
+    }
+  });
+
+  /* ---------- 翻页 ---------- */
+  var bar=document.getElementById('bar'),pg=document.getElementById('pg');
+  function show(i){
+    cur=Math.max(0,Math.min(slides.length-1,i));
+    slides.forEach(function(s,k){s.classList.toggle('on',k===cur)});
+    bar.style.width=((cur+1)/slides.length*100)+'%';
+    pg.textContent=(cur+1)+' / '+slides.length;
+    if(location.hash!=='#'+(cur+1))history.replaceState(null,'','#'+(cur+1));
+  }
+  document.addEventListener('keydown',function(e){
+    var k=e.key;
+    if(k==='ArrowRight'||k==='ArrowDown'||k==='PageDown'||k===' '||k==='Enter'){e.preventDefault();show(cur+1)}
+    else if(k==='ArrowLeft'||k==='ArrowUp'||k==='PageUp'||k==='Backspace'){e.preventDefault();show(cur-1)}
+    else if(k==='Home')show(0);else if(k==='End')show(slides.length-1);
+    else if(k==='f'||k==='F'){if(!document.fullscreenElement)document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen();else document.exitFullscreen()}
+    else if(k==='p'||k==='P'){window.print()}
+  });
+  document.addEventListener('click',function(e){
+    if(e.target.closest('a'))return;
+    show(e.clientX>window.innerWidth*0.28?cur+1:cur-1);
+  });
+  window.addEventListener('hashchange',function(){var n=parseInt(location.hash.slice(1),10);if(n&&n-1!==cur)show(n-1)});
+  show((parseInt(location.hash.slice(1),10)||1)-1);
+})();
+</script>
+</body>
+</html>
