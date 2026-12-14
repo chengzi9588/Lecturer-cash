@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>助教运营系统 · 助教账户管理</title>
+<style>
+:root{--blue:#2f6bf0;--ink:#1f2a3d;--sub:#6b7688;--line:#e6eaf2;--bg:#f4f6fa;--green:#2f9e44;--orange:#f08c00;--red:#e03131;--purple:#7048e8;--side:#2b3a4a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:13px/1.6 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
+.demo{position:sticky;top:0;z-index:30;height:36px;display:flex;gap:14px;align-items:center;padding:0 20px 0 120px;background:#1f2a3d;color:#cfd8ea;font-size:12px}
+.demo b{color:#fff}.demo select{height:24px;border-radius:4px;border:0;padding:0 6px;font-size:12px}
+.demo .tip{margin-left:auto;color:#8fa0bf}
+.app{display:flex;min-height:calc(100vh - 36px)}
+.side{width:176px;flex:none;background:var(--side);color:#dfe6ee;padding-top:8px;font-size:13px}
+.side .m{display:flex;align-items:center;gap:9px;height:40px;padding:0 14px;cursor:pointer;color:#dfe6ee;border-left:3px solid transparent}
+.side .m:hover{background:#34475a}.side .m i{width:13px;height:13px;border:1.5px solid #9fb0c3;border-radius:3px;flex:none}
+.side .m .ar{margin-left:auto;font-size:10px;color:#8fa0b3}
+.side .m.cur{background:#233140;color:#fff;border-left-color:var(--blue)}.side .m.cur i{border-color:#fff}
+.side .sub{background:#212e3b}.side .sub .m{padding-left:36px;height:36px;font-size:12.5px}
+.side .sub .m.on{color:#fff;background:var(--blue);border-left-color:#fff}
+.main{flex:1;min-width:0}
+.top{height:46px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;padding:0 22px;gap:10px;color:#333}
+.top .crumb a{color:#333;text-decoration:none;cursor:pointer}.top .crumb i{color:#aaa;margin:0 8px;font-style:normal}.top .crumb span{color:#7d8aa3}
+.top .user{margin-left:auto;color:var(--sub);font-size:12px}
+.top .logo{background:#d4212a;color:#fff;font-weight:800;font-size:11px;padding:3px 7px;border-radius:4px}
+.page{padding:16px 20px 80px}
+.card{background:#fff;border:1px solid var(--line);border-radius:6px;margin-bottom:14px}
+.card>h3{margin:0;padding:11px 16px;font-size:14px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:8px}
+.card>h3:before{content:"";width:3px;height:14px;background:var(--blue);border-radius:2px}
+.card>h3 small{margin-left:auto;font-weight:400;color:var(--sub);font-size:12px}
+.card .bd{padding:14px 16px}
+.filters{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:center;padding:16px 18px 6px}
+.fl{display:flex;align-items:center;gap:6px}.fl span{color:#555;white-space:nowrap}
+.inp,.sel,textarea.inp{height:30px;border:1px solid #d5dbe8;border-radius:4px;padding:0 8px;font-size:13px;color:var(--ink);background:#fff;width:150px;font-family:inherit}
+textarea.inp{height:62px;padding:6px 8px;width:100%;resize:vertical}
+.inp:focus,.sel:focus,textarea.inp:focus{outline:0;border-color:var(--blue)}
+.inp:disabled,.sel:disabled{background:#f3f5f9;color:#8a94a8;cursor:not-allowed}
+.btn{height:30px;padding:0 14px;border-radius:4px;border:1px solid #cbd5e6;background:#fff;color:#334;cursor:pointer;font-size:13px}
+.btn.pri{background:var(--blue);border-color:var(--blue);color:#fff}.btn.sm{height:24px;padding:0 9px;font-size:12px}
+.btn.dan{background:#fff;border-color:#f0b4b4;color:var(--red)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.bar{display:flex;align-items:center;gap:10px;padding:6px 18px 12px}.bar .r{margin-left:auto;display:flex;gap:10px}
+.link{color:var(--blue);cursor:pointer;background:none;border:0;padding:0;font-size:inherit;text-decoration:none}
+.link.red{color:var(--red)}
+.tag{display:inline-block;padding:0 8px;border-radius:10px;font-size:12px;line-height:20px;white-space:nowrap}
+.tag.g{background:#e6f6ea;color:#237a3a}.tag.o{background:#fff2dc;color:#b86e00}.tag.r{background:#ffe8e8;color:#c92a2a}.tag.b{background:#e7efff;color:#2459c9}.tag.p{background:#f0eaff;color:#5b3bc4}.tag.x{background:#eef0f4;color:#667}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse}th,td{padding:9px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{background:#f7f9fc;color:#566;font-weight:600;white-space:nowrap}tr:last-child td{border-bottom:0}
+td.nw{white-space:nowrap}td.co{min-width:120px}.btn{white-space:nowrap}
+.empty{color:#9aa4b5;text-align:center;padding:26px}
+.sub-t{color:var(--sub);font-size:12px}
+.pager{display:flex;align-items:center;gap:8px;justify-content:flex-end;padding:12px 18px;color:#555}
+.pager .pg{min-width:28px;height:28px;border:1px solid #d5dbe8;border-radius:4px;display:inline-grid;place-items:center;cursor:pointer;color:#333;padding:0 6px}
+.pager .pg.on{border-color:var(--blue);color:var(--blue)}.pager .pg.dis{color:#bbb;cursor:not-allowed}
+.notice{display:flex;align-items:center;gap:10px;background:#eef4ff;border:1px solid #cddcff;color:#2a4d9b;border-radius:6px;padding:9px 14px;margin-bottom:14px;font-size:12.5px}
+.notice .r{margin-left:auto;display:flex;align-items:center;gap:10px;color:#5d6f94;white-space:nowrap}
+.notice.warn{background:#fff7e6;border-color:#ffd591;color:#ad6800}
+.notice.err{background:#fff1f0;border-color:#ffccc7;color:#a8071a}
+.sform{display:grid;grid-template-columns:1fr 1fr;gap:16px 28px;margin-top:4px}
+.sf label{display:block;font-weight:600;margin-bottom:5px}.sf label em{color:var(--red);font-style:normal;margin-right:3px}
+.sip{width:100%;height:34px;border:1px solid #cfd7e6;border-radius:4px;padding:0 10px;font-size:13px;background:#fff;font-family:inherit}
+.sip:disabled{background:#f2f4f8;color:#8a94a6}.sip.bad{border-color:var(--red)}
+.serr{color:var(--red);font-size:12px;margin-top:4px}.shint{color:var(--sub);font-size:12px;margin-top:4px}
+.orgbox{grid-column:1/-1;background:#f7f9fc;border:1px dashed #cfd7e6;border-radius:6px;padding:12px 14px}
+.acts{display:flex;gap:10px;align-items:center;margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
+.fbar{position:fixed;left:176px;right:0;bottom:0;z-index:25;display:flex;justify-content:center;gap:10px;padding:12px 24px;background:#fff;border-top:1px solid var(--line);box-shadow:0 -4px 12px rgba(31,42,61,.06)}
+.pt{display:flex;align-items:center;margin:4px 0 14px}.pt h2{margin:0;font-size:18px}.pt .r{margin-left:auto;display:flex;gap:10px}
+.fg3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px 20px}
+.tabs{display:flex;gap:30px;align-items:center;background:#fff;padding:14px 20px 0;border-radius:6px 6px 0 0;border-bottom:1px solid var(--line)}
+.tabs a{font-size:16px;font-weight:600;padding:2px 0 12px;color:#2a2f3a;cursor:pointer;border-bottom:3px solid transparent}
+.tabs a.on{color:var(--blue);border-color:var(--blue)}.tabs a.hot{color:var(--red)}.tabs a.hot.on{border-color:var(--red)}
+.tabs .btns{margin-left:auto;display:flex;gap:10px;padding-bottom:10px}
+.basic{display:grid;grid-template-columns:1.3fr 1fr;gap:14px;margin:14px 0}
+.nm{font-size:20px;font-weight:700}
+.chip{display:inline-block;padding:1px 8px;border-radius:3px;font-size:12px;margin-left:6px;color:#fff;background:var(--blue)}
+.chip.o{background:#ff7a1a}.chip.p{background:var(--purple)}.chip.x{background:#98a2b3}
+.kv{display:grid;grid-template-columns:repeat(2,1fr);gap:6px 20px;margin-top:10px}.kv div span{color:var(--sub)}
+.info{display:grid;grid-template-columns:repeat(2,1fr);gap:10px 24px}.info.c3{grid-template-columns:repeat(3,1fr)}
+.info .i>span{display:block;color:var(--sub);font-size:12px}.info .i b{font-weight:500}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.kpis{display:grid;grid-template-columns:1.2fr 1fr 1fr 1fr;gap:12px;margin-bottom:14px}
+.kpi{background:#fff;border:1px solid var(--line);border-radius:6px;padding:14px 16px}
+.kpi.t{background:linear-gradient(135deg,#eaf1ff,#fff)}
+.kpi .k{color:var(--sub);display:flex;align-items:center;gap:8px}.kpi .v{font-size:24px;font-weight:700;margin:4px 0}.kpi .s{color:var(--sub);font-size:12px}
+.hero{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.av{width:46px;height:46px;border-radius:50%;background:#e7efff;color:var(--blue);display:grid;place-items:center;font-size:20px;font-weight:700}
+.hero .ttl{font-size:18px;font-weight:700}.hero .sp{width:1px;height:26px;background:var(--line)}.hero .r{margin-left:auto;color:var(--sub);font-size:12.5px}
+.flow{display:flex;align-items:flex-start}
+.flow .s{flex:1;position:relative;text-align:center;padding-top:26px}
+.flow .s:before{content:"";position:absolute;top:8px;left:0;right:0;height:2px;background:#dfe5f0}
+.flow .s:first-child:before{left:50%}.flow .s:last-child:before{right:50%}
+.flow .s i{position:absolute;top:0;left:50%;margin-left:-9px;width:18px;height:18px;border-radius:50%;background:#dfe5f0;border:3px solid #fff;box-shadow:0 0 0 1px #dfe5f0}
+.flow .s.done i{background:var(--green);box-shadow:0 0 0 1px var(--green)}.flow .s.done:before{background:var(--green)}
+.flow .s b{display:block;font-weight:600}.flow .s span{color:var(--sub);font-size:12px}
+.chk{display:flex;gap:26px;flex-wrap:wrap}.chk div{display:flex;align-items:center;gap:6px}
+.ok{color:var(--green);font-weight:700}.ng{color:var(--red);font-weight:700}
+.ob{background:#f7f9fc;border:1px solid var(--line);border-radius:6px;padding:10px 14px}.ob.warn{background:#fff7e6;border-color:#ffd591}
+.note{color:var(--sub);font-size:12px;margin-top:8px}
+.ph{padding:60px 0;text-align:center;color:#9aa4b5}
+/* 抽屉 / 弹窗 */
+.mask{position:fixed;inset:0;background:rgba(15,23,42,.45);z-index:40;display:flex;justify-content:flex-end}
+.mask.c{justify-content:center;align-items:center;z-index:60}
+.drawer{width:780px;max-width:96vw;height:100%;background:#fff;display:flex;flex-direction:column;box-shadow:-8px 0 30px rgba(0,0,0,.15)}
+.drawer>h2,.dlg>h2{margin:0;padding:14px 20px;font-size:16px;border-bottom:1px solid var(--line);display:flex;align-items:center}
+.drawer>h2 .x,.dlg>h2 .x{margin-left:auto;cursor:pointer;color:#98a2b3;font-size:20px;font-weight:400}
+.drawer .body{flex:1;overflow:auto;padding:6px 22px 20px}
+.drawer .foot,.dlg .foot{padding:12px 20px;border-top:1px solid var(--line);display:flex;gap:10px;justify-content:flex-end}
+.dlg{width:520px;max-width:94vw;max-height:90vh;background:#fff;border-radius:8px;display:flex;flex-direction:column;box-shadow:0 20px 60px rgba(0,0,0,.25)}
+.dlg .body{padding:16px 20px;overflow:auto;line-height:1.8}
+.sec{font-weight:700;font-size:14px;margin:18px 0 10px;display:flex;align-items:center;gap:8px}
+.sec:before{content:"";width:3px;height:14px;background:var(--blue);border-radius:2px}
+.sec small{font-weight:400;color:var(--sub);font-size:12px}
+.fg{display:grid;grid-template-columns:1fr 1fr;gap:12px 20px}
+.f{display:flex;flex-direction:column;gap:4px}.f.full{grid-column:1/-1}
+.f>label{color:#444}.f>label em{color:var(--red);font-style:normal;margin-right:3px}
+.f .inp,.f .sel{width:100%}
+.f .err{color:var(--red);font-size:12px;min-height:0}.f .err:empty{display:none}
+.f.bad .inp,.f.bad .sel{border-color:var(--red)}
+.hint{color:var(--sub);font-size:12px}
+.ck{display:inline-flex;align-items:center;gap:5px;margin-right:16px;cursor:pointer}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips label{padding:3px 11px;border:1px solid #d5dbe8;border-radius:14px;cursor:pointer;font-size:12.5px}
+.chips label:has(input:checked){background:#e7efff;border-color:var(--blue);color:#2459c9}
+.chips input{display:none}
+.toast{position:fixed;top:90px;left:50%;transform:translateX(-50%);background:#1f2a3d;color:#fff;padding:9px 18px;border-radius:6px;z-index:90;display:none;max-width:70vw}
+.file{border:1px dashed #c7d0e0;border-radius:6px;padding:12px;color:var(--sub);text-align:center;cursor:pointer}
+.tl .r{display:flex;gap:12px;padding:8px 0;border-bottom:1px dashed var(--line)}.tl .r:last-child{border:0}.tl .t{color:var(--sub);width:130px;flex:none}
+@media(max-width:1100px){.basic,.grid2,.kpis{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="demo">
+  <b>演示控制</b>
+  <span>当前角色：</span>
+  <select id="role" onchange="setRole(this.value)">
+    <option value="lead">讲师运营负责人（全部权限）</option>
+    <option value="ops">讲师运营（新增 / 编辑）</option>
+    <option value="fin">财务（只读 + 结算数据）</option>
+    <option value="pm">项目经理（只读基础信息）</option>
+  </select>
+  <span class="tip">助教档案的唯一维护入口；结算后台「助教账户」只读同步本页数据</span>
+</div>
+<div class="app">
+  <aside class="side" id="side"></aside>
+  <section class="main">
+    <div class="top"><div class="crumb" id="crumb"></div><span class="user" id="user"></span><span class="logo">51CTO</span></div>
+    <div class="page" id="main"></div>
+  </section>
+</div>
+<div id="layer"></div><div id="layer2"></div>
+<div class="toast" id="toast"></div>
+
+<script>
+/* ========== 基础工具 ========== */
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const money=n=>'¥'+Number(n||0).toLocaleString('zh-CN',{minimumFractionDigits:2,maximumFractionDigits:2});
+const maskP=p=>p?p.slice(0,3)+'****'+p.slice(-4):'<span style="color:var(--red)">待补充</span>';
+const maskI=s=>s?s.slice(0,4)+'**********'+s.slice(-4):'—';
+const tag=(t,c)=>`<span class="tag ${c||'x'}">${t}</span>`;
+const now=()=>{const d=new Date(),p=n=>String(n).padStart(2,'0');return '2026-12-11 '+p(d.getHours())+':'+p(d.getMinutes())};
+function toast(m){const t=$('toast');t.textContent=m;t.style.display='block';clearTimeout(t._h);t._h=setTimeout(()=>t.style.display='none',2400)}
+const PEOPLE={lead:'周敏',ops:'李想',fin:'胡世超',pm:'纪超'};
+const ROLE_NAME={lead:'讲师运营负责人',ops:'讲师运营',fin:'财务',pm:'项目经理'};
+let role='lead';
+const canEdit=()=>role==='lead'||role==='ops',canAdmin=()=>role==='lead',canSettle=()=>role==='lead'||role==='fin';
+
+/* ========== 演示数据 ========== */
+const SRC=['官网投递','内部推荐','机构合作','其他'];
+const DIRS=['人工智能','云计算','数据平台','软件测试','产品经理','敏捷开发','网络安全','销售','技术管理','应用安全'];
+const CITIES=['北京市 / 北京市','上海市 / 上海市','广东省 / 广州市','广东省 / 深圳市','浙江省 / 杭州市','江苏省 / 南京市','江苏省 / 苏州市','四川省 / 成都市','湖北省 / 武汉市'];
+/* 机构档案由讲师系统维护；助教只能挂靠「机构类型＝助教机构」的机构 */
+/* 机构本身已确定；但机构对接人（及其登录账号）可能尚未维护 —— 此时仍可挂靠，只是需去「机构管理」补全机构信息 */
+const ORGS=[{id:'SU200004',name:'成都启航教育科技有限公司',kind:'助教机构',code:'91510100MA6EXAMPL4',rep:'陈思雨',repPhone:'13877777716',acct:'已生成'},{id:'SU200005',name:'北辰教育服务有限公司',kind:'助教机构',code:'91110108MA01EXAMPL3',rep:'',repPhone:'',acct:'未生成'}];
+const orgOf=id=>ORGS.find(o=>o.id===id);
+const orgBad=o=>!!o&&(!o.rep||!o.repPhone);   // 对接人姓名 / 手机号缺失：影响收款主体资料与机构账号生成
+function orgInfo(o){
+  const bad=orgBad(o);
+  return `<div class="info c3"><div class="i"><span>机构全称</span><b>${o.name}</b></div><div class="i"><span>机构类型</span><b>${tag(o.kind,'p')}</b></div><div class="i"><span>统一社会信用代码</span><b>${o.code||'<span style="color:var(--red)">待维护</span>'}</b></div>
+  <div class="i"><span>机构对接人 / 年框代表</span><b>${o.rep||'<span style="color:var(--red)">待维护</span>'}</b></div><div class="i"><span>对接人手机号（机构账号登录用）</span><b>${o.repPhone?maskP(o.repPhone):'<span style="color:var(--red)">待维护</span>'}</b></div><div class="i"><span>机构账号</span><b>${o.acct==='已生成'?tag('已生成','g'):tag(bad?'未生成（需先维护对接人）':'未生成（首次发起课酬申请时生成）','o')}</b></div></div>
+  <div class="note" style="${bad?'color:#ad6800':''}">${bad?'<b>机构信息不完整</b>：对接人未维护，机构账号无法生成、也无法发送机构登录邀请，该机构助教的课酬会提示「收款主体资料缺失」。':''}机构资料由「机构管理」维护，本页仅选择所属机构。<button class="link" onclick="toast('跳转：讲师运营系统 · 机构管理 · '+'${o.name}（演示）')">去机构管理 →</button></div>`;
+}
+/* 讲师库手机号（用于一人一角色的全库查重） */
+const LECT={'13800006218':'刘畅（T10086）','13900008701':'郭晨（T10309）','13600001180':'高远（T10416）','13300005520':'贺敏（T10633）','13300007781':'沈拓（T10640）','13500009902':'许航（T10720）'};
+const mkAcc=(id,o)=>Object.assign({id,created:'2026-10-12 10:00',invited:'2026-10-14 09:30',count:1,wechat:'已绑定',wechatAt:'2026-10-14 09:45',realn:{status:'已完成',idMask:'',at:'2026-10-14 10:00'},pays:[],money:{pending:0,available:0,frozen:0,paid:0},agr:{status:'已签署',year:2026,ver:'V2',signed:'2026-10-14 10:20'},term:'角色默认（助教 30 天）'},o||{});
+const mkA=o=>Object.assign({gender:'女',idNo:'',city:'',company:'',position:'',email:'',source:'官网投递',kind:'个人',org:'',types:['线下助教'],dirs:[],areas:'',remark:'',status:'合作中',created:'2026-10-10 09:00',creator:'李想',times:0,score:0,evaluated:false,acc:null,projects:[],logs:[]},o);
+const A=[
+ mkA({id:'T10231',name:'林晓',phone:'',city:'浙江省 / 杭州市',company:'某科技公司',position:'项目助理',email:'linxiao@example.com',source:'内部推荐',dirs:['产品经理'],times:2,score:4.2,evaluated:true,
+   projects:[['KB202610-0189','企业数字化转型训练营','2026-10-26','线下助教费',2800,'待提交']]}),
+ mkA({id:'T10412',name:'周凯',gender:'男',phone:'13500002204',idNo:'310101199103155678',city:'上海市 / 上海市',company:'某软件公司',position:'工程师',email:'zhoukai@example.com',source:'官网投递',types:['线下助教','线上助教运营'],dirs:['云计算','软件测试'],areas:'上海、苏州、杭州',times:5,score:4.6,evaluated:true,
+   acc:mkAcc('SU100412',{created:'2026-10-16 17:00',invited:'2026-10-18 11:05',wechatAt:'2026-10-18 11:20',realn:{status:'已完成',idMask:'3101**********5678',at:'2026-10-18 11:30'},pays:[{kind:'银行卡',holder:'周凯',num:'6216 **** **** 2204',bank:'中国银行上海分行',changed:'2026-10-18 11:40',wait:false}],money:{pending:1800,available:2400,frozen:0,paid:7200},agr:{status:'待签署',year:2026,ver:'V1',signed:''}}),
+   projects:[['KB202611-0021','AI 产品经理实战班','2026-11-18','线下助教费',1800,'账期中'],['KB202610-0166','AI 产品经理实战班','2026-10-10','线下助教费',2400,'可提现']]}),
+ mkA({id:'T10528',name:'宋琪',phone:'13700003209',idNo:'110101199205122318',city:'北京市 / 北京市',company:'某云服务公司',position:'运维工程师',email:'songqi@example.com',source:'内部推荐',dirs:['云计算','网络安全'],times:6,score:4.8,evaluated:true,
+   acc:mkAcc('SU100528',{created:'2026-09-03 10:00',invited:'2026-09-05 14:12',wechatAt:'2026-09-05 14:30',realn:{status:'已完成',idMask:'1101**********2318',at:'2026-09-05 14:40'},pays:[{kind:'银行卡',holder:'宋琪',num:'6225 **** **** 3209',bank:'招商银行北京分行',changed:'2026-09-05 14:50',wait:false}],money:{pending:3200,available:5200,frozen:2800,paid:9600}}),
+   projects:[['KB202610-0192','云原生架构师认证营','2026-10-30','线下助教费',3200,'账期中'],['KB202610-0150','云原生架构师认证营','2026-10-08','线下助教费',2800,'提现中'],['KB202609-0173','渠道伙伴峰会','2026-09-21','线下助教费',3200,'已到账']]}),
+ mkA({id:'T10901',name:'王欣',phone:'13955667788',city:'广东省 / 广州市',company:'某教育公司',position:'教务专员',email:'wangxin@example.com',source:'机构合作',kind:'机构',org:'SU200004',dirs:['产品经理'],times:3,score:4.5,evaluated:true,
+   acc:{orgId:'SU200004'},projects:[['KB202611-0052','渠道伙伴峰会','2026-11-08','线下助教费',2200,'账期中'],['KB202610-0171','数据分析训练营','2026-10-20','线下助教费',1600,'可提现']]}),
+ mkA({id:'T10902',name:'李佳',phone:'13866778899',city:'江苏省 / 苏州市',company:'某科技公司',position:'运营专员',email:'lijia@example.com',source:'内部推荐',types:['线上助教运营'],dirs:['人工智能']}),
+ mkA({id:'T10650',name:'杨帆',gender:'男',phone:'13900001204',city:'北京市 / 北京市',company:'某互联网公司',position:'运营经理',source:'官网投递',dirs:['数据平台'],times:1,score:4.4,evaluated:true,
+   acc:mkAcc('SU100650',{realn:{status:'未认证',idMask:'',at:''},wechat:'未绑定',wechatAt:'',agr:{status:'待签署',year:2026,ver:'V2',signed:''},money:{pending:0,available:1200,frozen:0,paid:0}}),
+   projects:[['KB202610-0201','金融行业大模型工作坊','2026-10-12','线上助教运营费',1200,'可提现']]}),
+ mkA({id:'T10903',name:'曹宇',gender:'男',phone:'13700005561',idNo:'510104199308120016',city:'四川省 / 成都市',company:'某软件公司',position:'测试工程师',source:'官网投递',dirs:['软件测试'],times:4,score:4.3,evaluated:true,
+   acc:mkAcc('SU100903',{realn:{status:'已完成',idMask:'5101**********0017',at:'2026-10-12 10:30'},pays:[{kind:'支付宝',holder:'曹宇',num:'137****5561',bank:'',changed:'2026-10-12 10:40',wait:false}],money:{pending:1600,available:800,frozen:0,paid:4800}}),
+   projects:[['KB202611-0030','数据分析训练营','2026-11-12','线下助教费',1600,'账期中'],['KB202610-0160','数据分析训练营','2026-10-05','线下助教费',800,'可提现']]}),
+ mkA({id:'T10904',name:'孙悦',phone:'18600004412',city:'上海市 / 上海市',source:'内部推荐',times:2,score:4.0,evaluated:true,
+   acc:mkAcc('SU100904',{money:{pending:0,available:0,frozen:0,paid:3600}}),projects:[['KB202609-0120','项目管理认证班','2026-09-18','线下助教费',3600,'已到账']]}),
+ mkA({id:'T10905',name:'陈瑶',phone:'13300009041',city:'湖北省 / 武汉市',company:'某培训机构',position:'教务',source:'官网投递',types:['线上助教运营'],times:3,score:4.6,evaluated:true,
+   acc:mkAcc('SU100619',{realn:{status:'已完成',idMask:'4201**********6210',at:'2026-10-02 10:30'},pays:[{kind:'银行卡',holder:'陈瑶',num:'6222 **** **** 6210',bank:'工商银行武汉分行',changed:'2026-10-02 10:40',wait:false}],money:{pending:0,available:0,frozen:6600,paid:5200}}),
+   projects:[['KB202610-0140','数据分析训练营','2026-10-07','线上助教运营费',6600,'提现中'],['KB202609-0088','数据分析训练营','2026-09-12','线上助教运营费',5200,'已到账']]}),
+ mkA({id:'T10906',name:'赵一鸣',gender:'男',phone:'13688003377',city:'四川省 / 成都市',source:'机构合作',kind:'机构',org:'SU200004',dirs:['敏捷开发'],times:1,score:4.7,evaluated:true,
+   acc:{orgId:'SU200004'},projects:[['KB202611-0060','研发效能公开课','2026-11-14','线下助教费',1800,'账期中']]}),
+ mkA({id:'T10705',name:'吴悦',phone:'13644448806',city:'北京市 / 北京市',company:'某培训机构',position:'教务',source:'机构合作',kind:'机构',org:'SU200005',dirs:['数据平台'],times:3,score:4.5,evaluated:true,
+   acc:{orgId:'SU200005'},projects:[['KB202611-0045','数据分析训练营','2026-11-12','线下助教费',2200,'待提交'],['KB202610-0170','数据分析训练营','2026-10-22','线下助教费',1600,'待提交']]}),
+ mkA({id:'T10907',name:'何婷',phone:'15800002290',city:'广东省 / 深圳市',source:'官网投递',times:1,score:4.1,evaluated:true,
+   projects:[['KB202611-0071','AI 产品经理实战班','2026-11-25','线下助教费',1500,'待提交']]})
+];
+A.forEach(a=>{a.logs.push({at:a.created,who:a.creator,act:'新增助教',note:'来源：'+a.source+(a.kind==='机构'?'；所属机构：'+orgOf(a.org).name:'')});});
+
+/* ========== 业务规则函数 ========== */
+const missing=a=>{const m=[];if(!a.name)m.push('真实姓名');if(!a.phone)m.push('登记手机号');if(!a.evaluated)m.push('项目评价');if(a.kind==='机构'&&orgBad(orgOf(a.org)))m.push('机构对接人');return m};
+const sumB=(a,st)=>a.projects.filter(p=>p[5]===st).reduce((n,p)=>n+p[4],0);
+const funds=a=>a.acc&&!a.acc.orgId?a.acc.money:{pending:sumB(a,'账期中'),available:sumB(a,'可提现'),frozen:sumB(a,'提现中'),paid:sumB(a,'已到账')};
+const kindLocked=a=>!!a&&a.projects.some(p=>p[5]!=='已到账');           // 存在未结清账单：禁止变更合作主体
+const nameLocked=a=>!!a&&!!a.acc&&!!a.acc.realn&&a.acc.realn.status==='已完成'; // 实名完成后姓名锁定
+function accTag(a){if(!a.acc)return tag('未生成','x');if(a.acc.orgId)return tag('随机构账户','b');return tag('已开户','g')+' '+tag(a.acc.wechat==='已绑定'?'微信已绑定':'微信未绑定',a.acc.wechat==='已绑定'?'g':'o')}
+function pushLog(a,act,note){a.logs.unshift({at:now(),who:PEOPLE[role]+'（'+ROLE_NAME[role]+'）',act,note:note||''})}
+
+/* ========== 状态 ========== */
+const PS=10;
+let view='list',cur=null,tab='info',page=1,refreshed='刚刚',reveal={},editId=null;
+let F={name:'',phone:'',wx:''};
+function setRole(r){role=r;if(view==='detail'&&tab==='settle'&&!canSettle())tab='info';closeAll();render()}
+function go(v,id){view=v;if(id)cur=id;tab='info';reveal={};window.scrollTo(0,0);render()}
+function setTab(t){tab=t;render()}
+function refresh(){refreshed=now().slice(11)+':00';toast('已重新读取结算系统数据');render()}
+function closeAll(){$('layer').innerHTML='';$('layer2').innerHTML=''}
+const find=id=>A.find(x=>x.id===id);
+
+/* ========== 外框：侧栏 / 面包屑 ========== */
+const MENUS=[['讲师运营系统','teacher'],['助教运营系统','assist'],['自有版权管理'],['企业管理'],['结算管理'],['未结算数据'],['内容管理'],['在线课程检索'],['系统管理'],['官网资讯'],['项目功能'],['开发专用'],['系统日志'],['项目管理'],['测评管理']];
+let openT=false;
+function renderSide(){
+  $('side').innerHTML=MENUS.map(m=>{
+    if(m[1]==='teacher')return `<div class="m" onclick="openT=!openT;renderSide()"><i></i>${m[0]}<span class="ar">${openT?'︿':'﹀'}</span></div>`+(openT?`<div class="sub"><div class="m" onclick="toast('讲师运营系统为原有模块，本页不展开')">全部讲师</div><div class="m" onclick="toast('讲师运营系统为原有模块，本页不展开')">讲师机构档案</div></div>`:'');
+    if(m[1]==='assist')return `<div class="m cur"><i></i>${m[0]}<span class="ar">︿</span></div><div class="sub"><div class="m on" onclick="go('list')">助教账户管理</div></div>`;
+    return `<div class="m" onclick="toast('「${m[0]}」为原有模块，本原型不展开')"><i></i>${m[0]}<span class="ar">﹀</span></div>`;
+  }).join('');
+}
+function renderCrumb(){
+  const c=view==='edit'?`<a onclick="go('list')">助教账户管理</a><i>/</i><a onclick="go('detail','${cur}')">助教详情</a><i>/</i><span>编辑助教</span>`:view==='detail'||view==='new'?`<a onclick="go('list')">助教账户管理</a><i>/</i><span>${view==='new'?'添加助教':'助教详情'}</span>`:`<span>助教账户管理</span>`;
+  $('crumb').innerHTML=`<a>首页</a><i>/</i><a>助教运营系统</a><i>/</i>${c}`;
+  $('user').textContent=PEOPLE[role]+' · '+ROLE_NAME[role];
+}
+function render(){renderSide();renderCrumb();$('main').innerHTML=view==='list'?listView():view==='new'||view==='edit'?formView():detailView()}
+
+/* ========== 列表页（沿用原方案「助教账户」列表） ========== */
+const termOf=a=>a.acc&&a.acc.term?+a.acc.term.match(/(\d+) 天/)[1]:30;
+const wxOf=a=>a.acc&&a.acc.orgId?'由机构账户登录':(a.acc?a.acc.wechat:'未绑定');
+const bankOf=a=>a.acc&&a.acc.orgId?'归属机构':(a.acc&&a.acc.pays.length?'已完善':'未填写');
+function filtered(){
+  return A.filter(a=>{
+    if(F.name&&!a.name.includes(F.name))return false;
+    if(F.phone&&!a.phone.includes(F.phone))return false;
+    if(F.wx&&wxOf(a)!==F.wx)return false;
+    return true;
+  });
+}
+function listView(){
+  const rows=filtered(),pages=Math.max(1,Math.ceil(rows.length/PS));if(page>pages)page=pages;
+  const pg=rows.slice((page-1)*PS,page*PS);
+  const fl=(l,h)=>`<label class="fl"><span>${l}</span>${h}</label>`;
+  return `<div class="filters" style="padding:0 0 12px">
+    ${fl('姓名',`<input id="q_name" class="inp" placeholder="请输入" value="${esc(F.name)}">`)}
+    ${fl('手机号',`<input id="q_phone" class="inp" placeholder="请输入" value="${esc(F.phone)}">`)}
+    ${fl('微信绑定',`<select id="q_wx" class="sel"><option value="">全部绑定状态</option><option${F.wx==='已绑定'?' selected':''}>已绑定</option><option${F.wx==='未绑定'?' selected':''}>未绑定</option></select>`)}
+    <span style="display:flex;gap:10px"><button class="btn pri" onclick="doQuery()">查询</button><button class="btn" onclick="doReset()">重置</button><button class="btn" onclick="doExport()">导出</button></span>
+  </div>
+  <div class="pt"><span class="r">${canEdit()?`<button class="btn pri" onclick="go('new')">添加助教</button>`:''}</span></div>
+  <div class="card"><div class="tw"><table><thead><tr><th>助教姓名</th><th>手机号</th><th>角色</th><th>合作主体</th><th>账期（天）</th><th>微信绑定</th><th>收款账户</th><th>操作</th></tr></thead><tbody>
+   ${pg.length?pg.map(a=>{const org=!!(a.acc&&a.acc.orgId),wx=wxOf(a),bk=bankOf(a);return `<tr>
+     <td><b>${esc(a.name)}</b></td><td class="nw">${a.phone?maskP(a.phone):'—'}</td><td>助教</td>
+     <td>${a.kind==='机构'?tag('机构','b')+' '+esc(orgOf(a.org).name):'个人'}</td>
+     <td>${a.kind==='机构'?'<span class="sub-t">随机构账户</span>':termOf(a)+' 天'}</td>
+     <td>${org||a.kind==='机构'?'<span class="sub-t">由机构账户登录</span>':tag(wx,wx==='已绑定'?'g':'o')}</td>
+     <td>${a.kind==='机构'?'<span class="sub-t">归属机构</span>':tag(bk,bk==='已完善'?'g':'x')}</td>
+     <td class="nw"><button class="link" onclick="go('detail','${a.id}')">查看详情</button></td></tr>`}).join(''):`<tr><td colspan="8" class="empty">没有符合条件的助教</td></tr>`}
+   </tbody></table></div>
+   ${pager(rows.length,pages)}
+  </div>`;
+}
+function pager(total,pages){
+  let h=`<div class="pager"><span>共 ${total} 条</span><span>${PS}条/页</span><a class="pg ${page<=1?'dis':''}" onclick="setPage(${page-1})">‹</a>`;
+  for(let i=1;i<=pages;i++)h+=`<a class="pg ${i===page?'on':''}" onclick="setPage(${i})">${i}</a>`;
+  return h+`<a class="pg ${page>=pages?'dis':''}" onclick="setPage(${page+1})">›</a></div>`;
+}
+function setPage(p){const pages=Math.max(1,Math.ceil(filtered().length/PS));if(p<1||p>pages)return;page=p;render()}
+function doQuery(){F.name=$('q_name').value.trim();F.phone=$('q_phone').value.trim();F.wx=$('q_wx').value;page=1;render()}
+function doReset(){Object.keys(F).forEach(k=>F[k]='');page=1;render()}
+function doExport(){
+  const head=['助教姓名','手机号','角色','合作主体','账期（天）','微信绑定','收款账户'];
+  const rows=filtered().map(a=>{const org=a.kind==='机构';return [a.name,a.phone?a.phone.slice(0,3)+'****'+a.phone.slice(-4):'','助教',org?'机构 · '+orgOf(a.org).name:'个人',org?'随机构账户':termOf(a),wxOf(a),bankOf(a)]});
+  const csv=[head].concat(rows).map(r=>r.map(x=>'"'+String(x==null?'':x).replace(/"/g,'""')+'"').join(',')).join('\n');
+  const el=document.createElement('a');el.href=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'}));el.download='助教账户.csv';document.body.appendChild(el);el.click();el.remove();
+  toast('已导出 '+rows.length+' 条（手机号脱敏）');
+}
+
+/* ========== 添加 / 编辑助教（同一张表单页，沿用原方案「添加助教」） ========== */
+const blankN=()=>({name:'',gender:'男',idNo:'',phone:'',entity:'个人',orgId:''});
+let N=blankN(),EDT=null;
+const FS=()=>view==='edit'?EDT:N;
+function formView(){
+  const edit=view==='edit',S=FS(),a=edit?find(EDT.id):null;
+  const nl=edit&&nameLocked(a),kl=edit&&kindLocked(a),org=S.entity==='机构';
+  const f=(label,body,req,hint)=>`<div class="f"><label>${req?'<em>*</em>':''}${label}</label>${body}${hint?`<div class="hint">${hint}</div>`:''}</div>`;
+  const body=f('助教姓名（须与身份证一致）',`<input class="inp" value="${esc(S.name)}" placeholder="请输入姓名"${nl?' disabled':''} oninput="FS().name=this.value">`,1,nl?'🔒 实名认证已完成，姓名已锁定，不可修改':'')+
+   f('性别',`<select class="sel" onchange="FS().gender=this.value"><option${S.gender==='男'?' selected':''}>男</option><option${S.gender==='女'?' selected':''}>女</option></select>`)+
+   f('身份证号',`<input class="inp" maxlength="18" value="${esc(S.idNo)}" placeholder="请输入18位身份证号" oninput="FS().idNo=this.value">`)+
+   f('手机号',`<input class="inp" maxlength="11" value="${esc(S.phone)}" placeholder="${org?'机构助教不登录小程序，可不填':'请输入11位手机号'}" oninput="FS().phone=this.value">`,org?0:1,edit&&a.acc?'账号已生成：修改手机号后，助教需用新手机号重新登录并重新绑定微信':'')+
+   f('合作主体',`<select class="sel"${kl?' disabled':''} onchange="FS().entity=this.value;FS().orgId='';render()"><option${!org?' selected':''}>个人</option><option${org?' selected':''}>机构</option></select>`,0,kl?'🔒 存在未结清课酬，暂不可变更合作主体':'')+
+   (org?f('所属机构',`<select class="sel"${kl?' disabled':''} onchange="FS().orgId=this.value;render()"><option value="">请选择机构账户</option>${ORGS.map(o=>`<option value="${o.id}"${S.orgId===o.id?' selected':''}>${o.name}</option>`).join('')}</select>${S.orgId||kl?'':`<div class="hint" style="margin-top:6px">找不到机构？<button class="link" onclick="toast('跳转：讲师运营系统 · 机构管理（演示）')">去创建机构账户</button></div>`}`,1):'');
+  return `<div class="pt"><h2>${edit?'编辑助教 · '+esc(a.name)+'（'+a.id+'）':'添加助教'}</h2></div>
+  <div class="card"><h3>助教信息</h3><div class="bd"><div class="fg3">${body}</div></div></div>
+  <div class="note" style="margin:14px 4px 0;line-height:1.9;font-size:13px"><div style="font-weight:600;margin-bottom:2px">填写说明</div><ol style="margin:0;padding-left:20px"><li>助教需手动录入，姓名须与身份证一致。</li><li>手机号用于登录小程序和接收邀请，与账户一对一。</li><li>合作主体选“机构”时，该助教不单独生成小程序账号，课酬归属所选机构，由机构对接人登录并提现；手机号可不填。</li></ol></div>
+  <div class="fbar"><button class="btn" onclick="${edit?`go('detail','${a.id}')`:`go('list')`}">${edit?'返回详情':'返回列表'}</button><button class="btn pri" onclick="${edit?'saveEdit()':'createAcc()'}">${edit?'保存':'创建账户'}</button></div>`;
+}
+function createAcc(){
+  const name=N.name.trim(),ph=N.phone.trim(),idn=N.idNo.trim().toUpperCase(),isOrg=N.entity==='机构';
+  if(!name){toast('请填写助教姓名');return}
+  if(!/^[\u4e00-\u9fa5·]{2,20}$/.test(name)){toast('助教姓名不规范：仅限 2–20 个汉字');return}
+  if(isOrg&&!N.orgId){toast('请选择所属机构：合作主体为机构时必须归属到已创建的机构账户');return}
+  if(!isOrg&&!/^1\d{10}$/.test(ph)){toast('手机号格式不正确：请填写完整的11位手机号');return}
+  if(isOrg&&ph&&!/^1\d{10}$/.test(ph)){toast('手机号格式不正确：请填写完整的11位手机号，或留空');return}
+  if(ph){const dup=A.find(x=>x.phone===ph);if(dup){toast('无法创建：该手机号已是助教「'+dup.name+'」');return}if(LECT[ph]){toast('无法创建：该手机号已是讲师「'+LECT[ph]+'」，一人只能有一个角色');return}}
+  if(idn&&!/^\d{17}[\dX]$/.test(idn)){toast('身份证号格式不正确：请填写18位身份证号');return}
+  if(idn&&A.some(x=>x.idNo===idn)){toast('无法创建：该身份证号已存在');return}
+  const id='T'+(Math.max(...A.map(x=>+x.id.slice(1)))+1);
+  const a=mkA({id,name,phone:ph,gender:N.gender,idNo:idn,kind:isOrg?'机构':'个人',org:isOrg?N.orgId:'',creator:PEOPLE[role],created:now()});
+  a.logs.push({at:a.created,who:PEOPLE[role]+'（'+ROLE_NAME[role]+'）',act:'新增助教',note:'来源：'+a.source+(isOrg?'；所属机构：'+orgOf(a.org).name:'')});
+  A.push(a);N=blankN();
+  toast('账户已创建：'+name+'，首次有课酬入账时将发送小程序登录邀请');go('detail',id);
+}
+
+/* ========== 详情页（按助教自己的信息展示） ========== */
+function detailView(){
+  const a=find(cur);if(!a)return '<div class="ph">助教不存在</div>';
+  const T=[['info','助教详情']];
+  const tabs=T.map(x=>`<a class="${tab===x[0]?'on':''}" onclick="setTab('${x[0]}')">${x[1]}</a>`).join('')+(canSettle()?`<a class="hot ${tab==='settle'?'on':''}" onclick="setTab('settle')">结算账户</a>`:'');
+  const btns=`<button class="btn" onclick="go('list')">返回列表</button>${canEdit()?`<button class="btn pri" onclick="openForm('${a.id}')">编辑资料</button>`:''}`;
+  const body={info:()=>infoTab(a),settle:()=>settleView(a)}[tab]();
+  return `<div class="tabs">${tabs}<span class="btns">${btns}</span></div><div style="height:14px"></div>${body}`;
+}
+function sens(a,key,full,masked){const on=reveal[key];return `${on?esc(full):masked} <button class="link" onclick="rev('${a.id}','${key}')">${on?'隐藏':'查看'}</button>`}
+function rev(id,key){const a=find(id);reveal[key]=!reveal[key];if(reveal[key]){pushLog(a,'查看明文',key==='ph'?'登记手机号':'身份证号');toast('已记录本次查看日志')}else toast('已重新脱敏');render()}
+function infoTab(a){
+  const org=a.kind==='机构';
+  return `<div class="card"><h3>基本信息</h3><div class="bd"><div class="info c3">
+   <div class="i"><span>助教ID</span><b>${a.id}</b></div><div class="i"><span>姓名</span><b>${esc(a.name)}</b></div><div class="i"><span>性别</span><b>${a.gender}</b></div>
+   <div class="i"><span>登记手机号</span><b>${a.phone?(canEdit()||canSettle()?sens(a,'ph',a.phone,maskP(a.phone)):maskP(a.phone)):maskP('')}</b></div>
+   <div class="i"><span>身份证号</span><b>${a.idNo?(canEdit()||canSettle()?sens(a,'id',a.idNo,maskI(a.idNo)):maskI(a.idNo)):'<span class="sub-t">未录入</span>'}</b></div>
+   <div class="i"><span>合作主体</span><b>${org?tag('机构','p'):tag('个人','b')}</b></div>
+   ${org?`<div class="i"><span>所属机构</span><b>${esc(orgOf(a.org).name)}</b></div>`:''}
+  </div></div></div>`;
+}
+const BST={'待提交':'x','审批中':'o','账期中':'p','可提现':'g','提现中':'o','已到账':'b'};
+function billTable(a,payee){
+  return `<table><thead><tr><th>账单号</th><th>项目</th><th>培训日期</th><th>收款主体</th><th>金额</th><th>状态</th></tr></thead><tbody>`+
+  (a.projects.length?a.projects.map(p=>`<tr><td><a class="link" href="./后台.html#/bills/detail?id=${p[0]}" target="_blank">${p[0]}</a></td><td>${p[1]}</td><td>${p[2]}</td><td>${payee}</td><td>${money(p[4])}</td><td>${tag(p[5],BST[p[5]])}</td></tr>`).join(''):`<tr><td colspan="6" class="empty">暂无合作项目，尚未发生课酬</td></tr>`)+`</tbody></table>`;
+}
+
+/* ---------- 结算账户（样式与讲师系统「结算账户」保持一致） ---------- */
+const D2={};
+const dr=a=>D2[a.id]||(D2[a.id]={name:a.name,phone:a.phone,org:a.org});
+const ORG_X={'SU200004':{pays:[{kind:'对公银行账户',holder:'成都启航教育科技有限公司',num:'5110 **** **** 6688',bank:'招商银行成都分行',changed:'2026-10-20 10:00'}],agr:[{year:2026,status:'已通过',signer:'陈思雨',ver:'V1',invited:'2026-10-18',file:'启航_2026年框_盖章版.pdf',up:'陈思雨 · 2026-10-20 14:20',note:'财务已审核通过 2026-10-22'}]}};
+function validateP(a,d){
+  const e={};
+  if(a.kind==='个人'){
+    if(!nameLocked(a)){if(!d.name.trim())e.name='请填写结算人真实姓名';else if(!/^[\u4e00-\u9fa5·]{2,20}$/.test(d.name.trim()))e.name='仅限 2–20 个汉字，须与身份证姓名一致'}
+    if(!(a.acc)){
+      const p=d.phone.trim();
+      if(!p)e.phone='请填写登记手机号';else if(!/^1\d{10}$/.test(p))e.phone='请输入 11 位有效手机号';
+      else{const dup=A.find(x=>x.phone===p&&x.id!==a.id);if(dup)e.phone='该手机号已是助教「'+dup.name+'」';else if(LECT[p])e.phone='该手机号已是讲师「'+LECT[p]+'」，一人只能有一个角色'}
+    }
+  }else if(!d.org)e.org='请选择所属机构';
+  return e;
+}
+function sf(label,req,body,err,hint){return `<div class="sf"><label>${req?'<em>*</em>':''}${label}</label>${body}${err?`<div class="serr">${err}</div>`:''}${hint?`<div class="shint">${hint}</div>`:''}</div>`}
+function profileCard(a){
+  const d=dr(a),e=d.tried?validateP(a,d):{},org=a.kind==='机构',nl=nameLocked(a)&&!org,pl=!org&&!!a.acc,kl=org&&!!a.acc&&kindLocked(a);
+  let body=sf('合作主体 / 收款主体',false,`<div style="height:34px;display:flex;align-items:center;gap:8px">${tag(org?'机构助教':'个人助教',org?'o':'b')}<span style="color:var(--sub)">${org?'收款主体为所属机构':'收款主体为本人'}</span></div>`);
+  if(!org){
+    body+=sf('结算人真实姓名',true,`<input class="sip ${e.name?'bad':''}" ${nl?'disabled':''} value="${esc(d.name)}" placeholder="须与身份证姓名一致" onchange="D2['${a.id}'].name=this.value;render()">`,e.name,nl?'🔒 已通过云账户二要素实名，不允许修改':'用于实名、收款户名与课酬单据；实名通过后锁定');
+    body+=sf('登记手机号',true,`<input class="sip ${e.phone?'bad':''}" ${pl?'disabled':''} maxlength="11" value="${esc(pl?a.phone:d.phone)}" placeholder="11 位手机号" onchange="D2['${a.id}'].phone=this.value.trim();render()">`,e.phone,pl?'🔒 账号已生成，后台不可修改。如需更换，由助教本人在小程序「账号与安全」中操作（旧号立即失效、微信自动解绑）':'小程序微信授权登录与邀请短信使用；全局唯一；账号生成后后台不可再改');
+  }else{
+    body+=sf('所属机构',true,`<select class="sip ${e.org?'bad':''}" ${kl?'disabled':''} onchange="D2['${a.id}'].org=this.value;render()"><option value="">请选择所属机构</option>${ORGS.map(o=>`<option value="${o.id}"${d.org===o.id?' selected':''}>${o.name}</option>`).join('')}</select>`,e.org,kl?'🔒 账号已生成且仍有未结清课酬，暂不能更换所属机构':'旗下助教不能自行收款，课酬统一进入机构账户');
+    body+=`<div class="orgbox">${d.org?orgInfo(orgOf(d.org)):'<span class="note">选择所属机构后在此显示机构资料（只读）</span>'}</div>`;
+  }
+  return `<div class="card"><h3>结算档案<small>可编辑 · 维护助教的结算人姓名、手机号与收款主体</small></h3><div class="bd">
+   <div class="sform">${body}</div>
+   <div class="acts"><button class="btn pri" onclick="saveProfile('${a.id}')">保存</button><button class="btn" onclick="delete D2['${a.id}'];render()">重置</button></div></div></div>`;
+}
+function saveProfile(id){
+  const a=find(id),d=dr(a),e=validateP(a,d);
+  if(Object.keys(e).length){d.tried=true;render();toast('保存失败：请先修正标红字段');return}
+  const ch=[];
+  if(a.kind==='个人'){
+    if(!nameLocked(a)&&d.name.trim()!==a.name){ch.push('姓名：'+a.name+' → '+d.name.trim());a.name=d.name.trim()}
+    if(!a.acc&&d.phone.trim()!==a.phone){ch.push('手机号');a.phone=d.phone.trim()}
+  }else if(d.org!==a.org){ch.push('所属机构：'+orgOf(a.org).name+' → '+orgOf(d.org).name);a.org=d.org}
+  if(ch.length)pushLog(a,'编辑结算档案','变更：'+ch.join('；'));
+  delete D2[id];toast('已保存');render();
+}
+function settleView(a){
+  const ret=!a.acc?`<div class="card"><div class="bd empty" style="padding:34px 0">结算账号尚未生成，暂无结算系统数据。<br><span class="note">账号在「确认发起课酬申请」校验通过时生成；邀请短信在审批通过时发送，驳回不发送。</span></div></div>`:(a.kind==='机构'?orgSettle(a):personSettle(a));
+  return profileCard(a)+`<div style="height:6px"></div>`+ret;
+}
+function payTable(pays,org){
+  return `<table><thead><tr><th>账户类型</th><th>户名</th><th>账号（脱敏）</th><th>开户行</th><th>${org?'户名与机构全称':'户名与本人'}</th><th>接口核验</th><th>最近修改</th><th>状态</th></tr></thead><tbody>`+
+  (pays.length?pays.map(p=>`<tr><td>${p.kind}</td><td>${esc(p.holder)}</td><td>${p.num}</td><td>${p.bank||'—'}</td><td>${tag('一致','g')}</td><td>${tag('户名与账号匹配','g')}</td><td>${p.changed}</td><td>${p.wait?tag('变更等待期中','o')+'<div class="note" style="margin:0">提现须短信二次验证</div>':tag('正常','g')}</td></tr>`).join(''):`<tr><td colspan="8" class="empty">尚未绑定收款账户</td></tr>`)+`</tbody></table>`;
+}
+function wdRows(a){
+  const m=a.projects.filter(p=>p[5]==='提现中'||p[5]==='已到账'),k=a.acc&&a.acc.pays&&a.acc.pays[0]?a.acc.pays[0].kind:'—';
+  return `<table><thead><tr><th>提现单号</th><th>类型</th><th>提现方式</th><th>金额</th><th>状态</th><th>发起时间</th></tr></thead><tbody>`+
+  (m.length?m.map(p=>`<tr><td>TX${p[0].replace(/\D/g,'')}</td><td>普通提现</td><td>${k}</td><td>${money(p[4])}</td><td>${tag(p[5],p[5]==='已到账'?'g':'o')}</td><td>${p[2]}</td></tr>`).join(''):`<tr><td colspan="6" class="empty">暂无提现记录</td></tr>`)+`</tbody></table>`;
+}
+function personSettle(a){
+  const x=a.acc;
+  return `<div class="card"><h3>实名认证（云账户二要素）</h3><div class="bd"><div class="info">
+   <div class="i"><span>实名状态</span><b>${tag(x.realn.status,x.realn.status==='已完成'?'g':'o')}</b></div><div class="i"><span>认证姓名</span><b>${x.realn.status==='已完成'?esc(a.name):'-'}</b></div>
+   <div class="i"><span>证件号</span><b>${x.realn.idMask||'-'}</b></div><div class="i"><span>认证时间</span><b>${x.realn.at||'-'}</b></div></div>
+   <div class="note">核验口径：姓名 + 身份证号；姓名由助教运营系统带出，不可在结算侧修改。</div></div></div>
+  <div class="card"><h3>收款账户（${x.pays.length} 个）</h3>${payTable(x.pays,false)}</div>
+  <div class="card"><h3>年框协议（按自然年度）</h3><table><thead><tr><th>自然年度</th><th>状态</th><th>签署人</th><th>版本</th><th>邀约时间</th><th>签约时间</th><th>协议附件</th></tr></thead><tbody><tr><td>${x.agr.year} 年</td><td>${tag(x.agr.signed?'已签署':'待签署',x.agr.signed?'g':'o')}</td><td>${esc(a.name)}</td><td>${x.agr.ver}</td><td>${(x.invited||'—').slice(0,10)}</td><td>${x.agr.signed||'—'}</td><td>${x.agr.signed?`<button class="link" onclick="toast('下载协议 PDF（演示）')">下载协议 PDF</button>`:'<span class="note">未签署，暂无附件</span>'}</td></tr></tbody></table></div>
+  <div class="card"><h3>课酬账单</h3>${billTable(a,esc(a.name)+'（个人）')}</div>
+  <div class="card"><h3>提现记录</h3>${wdRows(a)}</div>`;
+}
+function orgSettle(a){
+  const o=orgOf(a.org),X=ORG_X[o.id]||{pays:[],agr:[]},tc={'已通过':'g','待审核':'o','已驳回':'r','待上传':'x'};
+  return `<div class="notice warn"><span>机构旗下助教<b>不能自行收款</b>：课酬统一进入机构账户，本人不单独开户、提现、签年框、做实名。本页资金仅汇总<b>本人名下课酬</b>，不展示机构整体余额。</span></div>
+  <div class="card"><h3>实名认证</h3><div class="bd"><div class="info"><div class="i"><span>实名状态</span><b>${tag('不适用','x')}</b></div><div class="i"><span>收款主体</span><b>${o.name}</b></div></div><div class="note">机构协议由对接人线下盖章后上传，财务审核，不做个人实名。</div></div></div>
+  <div class="card"><h3>机构收款账户（${X.pays.length} 个）</h3>${payTable(X.pays,true)}</div>
+  <div class="card"><h3>机构年框协议</h3><table><thead><tr><th>自然年度</th><th>状态</th><th>签署人（对接人）</th><th>版本</th><th>邀约时间</th><th>协议文件</th><th>审核情况</th></tr></thead><tbody>${X.agr.length?X.agr.map(r=>`<tr><td>${r.year} 年</td><td>${tag(r.status,tc[r.status])}</td><td>${r.signer}</td><td>${r.ver}</td><td>${r.invited}</td><td><button class="link" onclick="toast('预览协议文件（演示）')">${r.file}</button><div class="note" style="margin:0">${r.up}</div></td><td>${r.note}</td></tr>`).join(''):`<tr><td colspan="7" class="empty">暂无年框协议</td></tr>`}</tbody></table></div>
+  <div class="card"><h3>本人名下课酬账单</h3>${billTable(a,o.name)}</div>
+  <div class="card"><h3>相关提现记录</h3>${wdRows(a)}</div>`;
+}
+
+/* ========== 编辑助教（进入编辑页，与添加页一致） ========== */
+function openForm(id){
+  const a=find(id);EDT={id,name:a.name,gender:a.gender,idNo:a.idNo,phone:a.phone,entity:a.kind,orgId:a.org};
+  closeAll();view='edit';cur=id;window.scrollTo(0,0);render();
+}
+function saveEdit(){
+  const old=find(EDT.id),S=EDT,isOrg=S.entity==='机构',kind=kindLocked(old)?old.kind:S.entity;
+  const d={name:nameLocked(old)?old.name:S.name.trim(),phone:S.phone.trim(),gender:S.gender,idNo:S.idNo.trim().toUpperCase(),kind,org:kind==='机构'?S.orgId:''};
+  if(!d.name){toast('请填写助教姓名');return}
+  if(!/^[\u4e00-\u9fa5·]{2,20}$/.test(d.name)){toast('助教姓名不规范：仅限 2–20 个汉字');return}
+  if(kind==='机构'&&!d.org){toast('请选择所属机构：合作主体为机构时必须归属到已创建的机构账户');return}
+  if(kind==='个人'&&!/^1\d{10}$/.test(d.phone)){toast('手机号格式不正确：请填写完整的11位手机号');return}
+  if(d.phone){
+    if(!/^1\d{10}$/.test(d.phone)){toast('手机号格式不正确：请填写完整的11位手机号，或留空');return}
+    const dup=A.find(x=>x.phone===d.phone&&x.id!==old.id);if(dup){toast('无法保存：该手机号已是助教「'+dup.name+'」');return}
+    if(LECT[d.phone]){toast('无法保存：该手机号已是讲师「'+LECT[d.phone]+'」，一人只能有一个角色');return}
+  }
+  if(d.idNo){
+    if(!/^\d{17}[\dX]$/.test(d.idNo)){toast('身份证号格式不正确：请填写18位身份证号');return}
+    const dup=A.find(x=>x.idNo===d.idNo&&x.id!==old.id);if(dup){toast('无法保存：该身份证号已存在于助教「'+dup.name+'」');return}
+  }
+  if(old.acc&&old.phone!==d.phone)return confirmBox('修改登记手机号','该助教已生成结算账号。修改后助教需用新手机号重新登录并重新绑定微信，变更将同步结算系统并记录日志。确认修改吗？',()=>commit(d,old));
+  commit(d,old);
+}
+const LBL={name:'姓名',phone:'手机号',gender:'性别',idNo:'身份证号',kind:'合作主体',org:'所属机构'};
+function commit(d,old){
+  const ch=Object.keys(d).filter(k=>d[k]!==old[k]);
+  Object.assign(old,d);pushLog(old,'编辑资料',ch.length?'变更：'+ch.map(k=>LBL[k]).join('、'):'无字段变化');
+  delete D2[old.id];EDT=null;go('detail',old.id);toast('已保存'+(old.acc?'，已同步结算系统':''));
+}
+
+/* ========== 通用弹窗：确认 / 停用 / 恢复 / 导入 ========== */
+function confirmBox(title,msg,ok){
+  window._ok=ok;$('layer2').innerHTML=`<div class="mask c"><div class="dlg"><h2>${title}<span class="x" onclick="$('layer2').innerHTML=''">×</span></h2><div class="body">${msg}</div><div class="foot"><button class="btn" onclick="$('layer2').innerHTML=''">取消</button><button class="btn pri" onclick="$('layer2').innerHTML='';window._ok()">确认</button></div></div></div>`;
+}
+render();
+/* 深链：#detail/T10412[/settle]、#edit/T10412、#new；供结算后台「去助教运营系统维护」跳转 */
+(function(){
+  const h=location.hash.replace('#','').split('/');
+  if(h[0]==='detail'&&find(h[1])){go('detail',h[1]);if(h[2])tab=h[2];render()}
+  else if(h[0]==='edit'&&find(h[1]))openForm(h[1]);
+  else if(h[0]==='new')go('new');
+})();
+</script>
+<script src="./返回目录.js" data-style="top:5px;left:20px"></script>
+</body>
+</html>

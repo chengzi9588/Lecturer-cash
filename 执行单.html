@@ -66,7 +66,7 @@ textarea{height:56px;padding:8px 10px;resize:vertical}
 .dd{position:absolute;left:0;right:0;top:100%;margin-top:2px;background:#fff;border:1px solid #d1d5db;border-radius:3px;box-shadow:0 6px 18px rgba(0,0,0,.1);z-index:20;max-height:220px;overflow:auto;display:none}
 .dd.on{display:block}.dd .it{padding:6px 10px;cursor:pointer;display:flex;justify-content:space-between;gap:8px}
 .dd .it:hover{background:#f3f6ff}.dd .it.off{color:#b4b9c2;cursor:not-allowed;background:#fafafa}.dd .it small{color:var(--sub)}
-.dd .add{border-top:1px solid var(--line);color:var(--blue);font-weight:500;position:sticky;bottom:0;background:#fff}.dd .empty{padding:10px;color:#9ca3af}
+.dd .empty{padding:10px;color:#6b7280}
 /* 课酬明细 */
 .pay{border:1px solid var(--line);border-radius:4px;margin-top:6px}
 .pay .ph{display:flex;align-items:center;gap:10px;padding:6px 14px;background:#f9fafb;border-bottom:1px solid var(--line);cursor:pointer;border-radius:4px 4px 0 0}
@@ -84,14 +84,14 @@ tr.lk td{background:#fafafa;color:#6b7280}
 .warn{background:var(--orange-bg);border:1px solid #f6d49b;color:#92560a;border-radius:3px;padding:6px 12px;font-size:12px}
 .warns a{color:var(--blue);cursor:pointer;font-size:12px}
 .add{margin:6px 0 14px}.add a{color:var(--blue);cursor:pointer}
-.foot{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);padding:10px 24px;display:flex;align-items:center;gap:22px;z-index:25}
+.foot{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);padding:10px 24px;display:flex;align-items:center;gap:10px 18px;flex-wrap:wrap;z-index:25}
 .foot .s{display:flex;gap:6px;align-items:baseline}.foot .s span{color:var(--sub)}
 .foot .s.bad b{color:var(--red)}.foot .e{color:var(--red);font-size:12px}
 .foot .fx{flex:1}.foot .tip2{font-size:12px;color:var(--sub)}.foot .tip2.bad{color:var(--red)}.foot .tip2.ok{color:var(--green)}
 .rowtip{background:#f5f8ff;border:1px solid #d7e3ff;border-radius:3px;padding:7px 12px;margin:10px 14px;color:#44558a;font-size:12px;line-height:1.7}
 .pay .ph .pb{margin-left:10px;font-size:12px;font-weight:400}.pay .ph .pb.ok{color:var(--green)}.pay .ph .pb.bad{color:var(--orange)}
 .ck{display:flex;flex-wrap:wrap;gap:4px;max-width:210px}
-td select.pc{width:128px}td .pcok{display:flex;gap:4px;align-items:center;margin-top:3px;font-size:12px;color:var(--sub)}
+.pz td.payee{white-space:normal;min-width:132px}
 .modal.w{width:800px;max-width:94vw;max-height:88vh;overflow:auto;padding:18px 22px}
 .modal.xw{width:1080px;max-width:96vw;max-height:88vh;overflow:auto;padding:18px 22px}
 .modal .lead{color:var(--sub);font-size:12px;margin:-4px 0 12px;line-height:1.7}
@@ -120,7 +120,7 @@ td select.pc{width:128px}td .pcok{display:flex;gap:4px;align-items:center;margin
 .modal ul{margin:0 0 4px;padding-left:18px}.modal li{margin-bottom:4px}
 .toast{position:fixed;left:50%;bottom:80px;transform:translateX(-50%);background:rgba(31,41,55,.9);color:#fff;padding:6px 14px;border-radius:4px;font-size:12px;opacity:0;transition:.25s;pointer-events:none;z-index:60}.toast.on{opacity:1}
 .pz th{padding:6px 6px}.pz td{padding:5px 6px;white-space:nowrap}.pz td.dt{white-space:normal;min-width:118px;max-width:150px;line-height:1.5;font-size:12px}.pz td.dt .dedit{color:var(--blue);cursor:pointer;white-space:nowrap}
-.pz td input[type=number]{width:72px}.pz td input.q{width:58px}.pz td select{width:auto;min-width:62px}.pz td select.cat{width:108px}.pz td select.pc{width:134px}.pz td select.pc.bad{border-color:#f04438;background:#fff6f5}
+.pz td input[type=number]{width:72px}.pz td input.q{width:58px}.pz td select{width:auto;min-width:62px}.pz td select.cat{width:108px}
 .pz .ow{display:flex;gap:6px;align-items:center}.pz .oth input[type=number]{width:70px;min-width:0;margin:0}.pz .oth input[type=text]{width:112px;min-width:0;margin:0}
 .pz .nm{display:flex;align-items:center;gap:6px}.pz .nm .hint{margin-left:2px}
 .pz .fa{display:flex;align-items:center;gap:8px}.pz .fa a{color:var(--blue);cursor:pointer}.pz label.upl{margin:0;display:inline-flex;align-items:center;cursor:pointer}
@@ -132,8 +132,8 @@ td select.pc{width:128px}td .pcok{display:flex;gap:4px;align-items:center;margin
 <body>
 <div class="top">☰ <span>执行成本管理 ▾</span> / <span>项目执行列表-企培业务</span> / <b>执行单流转</b><span class="sp"></span><span class="user" id="curUser"></span></div>
 <div class="sub"><span style="cursor:pointer" onclick="toast('返回上一页')">←</span><span id="pageTitle">添加执行单</span>
-<span class="demo">原型演示状态：<select id="demo" onchange="setDemo(this.value)"><option value="new">新建执行单（合同有排期）</option><option value="ready">新建执行单（合同有排期，信息已补全）</option><option value="risk">新建执行单（含风险提醒）</option><option value="nopay">新建执行单（销售合同下无付款合同号）</option><option value="nosched">新建执行单（合同无排期）</option><option value="edit">编辑已有执行单（含已提交账单）</option></select>
- &nbsp;&nbsp;当前身份：<select id="who" onchange="setWho(this.value)"><option value="pm">项目经理本人（张雅淇）</option><option value="entry">执行单录入人（非项目经理）</option></select></span></div>
+<span class="demo">原型演示状态：<select id="demo" onchange="setDemo(this.value)"><option value="new">新建执行单（销售合同有多个排期）</option><option value="ready">新建执行单（资料齐全，含机构合作）</option><option value="risk">新建执行单（含风险提醒）</option><option value="nosched">新建执行单（销售合同无排期）</option><option value="nonstaff">非师资工单</option><option value="edit">编辑已有执行单（含历史账单）</option></select>
+</span></div>
 
 <div class="wrap">
 <div class="panel" id="info"></div>
@@ -148,14 +148,12 @@ td select.pc{width:128px}td .pcok{display:flex;gap:4px;align-items:center;margin
 
 <script>
 /* ================= 模拟数据 ================= */
-const TODAY='2026-11-10';
-const wd=['日','一','二','三','四','五','六'];
+const TODAY='2026-11-26';
 const FEE_TREE={
   '企培讲师成本':['授课费','出题费','课程开发费','咨询费','源文件分成','评委评审费','方案或报告撰写费','其他'],
   '企培助教成本':['线下助教费','线上助教运营费'],
   '企培其他兼职成本':['图文设计','PPT美化','视频制作','文案撰写','资料整理','视频拍摄','摄影','主持','其他']
 };
-const CATS=Object.values(FEE_TREE).flat();
 /* 讲师只能选讲师成本；助教可选助教成本 + 兼职成本 */
 const ROLE_GROUPS={lec:['企培讲师成本'],ast:['企培助教成本','企培其他兼职成本']};
 const catOpts=(cur,role)=>Object.entries(FEE_TREE).filter(([g])=>!role||ROLE_GROUPS[role].includes(g)).map(([g,arr])=>`<optgroup label="${g}">`+arr.map(c=>`<option value="${c}" ${c===cur?'selected':''}>${c}</option>`).join('')+'</optgroup>').join('');
@@ -164,41 +162,53 @@ const CONTRACT={no:'A-BC-QP1026-1281',sign:'中国移动通信集团江西有限
 const COURSES=[{n:'FDE管理者认证（定制）',price:4000},{n:'数字化领导力（定制）',price:3500},{n:'项目管理实战（定制）',price:3000}];
 const OWNERS=['华东一部','华南二部','金融制造组'];
 const PMS=['张雅淇','承艳军','李明'];
-const LECTURERS=[{id:'L001',name:'肖婷',phone:'13611110001'},{id:'L002',name:'马宇峰',phone:'13611110002'},{id:'L003',name:'王磊',phone:'13611110003'},{id:'L004',name:'李娜',phone:'',real:false},{id:'L005',name:'周明',phone:'13611110005',org:'北京云课堂教育科技有限公司',orgOk:false}];
-let ASSISTANTS=[{id:'A001',name:'刘洋',phone:'13800001111'},{id:'A002',name:'陈静',phone:'13900002222',wx:false},{id:'A003',name:'赵敏',phone:'',acct:false}];
+/* 与排期页对应的统一人员库演示数据：id 是合作身份，personId 是实际人员。 */
+const PEOPLE=[
+  {id:'L001',personId:'L001',role:'lec',name:'肖婷',realName:'肖婷',phone:'13611110001'},
+  {id:'L002',personId:'L002',role:'lec',name:'马宇峰',realName:'马宇峰',phone:'13611110002'},
+  {id:'L003',personId:'L003',role:'lec',name:'王磊',realName:'',phone:'13611110003'},
+  {id:'L004',personId:'L004',role:'lec',name:'李娜',realName:'',phone:''},
+  {id:'L005',personId:'L005',role:'lec',name:'周明',realName:'周明',phone:'13611110005'},
+  /* 同一人既是个人讲师又是机构讲师：视为两个人、两个账号，手机号必须不同（姓名、收款账户允许相同） */
+  {id:'L005-ORG',personId:'L005-ORG',role:'lec',name:'周明',realName:'周明',phone:'13611110015',org:'北京云课堂教育科技有限公司',orgId:'ORG001',account:false,agreed:false},
+  {id:'L006',personId:'L006',role:'lec',name:'老蔡',realName:'蔡志远',phone:'13611110006'},
+  {id:'A001',personId:'A001',role:'ast',name:'刘洋',realName:'刘洋',phone:'13800001111',account:false,agreed:false},
+  {id:'A002',personId:'A002',role:'ast',name:'陈静',realName:'陈静',phone:'13900002222',account:false,agreed:false},
+  {id:'A003',personId:'A003',role:'ast',name:'赵敏',realName:'',phone:''}
+];
+/* 实际授课人显示化名；收款主体取讲师系统「提现信息」里的真实姓名（机构讲师取所属机构） */
+const payee=p=>p.org?'机构 · '+p.org:'个人 · '+(p.realName||'真实姓名待补充');
+const payeeId=p=>p.orgId||p.personId;
+const esc=x=>String(x??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[ch]);
 const OCCUPY={L002:[{date:'2026-11-24',slot:'全天',project:'中国银行数字化培训'}]};
-/* 合同唯一对应的排期（一个排期只关联一个合同） */
 /* 合同下可有多个排期（培训班）：一个排期生成一张执行单；培训班名称作为执行单课程名称 */
 const SCHEDS=[
  {id:'P1',cls:'FDE管理者认证（定制）',dates:['2026-11-09','2026-11-10','2026-11-11','2026-11-12'],method:'线下',city:'江西 · 南昌',pm:'张雅淇',lec:['L001','L002'],ast:['A002']},
  {id:'P2',cls:'数字化领导力（定制）',dates:['2026-11-23','2026-11-24','2026-11-25'],method:'线下',city:'江西 · 南昌',pm:'张雅淇',lec:['L002'],ast:['A001']},
- {id:'P3',cls:'项目管理实战（定制）',dates:['2026-12-07','2026-12-08','2026-12-09'],method:'线上',city:'',pm:'张雅淇',lec:['L005'],ast:['A002']}
+ {id:'P3',cls:'项目管理实战（定制）',dates:['2026-12-07','2026-12-08','2026-12-09'],method:'线上',city:'',pm:'张雅淇',lec:['L005-ORG'],ast:['A002']},
+ {id:'P4',cls:'项目管理实战（定制）',dates:['2026-12-14','2026-12-15'],method:'线上',city:'',pm:'张雅淇',lec:[],ast:[]}
 ];
 /* 该合同下已存在的执行单（用于重复录入提醒） */
 /* sched：该执行单使用的排期；已使用的排期不再出现在可选列表 */
 const EXISTING=[{no:'ZX202611-021',sched:'P0',pids:{L001:['2026-11-10'],A002:['2026-11-10']}},{no:'ZX202611-018',sched:'P3',pids:{}}];
-/* 该销售合同下可选的付款合同（剩余额度 = 总额 − 已占用） */
-let PAYC_ON=true;
-const PAY_CONTRACTS=[{no:'FK-2026-0381',total:60000,used:20000},{no:'FK-2026-0415',total:30000,used:28000}];
 const USERS={pm:{name:'张雅淇',id:'zhangyq',role:'项目经理'},entry:{name:'承艳军',id:'chengyj',role:'执行单录入人'}};
 
 /* ================= 状态 ================= */
-const S={mode:'new',hasSched:true,pm:'',cards:[],nid:1,user:'pm',evalDone:false};
+const S={mode:'new',hasSched:true,pm:'',cards:[],nid:1,user:'pm',bills:new Map(),invited:new Set()};
 const $=id=>document.getElementById(id);
 const fm=n=>n.toLocaleString('zh-CN',{minimumFractionDigits:2,maximumFractionDigits:2});
 function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('on'),1600)}
-const SL=['上午','下午'];
 function pd(x){return new Date(x+'T00:00:00')}
 function fmt(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
 function addDays(x,n){const d=pd(x);d.setDate(d.getDate()+n);return fmt(d)}
 function isWk(x){const g=pd(x).getDay();return g===0||g===6}
-function segmentsOf(dates){
+function segmentsOf(dates,skipWeekends=true){
   const segs=[];
   dates.forEach(d=>{
     const last=segs[segs.length-1];
     if(last){
       let x=addDays(last[last.length-1],1),ok=true;
-      while(x<d){if(!isWk(x)){ok=false;break}x=addDays(x,1)}
+      while(x<d){if(!skipWeekends||!isWk(x)){ok=false;break}x=addDays(x,1)}
       if(ok){last.push(d);return}
     }
     segs.push([d]);
@@ -206,27 +216,26 @@ function segmentsOf(dates){
   return segs;
 }
 function dlShort(ds){return segmentsOf(ds).map(g=>g.length===1?g[0].slice(5):g[0].slice(5)+'~'+g[g.length-1].slice(5)).join('、')}
-function findP(role,id){return (role==='lec'?LECTURERS:ASSISTANTS).find(p=>p.id===id)}
-function slotsFor(pid,d){
-  return SL.slice();
-}
+function findP(role,id){return PEOPLE.find(p=>p.role===role&&p.id===id)}
 function inRoster(c,pid){return !!c.sched&&(c.schedLec.includes(pid)||c.schedAst.includes(pid))}
 function validRange(c){return !!(c.from&&c.to&&c.to>=c.from)}
-/* 实际培训日期：来自排期的日期；手工执行单则取执行时段 */
-function trainDates(c){return c.sched?c.trainDates:rangeDates(c)}
+/* 未更正时保留排期的离散日期，不把排期间隔误算为服务日。 */
+function usesSchedDates(c){return c.sched&&c.trainDates[0]===c.from&&c.trainDates.at(-1)===c.to}
+function trainDates(c){return usesSchedDates(c)?c.trainDates:rangeDates(c)}
 function usedSched(){return new Set([...EXISTING.map(e=>e.sched),...S.cards.map(c=>c.sched).filter(Boolean)])}
 function freeScheds(){const u=usedSched();return SCHEDS.filter(s=>!u.has(s.id))}
-function namesOf(role,ids){return ids.map(id=>(findP(role,id)||{}).name).filter(Boolean).join('、')||'—'}
+function namesOf(role,ids){return ids.map(id=>findP(role,id)).filter(Boolean).map(p=>`${p.name}（${p.org?'机构 · '+p.org:'个人合作'}）`).join('、')||'未安排'}
 
 /* ================= 数据构造 ================= */
 function newCard(){
-  return {id:S.nid++,content:'定制培训',from:'',to:'',daysManual:null,owner:'',course:'',ratio:0,adj:0,adjAmt:0,free:'',mid:false,note:'',
-    method:'线下',city:'',sched:'',schedName:'',trainDates:[],schedLec:[],schedAst:[],priceManual:'',lec:[],ast:[],rows:{},open:true,errs:{}};
+  return {id:S.nid++,type:'staff',content:'定制培训',from:'',to:'',daysManual:null,owner:'',course:'',ratio:0,adj:0,adjAmt:0,free:'',mid:false,note:'',
+    method:'线下',city:'',sched:'',schedName:'',trainDates:[],schedLec:[],schedAst:[],priceManual:'',lec:[],ast:[],rows:{},evaluated:new Set(),open:true,errs:{}};
 }
-/* 一个排期生成一张执行单：带入培训班名称（课程）、讲师、助教、方式、培训日期；执行时段由项目经理自行选择 */
+/* 一个排期生成一张执行单，人员与执行日期均可据实更正。 */
 function cardFromSched(sc){
   const c=newCard();
   c.sched=sc.id;c.schedName=sc.cls;c.trainDates=sc.dates.slice();c.schedLec=sc.lec.slice();c.schedAst=sc.ast.slice();
+  c.from=c.trainDates[0]||'';c.to=c.trainDates.at(-1)||'';
   c.course=sc.cls;c.method=sc.method;c.city=sc.city;
   /* 排期不含单价：有标准课程单价时作为默认值带入，可编辑；无则由项目经理手填 */
   const std=COURSES.find(x=>x.n===sc.cls);c.priceManual=std?String(std.price):'';
@@ -237,13 +246,14 @@ function addPerson(c,role,id,src){
   const base=findP(role,id);if(!base)return;
   const list=role==='lec'?c.lec:c.ast;
   if(list.some(x=>x.id===id))return;
-  list.push({id,name:base.name,phone:base.phone,src,role});
-  c.rows[id]={cat:'',price:'',unit:'天',qty:null,other:'',otherNote:'',status:null,pc:'',pcManual:false,files:[],dates:null};
+  list.push({...base,src});
+  const saved=S.bills.get(c.id+':'+id);
+  c.rows[id]=saved?structuredClone(saved.detail):{cat:'',price:'',unit:'天',qty:null,other:'',otherNote:'',files:[],dates:null};
 }
 
 /* ================= 计算 ================= */
 function naturalDays(c){if(!validRange(c))return 0;return Math.round((pd(c.to)-pd(c.from))/864e5)+1}
-function autoDays(c){return c.sched?c.trainDates.length:naturalDays(c)}
+function autoDays(c){return usesSchedDates(c)?c.trainDates.length:naturalDays(c)}
 function daysVal(c){if(c.daysManual!==null&&c.daysManual!=='')return +c.daysManual;return autoDays(c)}
 function coursePrice(c){if(!c.sched){const k=COURSES.find(x=>x.n===c.course);if(k)return k.price}return (c.priceManual!==''&&c.priceManual!=null&&!isNaN(+c.priceManual))?+c.priceManual:null}
 function cardAmount(c){const p=coursePrice(c);if(p===null)return null;return (p+(+c.adj||0))*daysVal(c)+(+c.adjAmt||0)}
@@ -252,82 +262,48 @@ const segDays=g=>{if(!g.s)return 0;if(!g.e||g.e===g.s)return 1;const d=Math.roun
 const segExpand=l=>{const o=[];l.forEach(g=>{if(!g.s)return;let x=g.s,n=0;const e=g.e&&g.e>=g.s?g.e:g.s;while(x<=e&&n<400){o.push(x);x=addDays(x,1);n++}});return o};
 const segText=l=>l.filter(g=>g.s).map(g=>g.e&&g.e!==g.s?g.s.slice(5)+'~'+g.e.slice(5):g.s.slice(5)).join('、');
 function rowDateList(c,pid){const r=c.rows[pid];return r&&r.dates?segExpand(r.dates):trainDates(c)}
-function personDays(c,pid){const r=c.rows[pid];if(r&&r.dates)return segExpand(r.dates).length;return c.sched?c.trainDates.length:daysVal(c)}
-function rowQty(c,pid){const r=c.rows[pid];return r.qty!==null&&r.qty!==''?+r.qty:personDays(c,pid)}
+function personDays(c,pid){const ds=c.rows[pid]?.dates;return ds?ds.reduce((n,g)=>n+segDays(g),0):autoDays(c)}
+function rowQty(c,pid){const r=c.rows[pid];return r.unit==='批'?1:r.qty!==null&&r.qty!==''?+r.qty:r.unit==='天'?personDays(c,pid):0}
 function rowOther(c,pid){const r=c.rows[pid];return r&&r.other!==''&&r.other!=null&&!isNaN(+r.other)?+r.other:0}
 /* 总金额 = 单价 × 数量 + 其他费用 */
-function rowAmt(c,pid){const r=c.rows[pid];if(r.price===''||r.price===null)return null;return Math.round(((+r.price)*rowQty(c,pid)+rowOther(c,pid))*100)/100}
-function cardPersons(c){return [...c.lec,...c.ast]}
-function paySum(c){return cardPersons(c).reduce((n,p)=>n+(rowAmt(c,p.id)||0),0)}
-/* 已进入审批/账期的课酬账单是独立快照：编辑执行单不影响它，也不会重新生成，所以执行单内不做锁定 */
-/* 已通过账单的扣款只能在「后台 · 课酬账单 · 已通过」入口发起，执行单页不提供扣款入口 */
-function isLocked(c,pid){return false}
-function isSubmitted(c,pid){const r=c.rows[pid];return !!(r&&r.status&&r.status!=='待提交')}
-function lastDate(c,pid){const r=c.rows[pid];if(r&&r.dates){const l=segExpand(r.dates);return l.length?l[l.length-1]:''}return c.to||''}
+function rowAmt(c,pid){const r=c.rows[pid];if(!r.price)return null;return Math.round(((+r.price)*rowQty(c,pid)+rowOther(c,pid))*100)/100}
+function cardPersons(c){return c.type==='staff'?[...c.lec,...c.ast]:[]}
+function paySum(c){return cardPersons(c).reduce((n,p)=>n+((isSubmitted(c,p.id)?billOf(c,p.id).amount:rowAmt(c,p.id))||0),0)}
+/* 已发起的账单是独立快照，执行单更正不影响原申请和历史状态。 */
+const billOf=(c,pid)=>S.bills.get(c.id+':'+pid);
+function isSubmitted(c,pid){const b=billOf(c,pid);return !!b&&b.status!=='待提交'}
+function lastDate(c,pid){const g=c.rows[pid].dates?.at(-1);return g?g.e||g.s:validRange(c)?c.to:''}
 function rangeDates(c){const o=[];if(!validRange(c))return o;let x=c.from,n=0;while(x<=c.to&&n<400){o.push(x);x=addDays(x,1);n++}return o}
-function catGroup(cat,role){for(const g of ROLE_GROUPS[role]||[])if(FEE_TREE[g].includes(cat))return g;return role==='lec'?'企培讲师成本':'企培助教成本'}
-/* 付款合同卡控：单次付款金额≤5000 免签；助教 / 兼职无需选择（保留填写入口）；其余须取得付款合同号（系统自动抓取，可更换） */
-/* 付款合同号：由系统按销售合同自动抓取（取剩余额度足够的付款合同），不再手选；抓不到则不允许提交 */
-function syncPc(){
-  const used={},rows=allRows().filter(x=>!isSubmitted(x.c,x.p.id));
-  /* 项目经理手动选择的付款合同号优先保留；其余按剩余额度自动获取 */
-  rows.forEach(x=>{if(x.r.pcManual&&x.r.pc)used[x.r.pc]=(used[x.r.pc]||0)+(rowAmt(x.c,x.p.id)||0)});
-  rows.forEach(x=>{
-    if(x.r.pcManual&&x.r.pc)return;
-    const amt=rowAmt(x.c,x.p.id)||0;let hit='';
-    if(PAYC_ON){const k=PAY_CONTRACTS.find(k=>k.total-k.used-(used[k.no]||0)>=amt);hit=k?k.no:''}
-    x.r.pc=hit;if(hit)used[hit]=(used[hit]||0)+amt;
-  });
-}
-/* 某付款合同号在本页被分配的课酬合计 */
-function pcAssigned(no){return allRows().filter(x=>!isSubmitted(x.c,x.p.id)&&x.r.pc===no).reduce((n,x)=>n+(rowAmt(x.c,x.p.id)||0),0)}
-/* 付款合同号规则：出题费单次付款 <5000 元不需要；助教 / 兼职类：机构下必填、个人类非必填；其余费用类别全部需要 */
-function needContract(c,p){
-  const r=c.rows[p.id],amt=rowAmt(c,p.id)||0;
-  if(r.cat==='出题费'&&amt<5000)return false;
-  if(catGroup(r.cat,p.role)!=='企培讲师成本'){const b=findP(p.role,p.id);return !!(b&&b.org)}
-  return true;
-}
-/* 同人同时段重复（强拦截）：合同下已有执行单 + 本页其他执行单 */
-function conflictsOf(c,p){
-  const out=[],mine=rowDateList(c,p.id);
-  EXISTING.forEach(e=>{const ov=mine.filter(d=>(e.pids[p.id]||[]).includes(d));if(ov.length)out.push(`${dlShort(ov)} 已在执行单 ${e.no} 中录入，同人同时段重复`)});
-  S.cards.forEach((o,j)=>{if(o===c||!cardPersons(o).some(q=>q.id===p.id))return;const ov=mine.filter(d=>rowDateList(o,p.id).includes(d));if(ov.length)out.push(`${dlShort(ov)} 与本页执行单 ${j+1} 同人同时段重复`)});
+/* 重复按实际人员识别，不能通过切换收款主体绕过；比较实际授课/服务日期。 */
+function conflictsOf(c,p,candidates){
+  const out=[],mine=rowDateList(c,p.id),key=c.id+':'+p.id;
+  const hits=(dates,label)=>{const ov=mine.filter(d=>dates.includes(d));if(ov.length)out.push(`${dlShort(ov)} ${label}，同人同时段重复`)};
+  EXISTING.forEach(e=>hits(e.pids[p.personId]||[],`已在执行单 ${e.no} 中录入`));
+  for(const [k,b] of S.bills)if(k!==key&&b.status!=='待提交'&&b.p.personId===p.personId)hits(b.dates,`已在历史账单 ${b.no} 中录入`);
+  (candidates||applyRows()).forEach(x=>{if(x.k!==key&&x.p.personId===p.personId)hits(rowDateList(x.c,x.p.id),`与执行单 ${x.i+1} 的「${payee(x.p)}」重复`)});
+  const projects=new Map();
+  for(const o of OCCUPY[p.personId]||[]){if(!projects.has(o.project))projects.set(o.project,[]);projects.get(o.project).push(o.date)}
+  for(const [project,dates] of projects)hits(dates,`已在「${project}」有排期`);
   return out;
 }
-/* 发起付款申请前的逐项校验（s=短名，m=说明，hard=硬性卡点）。
- * 硬性卡点只有 3 类：① 讲师/助教信息不完整或账号未创建 ② 付款合同号为空（按规则需要时）③ 讲师未评价（项目级，见 applyChecks）。其余均仅提醒，不拦截 */
-function rowIssues(c,p){
-  const r=c.rows[p.id],iss=[],add=(k,s,m,hard)=>iss.push({k,s,m,hard:!!hard});
-  const bs=findP(p.role,p.id);
-  /* ① 信息不完整 / 账号未创建（硬性） */
-  if(!p.phone)add('phone','手机号','手机号未补充，信息不完整，无法匹配收款账户',1);
-  if(bs&&bs.real===false)add('real','实名认证','讲师 / 助教未完成实名认证，信息不完整',1);
-  if(bs&&bs.wx===false)add('wx','收款小程序','收款小程序未绑定，信息不完整',1);
-  if(bs&&bs.acct===false)add('acct','账号未创建','讲师 / 助教账号未创建，请先在合同系统创建账户',1);
-  if(bs&&bs.org&&!bs.orgOk)add('org','机构账户未创建','所属机构「'+bs.org+'」尚未建立机构账户（账号未创建）',1);
-  /* ② 付款合同号为空（硬性，仅在规则要求时） */
-  if(needContract(c,p)&&!r.pc)add('pc','付款合同号为空','付款合同号为空（销售合同下无付款合同或额度不足）',1);
-  /* 以下仅提醒 */
-  if(!r.cat)add('cat','费用类别','未选择费用类别');
-  if(!(+r.price>0))add('price','单价','单价未填写');
-  if(!(rowQty(c,p.id)>0))add('qty','数量','数量需大于 0');
-  if(rowOther(c,p.id)<0)add('other','其他费用','其他费用不能为负数');
-  else if(rowOther(c,p.id)>0&&!String(r.otherNote||'').trim())add('otherNote','其他费用说明','已填写其他费用，须说明费用是什么');
-  if(lastDate(c,p.id)>TODAY)add('date','执行日期','最后执行日期 '+lastDate(c,p.id)+' 晚于今天');
-  if(r.pc){const left=pcLeft(r.pc),asg=pcAssigned(r.pc);if(asg>left)add('pcover','付款合同额度','付款合同 '+r.pc+' 剩余可付款 ¥'+left.toLocaleString()+'，本页已分配 ¥'+asg.toLocaleString()+'，额度不足，建议更换付款合同号')}
-  conflictsOf(c,p).forEach(m=>add('dup','时段重复',m));
+/* 这些卡点仅用于课酬审批，不影响提交执行单。 */
+function rowIssues(c,p,candidates){
+  const r=c.rows[p.id],iss=[],add=(k,s,m)=>iss.push({k,s,m});
+  if(!p.org&&!String(p.realName||'').trim())add('realName','人员档案缺项','缺少真实姓名（收款主体），请到讲师系统「提现信息」补齐');
+  if(!/^1\d{10}$/.test(p.phone))add('phone','人员档案缺项','缺少有效手机号，请到讲师系统「提现信息」补齐');
+  if(!ROLE_GROUPS[p.role].some(g=>FEE_TREE[g].includes(r.cat)))add('cat','费用类别','请选择费用类别');
+  if(!Number.isFinite(+r.price)||!(+r.price>0))add('price','单价','请填写大于 0 的有效单价');
+  if(!Number.isFinite(rowQty(c,p.id))||!(rowQty(c,p.id)>0))add('qty','数量','请填写大于 0 的有效数量');
+  if(!Number.isFinite(+r.other)||rowOther(c,p.id)<0)add('other','其他费用','其他费用须为有效非负金额');
+  else if(rowOther(c,p.id)!==0&&!String(r.otherNote||'').trim())add('otherNote','补助理由','其他费用是补助，金额非零须填写理由');
+  const last=lastDate(c,p.id);
+  if(!last)add('date','服务日期','请填写实际授课 / 服务日期');
+  if(candidates)conflictsOf(c,p,candidates).forEach(m=>add('dup','时段重复',m));
   return iss;
 }
-/* 硬性卡点（任一不满足不能发起付款申请） */
-const BLOCK_K=['phone','real','wx','acct','org','pc'];
-const INFO_K=['phone','real','wx','acct','org'];
-function blockIssues(c,p){return rowIssues(c,p).filter(x=>x.hard)}
 function allRows(){const a=[];S.cards.forEach((c,i)=>cardPersons(c).forEach(p=>a.push({c,p,i,k:c.id+':'+p.id,r:c.rows[p.id]})));return a}
 /* 可发起的行：账单尚未提交（无账单或待提交） */
 function applyRows(){return allRows().filter(x=>!isSubmitted(x.c,x.p.id))}
-function canInit(){return S.pm===USERS[S.user].name}
-function pcLeft(no){const k=PAY_CONTRACTS.find(x=>x.no===no);return k?k.total-k.used:0}
 function totalNow(){return S.cards.reduce((n,c)=>n+(cardAmount(c)||0),0)}
 function contractLeft(){return CONTRACT.amount-CONTRACT.used}
 
@@ -336,13 +312,13 @@ function renderAdd(){
   const free=freeScheds();
   $('addbar').innerHTML=(S.hasSched?`<a onclick="openGen()">+ 从排期生成执行单</a>${free.length?`<span class="tag o" style="margin-left:8px">该合同还有 ${free.length} 个排期未生成执行单</span>`:'<span class="hint" style="margin-left:8px">该合同下的排期均已生成执行单</span>'}<span style="margin:0 14px;color:#d1d5db">|</span>`:'')+'<a onclick="addCard()">+ 手工新增一份（不关联排期）</a>';
 }
-function renderAll(){renderInfo();syncPc();renderCards();renderAdd();recalc()}
+function renderAll(){renderInfo();renderCards();renderAdd();recalc()}
 function renderInfo(){
   const kv=(k,v,req)=>`<div class="kv"><span class="${req?'req':''}">${k}：</span><span style="flex:1">${v}</span></div>`;
   $('info').innerHTML=
-   kv('合同编号',`<select><option>${CONTRACT.no}</option></select>`,1)+kv('签约客户名称',CONTRACT.sign)+kv('最终客户名称',CONTRACT.final)+kv('项目名称',CONTRACT.project)
+   kv('销售合同号',`<select><option>${CONTRACT.no}</option></select>`,1)+kv('签约客户名称',CONTRACT.sign)+kv('最终客户名称',CONTRACT.final)+kv('项目名称',CONTRACT.project)
    +kv('合作内容',CONTRACT.content)+kv('合同金额',fm(CONTRACT.amount))+kv('销售人员',CONTRACT.sales)
-   +kv('项目经理',`<span class="${S.errPm?'err':''}"><select onchange="S.pm=this.value;S.errPm=false;renderInfo()"><option value="">请选择</option>${PMS.map(x=>`<option ${S.pm===x?'selected':''}>${x}</option>`).join('')}</select>${S.errPm?'<div class="errtxt">请选择项目经理</div>':''}</span>`,1)
+   +kv('项目经理',`<span class="${S.errPm?'err':''}"><select onchange="S.pm=this.value;S.errPm=false;renderInfo();recalc()"><option value="">请选择</option>${PMS.map(x=>`<option ${S.pm===x?'selected':''}>${x}</option>`).join('')}</select>${S.errPm?'<div class="errtxt">请选择项目经理</div>':''}</span>`,1)
    +kv('执行单录入人员',USERS[S.user].name);
 }
 function fld(label,html,o={}){return `<div class="fl ${o.full?'full':''} ${o.err?'err':''}"><label class="${o.req?'req':''}">${label}</label><div class="c">${html}${o.err?`<div class="errtxt">${o.err}</div>`:''}</div></div>`}
@@ -353,39 +329,22 @@ function dateField(c){
   return h;
 }
 function pbox(c,role){
-  const list=role==='lec'?c.lec:c.ast,err=role==='lec'&&c.errs.lec;
-  const chips=list.map(p=>{const lk=isLocked(c,p.id);
-    return `<span class="chip ${lk?'lock':''}">${p.name} <small>${p.phone||'手机号待补充'}</small>${lk?'<span title="已有课酬账单进入审批或之后状态，不可移除">🔒</span>':`<i onclick="rmP(${c.id},'${role}','${p.id}')">✕</i>`}</span>`}).join('');
-  let panel='';
-  return `<div class="pbox ${err?'err':''}" onclick="event.stopPropagation()"><div class="chips">${chips}</div>
-   <input id="in_${c.id}_${role}" type="text" autocomplete="off" oninput="dd(${c.id},'${role}')" onfocus="dd(${c.id},'${role}')">
-   <div class="dd" id="dd_${c.id}_${role}"></div></div>${err?'<div class="errtxt">请选择讲师名称</div>':''}${panel}`;
+  const chips=c[role].map(p=>`<span class="chip">${p.name} <small>${payee(p)}</small><i title="移除人员；历史账单不受影响" onclick="rmP(${c.id},'${role}','${p.id}')">✕</i></span>`).join('');
+  return `<div class="pbox" onclick="event.stopPropagation()"><div class="chips">${chips}</div>
+   <input id="in_${c.id}_${role}" type="text" autocomplete="off" placeholder="从讲师系统统一人员库选择（可留空）" oninput="dd(${c.id},'${role}')" onfocus="dd(${c.id},'${role}')">
+   <div class="dd" id="dd_${c.id}_${role}"></div></div>`;
 }
 function rowDatesText(c,p){
   const rr=c.rows[p.id];
+  const ds=rowDateList(c,p.id);
   if(rr&&rr.dates)return `${segText(rr.dates)}（${personDays(c,p.id)}天）`;
-  if(c.sched)return `${dlShort(c.trainDates)}（${c.trainDates.length}天）`+(c.rows[p.id]&&!inRoster(c,p.id)?' <span class="tag k">非排期人员</span>':'');
-  if(!validRange(c))return '请先选择执行时段';
-  return `${c.from.slice(5)}~${c.to.slice(5)}（${naturalDays(c)}天）`;
+  if(!ds.length)return '请先选择执行时段';
+  const label=usesSchedDates(c)?dlShort(ds):c.from===c.to?c.from.slice(5):c.from.slice(5)+'~'+c.to.slice(5);
+  return `${label}（${personDays(c,p.id)}天）`+(c.sched&&!inRoster(c,p.id)?' <span class="tag k">非排期人员</span>':'');
 }
-function checkCell(c,p){
-  const r=c.rows[p.id];
-  if(isSubmitted(c,p.id))return `<span class="tag k">账单${r.status} · 已锁定</span>`;
-  const head=r.status?'<span class="tag b">账单待申请</span>':'';
-  const iss=rowIssues(c,p);
-  if(!iss.length)return head+'<span class="tag g">可发起付款申请</span>';
-  const show=iss.slice(0,3).map(x=>`<span class="tag o" title="${x.m}">${x.s}</span>`).join('');
-  return head+show+(iss.length>3?`<span class="tag o" title="${iss.slice(3).map(x=>x.m).join('；')}">+${iss.length-3}</span>`:'');
-}
-const pcSel=(c,p)=>{
-  const r=c.rows[p.id],dis=isSubmitted(c,p.id)?'disabled':'';
-  const opts=PAYC_ON?PAY_CONTRACTS.map(k=>`<option value="${k.no}" ${r.pc===k.no?'selected':''}>${k.no}</option>`).join(''):'';
-  const over=r.pc&&pcAssigned(r.pc)>pcLeft(r.pc);
-  return `<select class="pc ${((!r.pc&&needContract(c,p))||over)?'bad':''}" ${dis} title="${r.pc?(r.pcManual?'已手动选择':'系统已按额度自动匹配，可修改'):(needContract(c,p)?'付款合同号为空，不能发起付款申请':'按规则无需填写付款合同号（可选填）')}" onchange="setPc(${c.id},'${p.id}',this.value)"><option value="">${PAYC_ON?(needContract(c,p)?'请选择':'无需填写'):'无可选付款合同'}</option>${opts}</select>`;
-};
 const fileCell=(c,p)=>{
   const r=c.rows[p.id],n=(r.files||[]).length,sub=isSubmitted(c,p.id);
-  return `<div class="fa">${sub?'':`<label class="btn sm upl">上传<input type="file" multiple style="display:none" onchange="upFiles(${c.id},'${p.id}',this)"></label>`}${n?`<a onclick="showFiles(${c.id},'${p.id}')" title="${r.files.map(f=>f.name).join('、')}">📎 ${n}</a>`:(sub?'<span class="hint">—</span>':'')}</div>`;
+  return `<div class="fa">${sub?'':`<label class="btn sm upl">上传<input type="file" multiple style="display:none" onchange="upFiles(${c.id},'${p.id}',this)"></label>`}${n?`<a onclick="showFiles(${c.id},'${p.id}')" title="${esc(r.files.map(f=>f.name).join('、'))}">📎 ${n}</a>`:(sub?'<span class="hint">—</span>':'')}</div>`;
 };
 /* ---------- 单个师资的授课/服务日期：可修改、可增加多个日期段；单位为“天”时自动按天数填入数量 ---------- */
 let DE=null;
@@ -394,7 +353,7 @@ function editDates(cid,pid){
   let list=r.dates?r.dates.map(g=>({s:g.s,e:g.e||''})):null;
   if(!list){
     const ds=trainDates(c);
-    list=ds.length?(c.sched?segmentsOf(ds).map(g=>({s:g[0],e:g.length>1?g[g.length-1]:''})):[{s:c.from,e:c.to&&c.to!==c.from?c.to:''}]):[{s:'',e:''}];
+    list=usesSchedDates(c)?segmentsOf(ds,false).map(g=>({s:g[0],e:g.length>1?g[g.length-1]:''})):[{s:c.from,e:c.to!==c.from?c.to:''}];
   }
   DE={cid,pid,list};renderDE();
 }
@@ -410,7 +369,7 @@ function renderDE(){
 function deSet(i,f,v){const g=DE.list[i];g[f]=v;if(f==='s'&&g.e&&g.e<v)g.e='';renderDE()}
 function deAdd(){DE.list.push({s:'',e:''});renderDE()}
 function deDel(i){DE.list.splice(i,1);renderDE()}
-function deReset(){const r=card(DE.cid).rows[DE.pid];r.dates=null;r.qty=null;closeModal();renderAll();toast('已恢复为执行单日期')}
+function deReset(){const r=card(DE.cid).rows[DE.pid];r.dates=null;if(r.unit==='天')r.qty=null;closeModal();renderAll();toast('已恢复为执行单日期')}
 function deSave(){
   const raw=DE.list.filter(g=>g.s||g.e);
   if(!raw.length||raw.some(g=>!g.s)){toast('请完整填写日期段的开始日期');return}
@@ -421,7 +380,6 @@ function deSave(){
   if(r.unit==='天')r.qty=null;
   closeModal();renderAll();toast(r.unit==='天'?'已保存，数量已按 '+personDays(card(DE.cid),DE.pid)+' 天自动填入':'已保存');
 }
-function setPc(cid,pid,v){const r=card(cid).rows[pid];r.pc=v;r.pcManual=!!v;renderAll()}
 function upFiles(cid,pid,input){
   const r=card(cid).rows[pid];r.files=r.files||[];let bad=0,n=0;
   [...input.files].forEach(f=>{if(f.size>100*1048576){bad++;return}r.files.push({name:f.name,size:f.size});n++});
@@ -433,7 +391,7 @@ const findRowP=(c,pid)=>cardPersons(c).find(p=>p.id===pid);
 const fmtSize=n=>n>=1048576?(n/1048576).toFixed(1)+' MB':n>=1024?Math.round(n/1024)+' KB':n+' B';
 function showFiles(cid,pid){
   const c=card(cid),p=findRowP(c,pid),r=c.rows[pid],sub=isSubmitted(c,pid);
-  showModal(`<h4>${p.name} 的附件（${(r.files||[]).length}）</h4>${(r.files||[]).map((f,i)=>`<div class="frow"><span>📄 ${f.name}</span><span class="hint">${fmtSize(f.size)}</span>${sub?'':`<a onclick="delFile(${cid},'${pid}',${i})">删除</a>`}</div>`).join('')||'<div class="hint">暂无附件</div>'}<div class="ops"><button class="btn pri" onclick="closeModal()">关闭</button></div>`);
+  showModal(`<h4>${p.name} 的附件（${(r.files||[]).length}）</h4>${(r.files||[]).map((f,i)=>`<div class="frow"><span>📄 ${esc(f.name)}</span><span class="hint">${fmtSize(f.size)}</span>${sub?'':`<a onclick="delFile(${cid},'${pid}',${i})">删除</a>`}</div>`).join('')||'<div class="hint">暂无附件</div>'}<div class="ops"><button class="btn pri" onclick="closeModal()">关闭</button></div>`);
 }
 function delFile(cid,pid,i){
   const c=card(cid),r=c.rows[pid];r.files.splice(i,1);
@@ -442,109 +400,90 @@ function delFile(cid,pid,i){
 }
 function rowsHtml(c){
   const ps=cardPersons(c);
-  if(!ps.length)return '<div style="padding:16px;text-align:center;color:#9ca3af">选择执行时段并确定讲师、助教后，将自动生成课酬明细行</div>';
+  if(!ps.length)return '<div class="rowtip">未安排讲师或助教，可直接提交执行单，不生成课酬账单。</div>';
   const body=ps.map(p=>{
-    const r=c.rows[p.id],sub=isSubmitted(c,p.id),dis=sub?'disabled':'';
+    const r=c.rows[p.id],bill=billOf(c,p.id),sub=isSubmitted(c,p.id),dis=sub?'disabled':'';
     return `<tr class="${sub?'lk':''}">
-     <td><div class="nm"><b>${p.name}</b><span class="tag ${p.role==='lec'?'b':'g'}">${p.role==='lec'?'讲师':'助教'}</span>${sub?`<span class="tag k">账单${r.status} · 已锁定</span>`:''}</div><div class="hint">${p.phone||'<span class="tag o">手机号待补充</span>'}</div></td>
-     <td class="dt"><span class="dtx">${rowDatesText(c,p)}</span>${sub?'':` <a class="dedit" onclick="editDates(${c.id},'${p.id}')">修改</a>`}${r.dates?' <span class="tag b" title="已单独修改，不再跟随执行单日期">已修改</span>':''}</td>
+     <td><div class="nm"><b>${p.name}</b><span class="tag ${p.role==='lec'?'b':'g'}">${p.role==='lec'?'讲师':'助教'}</span></div><div class="hint">${p.phone||'<span class="tag o" title="请到讲师系统补齐资料">手机号待补充</span>'}</div>${bill?`<span class="tag k">${statusText(bill)}${sub?' · 账单已锁定':''}</span>`:''}</td>
+     <td class="payee">${payee(p)}</td>
+     <td class="dt"><span class="dtx">${rowDatesText(c,p)}</span> <a class="dedit" onclick="editDates(${c.id},'${p.id}')">修改</a>${r.dates?' <span class="tag b" title="已单独修改，不再跟随执行单日期">已修改</span>':''}</td>
      <td><select class="cat" ${dis} onchange="setRow(${c.id},'${p.id}','cat',this.value)"><option value="">请选择</option>${catOpts(r.cat||'',p.role)}</select></td>
      <td><input type="number" min="0" step="0.01" ${dis} placeholder="元/${r.unit}" value="${r.price}" oninput="setRow(${c.id},'${p.id}','price',this.value,1)"></td>
-     <td><div class="ow"><input type="number" class="q" min="0" step="0.5" ${dis} id="rq_${c.id}_${p.id}" value="${rowQty(c,p.id)}" oninput="setRow(${c.id},'${p.id}','qty',this.value,1)"><select ${dis} onchange="setRow(${c.id},'${p.id}','unit',this.value)">${opt(UNITS,r.unit)}</select></div></td>
-     <td class="oth"><div class="ow"><input type="number" min="0" step="0.01" ${dis} placeholder="金额" value="${r.other}" oninput="setRow(${c.id},'${p.id}','other',this.value,1)"><input type="text" maxlength="50" ${dis} id="on_${c.id}_${p.id}" class="${rowOther(c,p.id)>0&&!String(r.otherNote||'').trim()?'bad':''}" placeholder="说明，如交通费" value="${(r.otherNote||'').replace(/"/g,'&quot;')}" oninput="setRow(${c.id},'${p.id}','otherNote',this.value,1)"></div></td>
+     <td><div class="ow"><input type="number" class="q" min="0" step="0.5" ${dis|| (r.unit==='批'?'readonly title="一口价为 1 批"':'')} value="${sub?bill.qty:rowQty(c,p.id)}" oninput="setRow(${c.id},'${p.id}','qty',this.value,1)"><select ${dis} onchange="setRow(${c.id},'${p.id}','unit',this.value)">${opt(UNITS,r.unit)}</select></div></td>
+     <td class="oth"><div class="ow"><input type="number" min="0" step="0.01" ${dis} placeholder="补助金额" value="${r.other}" oninput="setRow(${c.id},'${p.id}','other',this.value,1)"><input type="text" maxlength="50" ${dis} id="on_${c.id}_${p.id}" placeholder="理由，如往返交通补助" value="${esc(r.otherNote)}" oninput="setRow(${c.id},'${p.id}','otherNote',this.value,1)"></div></td>
      <td id="ra_${c.id}_${p.id}">—</td>
-     <td id="pcv_${c.id}_${p.id}">${pcSel(c,p)}</td>
      <td id="fl_${c.id}_${p.id}">${fileCell(c,p)}</td>
      </tr>`}).join('');
-  return `<div style="overflow-x:auto"><table class="pz"><thead><tr><th>人员</th><th>授课 / 服务日期</th><th>费用类别</th><th>单价</th><th>数量 / 单位</th><th>其他费用（元）及说明</th><th title="总金额 = 单价 × 数量 + 其他费用">总金额</th><th>付款合同号</th><th>附件</th></tr></thead><tbody>${body}</tbody></table></div>`;
+  return `<div class="rowtip">个人合作由本人收款，机构合作由所选机构收款，不允许第三人代收。其他费用为补助，非报销；金额非零须填理由，支持附件；一口价用 1 批。</div><div style="overflow-x:auto"><table class="pz"><thead><tr><th>实际授课 / 服务人</th><th>本笔收款主体</th><th>授课 / 服务日期</th><th>费用类别</th><th>单价</th><th>数量 / 单位</th><th>其他费用（补助）及理由</th><th title="总金额 = 单价 × 数量 + 其他费用">总金额</th><th>附件</th></tr></thead><tbody>${body}</tbody></table></div>`;
 }
 function cardHtml(c,i){
-  const e=c.errs,lockedAny=cardPersons(c).some(p=>isLocked(c,p.id));
+  const e=c.errs,staff=c.type==='staff';
   return `<section class="ecard" id="card_${c.id}"><div class="ehd">执行单 ${i+1}${c.sched?` <span class="tag b">来源排期 · ${c.schedName}</span><span class="hint" style="font-weight:400">${c.method}${c.city&&c.method==='线下'?' · '+c.city:''}</span>`:''}
-   <span class="del ${lockedAny?'off':''}" ${lockedAny?'title="已有课酬账单进入审批或之后状态，不可删除"':`onclick="delCard(${c.id})"`}>删除</span></div>
+   <span class="del" onclick="delCard(${c.id})">删除</span></div>
   <div class="g2">
    ${fld('合作内容',`<select onchange="setF(${c.id},'content',this.value)">${opt(['定制培训','公开课','咨询'],c.content)}</select>`,{req:1})}
+   ${fld('工单类型',`<select onchange="setF(${c.id},'type',this.value);renderAll()"><option value="staff">师资工单</option><option value="nonstaff" ${staff?'':'selected'}>非师资工单</option></select>`)}
    ${fld('执行时段',dateField(c),{req:1,err:e.dates?((c.from&&c.to&&c.to<c.from)?'结束日期不能早于开始日期':'请选择执行时段'):''})}
    ${fld('执行天数',`<input type="number" min="0" step="0.5" placeholder="请输入" value="${daysVal(c)||''}" onchange="setF(${c.id},'daysManual',this.value);renderAll()">`,{req:1,err:e.days?'请填写执行天数':''})}
-   ${fld('其中：免费情况',`<input type="text" placeholder="请输入" value="${c.free}" oninput="setF(${c.id},'free',this.value)">`)}
+   ${fld('其中：免费情况',`<input type="text" placeholder="请输入" value="${esc(c.free)}" oninput="setF(${c.id},'free',this.value)">`)}
    ${fld('项目归属',`<select onchange="setF(${c.id},'owner',this.value);">${opt(OWNERS,c.owner,'请选择')}</select>`,{req:1,err:e.owner?'请选择项目归属':''})}
    ${fld('课程名称',c.sched?`<div class="ro">${c.course}</div>`:`<select onchange="setF(${c.id},'course',this.value);recalc()">${opt(COURSES.map(x=>x.n),c.course,'请选择')}</select>`,{req:1,err:e.course?'请选择课程名称':''})}
    ${fld('执行单价',c.sched?`<input type="number" min="0" placeholder="请输入执行单价" value="${c.priceManual}" oninput="setF(${c.id},'priceManual',this.value);delete card(${c.id}).errs.price;recalc()">`:`<div class="ro" id="price_${c.id}">—</div>`,{req:1,err:e.price?'请填写执行单价':''})}
    ${fld('拆班比例',`<input type="number" min="0" value="${c.ratio}" oninput="setF(${c.id},'ratio',this.value)">`)}
    ${fld('执行单价调整额',`<input type="number" value="${c.adj}" oninput="setF(${c.id},'adj',this.value);recalc()">`,{req:1})}
-   ${fld('讲师名称',pbox(c,'lec'),{req:1})}
-   ${fld('助教名称',pbox(c,'ast'))}
+   ${staff?fld('讲师名称',pbox(c,'lec'))+fld('助教名称',pbox(c,'ast')):''}
    ${fld('培训方式',c.sched?`<div class="ro">${c.method}${c.city&&c.method==='线下'?' · '+c.city:''}</div>`:`<select onchange="setF(${c.id},'method',this.value)">${opt(['线下','线上'],c.method)}</select>`)}
    ${fld('调整执行金额',`<input type="number" value="${c.adjAmt}" oninput="setF(${c.id},'adjAmt',this.value);recalc()">`,{req:1})}
    ${fld('执行金额',`<div class="ro" id="amt_${c.id}">—</div><div class="errtxt" id="over_${c.id}"></div>`,{req:1})}
    ${fld('中台参与',`<input type="checkbox" ${c.mid?'checked':''} onchange="setF(${c.id},'mid',this.checked)">`)}
-   ${fld('执行金额说明',`<textarea placeholder="请输入" oninput="setF(${c.id},'note',this.value)">${c.note}</textarea>`,{full:1})}
+   ${fld('执行金额说明',`<textarea placeholder="请输入" oninput="setF(${c.id},'note',this.value)">${esc(c.note)}</textarea>`,{full:1})}
    ${fld('附件备注',`<button class="btn sm pri" onclick="toast('演示：上传附件')">上传</button>`,{full:1})}
   </div>
-  <div class="pay ${c.open?'':'shut'}"><div class="ph" onclick="togglePay(${c.id})"><b>师资课酬明细</b><span class="pb" id="pb_${c.id}"></span><span class="car">${c.open?'收起 ▴':'展开 ▾'}</span></div>
-   ${c.open?rowsHtml(c)+`<div class="ptot"><span id="pc_${c.id}"></span><span id="ps_${c.id}"></span></div>`:''}</div>
+  ${staff?`<div class="pay ${c.open?'':'shut'}"><div class="ph" onclick="togglePay(${c.id})"><b>师资课酬明细</b><span class="pb" id="pb_${c.id}"></span><span class="car">${c.open?'收起 ▴':'展开 ▾'}</span></div>
+   ${c.open?rowsHtml(c)+`<div class="ptot"><span id="count_${c.id}"></span><span id="ps_${c.id}"></span></div>`:''}</div>`:''}
   </section>`;
 }
 function renderCards(){$('cards').innerHTML=S.cards.map(cardHtml).join('')}
 function recalc(){
-  syncPc();
+  const ar=applyRows();
+  const ready=ar.filter(x=>!rowIssues(x.c,x.p,[]).length).length;
   S.cards.forEach(c=>{
     const p=coursePrice(c),a=cardAmount(c);
     const pe=$('price_'+c.id);if(pe)pe.textContent=p===null?'--':fm(p);
     const ae=$('amt_'+c.id);if(ae)ae.textContent=a===null?'--':fm(a);
-    cardPersons(c).forEach(x=>{const on=$('on_'+c.id+'_'+x.id);if(on)on.classList.toggle('bad',rowOther(c,x.id)>0&&!String(c.rows[x.id].otherNote||'').trim())});
-    cardPersons(c).forEach(x=>{const el=$('ra_'+c.id+'_'+x.id);if(el){const v=rowAmt(c,x.id);el.textContent=v===null?'—':'¥'+v.toLocaleString()}});
-    cardPersons(c).forEach(x=>{const el=$('ck_'+c.id+'_'+x.id);if(el)el.innerHTML=checkCell(c,x);const pv=$('pcv_'+c.id+'_'+x.id);if(pv&&!pv.contains(document.activeElement))pv.innerHTML=pcSel(c,x)});
+    cardPersons(c).forEach(x=>{const on=$('on_'+c.id+'_'+x.id);if(on)on.classList.toggle('bad',rowOther(c,x.id)!==0&&!c.rows[x.id].otherNote.trim())});
+    cardPersons(c).forEach(x=>{const el=$('ra_'+c.id+'_'+x.id);if(el){const v=isSubmitted(c,x.id)?billOf(c,x.id).amount:rowAmt(c,x.id);el.textContent=v===null?'—':'¥'+v.toLocaleString()}});
     const pbEl=$('pb_'+c.id);
-    if(pbEl){const ar=applyRows().filter(y=>y.c===c),bad=ar.filter(y=>blockIssues(y.c,y.p).length).length;
-      pbEl.className='pb '+(bad?'bad':'ok');pbEl.textContent=ar.length?(bad?`发起付款申请前，还有 ${bad} 人存在卡点需处理`:'付款申请卡点已全部通过'):''}
+    if(pbEl){const pending=ar.filter(x=>x.c===c),bad=pending.filter(x=>rowIssues(c,x.p,[]).length).length;
+      pbEl.className='pb '+(bad?'bad':'ok');pbEl.textContent=bad?`${bad} 人有待处理事项，不影响提交执行单`:pending.length?'核对信息后可发起课酬审批':''}
     const ps=$('ps_'+c.id);
     if(ps){const sum=paySum(c);ps.innerHTML=`课酬合计：<b>¥${sum.toLocaleString()}</b>`;
-      const pc=$('pc_'+c.id);if(pc)pc.innerHTML=`共 ${cardPersons(c).length} 人`+((a!==null&&sum>a)?` <span class="w">· 课酬合计超过本执行单金额 ¥${fm(a)}，仅提醒，不拦截</span>`:'')}
+      const count=$('count_'+c.id);if(count)count.innerHTML=`共 ${cardPersons(c).length} 人`+((a!==null&&sum>a)?` <span class="w">· 课酬合计超过本执行单金额 ¥${fm(a)}，仅提醒，不拦截</span>`:'')}
   });
   const tot=totalNow(),left=contractLeft(),over=tot>left;
   S.cards.forEach(c=>{const o=$('over_'+c.id);if(o)o.textContent=(over&&cardAmount(c)!==null)?`执行金额合计超出合同剩余可执行金额 ¥${fm(left)}`:''});
-  const ar=applyRows(),ready=ar.filter(y=>!blockIssues(y.c,y.p).length).length,pmOk=canInit();
-  $('foot').innerHTML=`<div class="s"><span>合同金额</span><b>${fm(CONTRACT.amount)}</b></div><div class="s"><span>已执行</span><b>${fm(CONTRACT.used)}</b></div>
-   <div class="s"><span>本次执行</span><b>${fm(tot)}</b></div><div class="s ${over?'bad':''}"><span>合同剩余</span><b>${fm(left-tot)}</b></div>
-   ${over?'<span class="e">本次执行金额超过合同剩余可执行金额，不能提交</span>':''}<span class="fx"></span>
-   <span class="tip2 ${ready===ar.length?'ok':'bad'}">${ar.length?`付款申请卡点通过 ${ready} / ${ar.length} 人${ready<ar.length?'，未通过的不能发起付款申请':''}`:''}${pmOk?'':'（仅项目经理本人可发起付款申请）'}</span>
-   <button class="btn" onclick="submit('save')" title="仅保存执行单并生成课酬账单，不做付款卡点校验">提交执行单</button>
-   <button class="btn pri" ${pmOk?'':'disabled'} onclick="submit('apply')" title="${pmOk?'':'仅执行单上的项目经理本人可发起'}">提交并发起付款申请</button>`;
+  const staff=S.cards.some(c=>c.type==='staff');
+  $('foot').innerHTML=`<div class="s"><span>销售合同金额</span><b>${fm(CONTRACT.amount)}</b></div><div class="s"><span>已执行</span><b>${fm(CONTRACT.used)}</b></div>
+   <div class="s"><span>本次执行</span><b>${fm(tot)}</b></div><div class="s ${over?'bad':''}"><span>可执行余额</span><b>${fm(left-tot)}</b></div>
+   ${over?'<span class="e">本次执行金额超过销售合同剩余可执行金额，不能提交</span>':''}<span class="fx"></span>
+   ${ar.length?`<span class="tip2 ${ready===ar.length?'ok':'bad'}">${ready} / ${ar.length} 人无单人待处理事项</span>`:''}
+   <button class="btn ${staff?'':'pri'}" onclick="submit('save')">${staff?'只提交执行单':'提交执行单'}</button>
+   ${staff?`<button class="btn pri" ${ar.length?'':'disabled'} onclick="submit('apply')" title="${!ar.length?'没有待发起的师资':''}">同时发起课酬审批</button>`:''}`;
   renderWarns();
 }
-let warnsOpen=false;
 function warnList(){
-  const out=[];
-  if(!S.hasSched)return out;
-  /* 本页多份执行单之间，同人同时段重复 */
-  const map={};
-  S.cards.forEach((c,i)=>{const h=trainDates(c);cardPersons(c).forEach(p=>h.forEach(d=>slotsFor(p.id,d).forEach(s=>{const k=p.id+'|'+d+'|'+s;(map[k]=map[k]||{p,d,idx:[]}).idx.push(i+1)})))});
-  const g={};
-  Object.values(map).filter(x=>x.idx.length>1).forEach(x=>{const k=x.p.id+'|'+x.idx.join('、');(g[k]=g[k]||{p:x.p,idx:x.idx,ds:[]}).ds.push(x.d)});
-  Object.values(g).forEach(x=>out.push(`${x.p.name} ${dlShort([...new Set(x.ds)].sort())} 同时出现在执行单 ${x.idx.join('、')}，仅提醒；生成账单时同人同时段会被拦截`));
-  S.cards.forEach((c,i)=>{
-    const h=trainDates(c);
-    cardPersons(c).forEach(p=>{
-      const mine=h.filter(d=>slotsFor(p.id,d).length);
-      /* 合同下已有执行单 */
-      EXISTING.forEach(e=>{const ov=mine.filter(d=>(e.pids[p.id]||[]).includes(d));if(ov.length)out.push(`执行单 ${i+1}：${p.name} ${dlShort(ov)} 已在执行单 ${e.no} 中录入，仅提醒；生成账单时同人同时段会被拦截`)});
-      /* 其他项目占用 */
-      const occ=OCCUPY[p.id]||[],hit={};
-      mine.forEach(d=>occ.filter(o=>o.date===d).forEach(o=>{if(slotsFor(p.id,d).some(s=>(o.slot==='全天'?SL:[o.slot]).includes(s)))(hit[o.project]=hit[o.project]||[]).push(d)}));
-      Object.keys(hit).forEach(k=>out.push(`执行单 ${i+1}：${p.name} ${dlShort(hit[k])} 已在「${k}」有排期，仅提醒`));
-    });
-  });
-  return out;
+  const rows=applyRows();
+  return rows.flatMap(x=>conflictsOf(x.c,x.p,rows).map(m=>`执行单 ${x.i+1} · ${x.p.name}：${m}`));
 }
 function renderWarns(){
-  $('warns').innerHTML='';
+  const list=warnList();
+  $('warns').innerHTML=list.length?`<div class="warn"><b>重复占用：不影响提交执行单，发起相关人员课酬审批前须处理</b><ul>${list.map(m=>`<li>${m}</li>`).join('')}</ul></div>`:'';
 }
 
 /* ================= 交互 ================= */
 function card(id){return S.cards.find(c=>c.id===id)}
 function setF(id,k,v){const c=card(id);c[k]=(k==='daysManual'&&v==='')?null:v;if(c.errs[k])delete c.errs[k]}
-function setRow(id,pid,k,v,live){const c=card(id),r=c.rows[pid];r[k]=v;if(live)recalc();else renderAll()}
+function setRow(id,pid,k,v,live){const c=card(id),r=c.rows[pid];if(isSubmitted(c,pid))return;r[k]=v;if(k==='unit')r.qty=null;if(live)recalc();else renderAll()}
 function togglePay(id){const c=card(id);c.open=!c.open;renderCards();recalc()}
 function setRange(id,k,v){
   const c=card(id);c[k]=v;delete c.errs.dates;
@@ -558,50 +497,25 @@ function addCard(){
 function delCard(id){
   S.cards=S.cards.filter(c=>c.id!==id);if(!S.cards.length)S.cards=[newCard()];renderAll();toast('已删除，对应排期可重新选择');
 }
-function togglePick(cid,pid){
-  const c=card(cid);
-  if(c.lec.some(p=>p.id===pid)){if(isLocked(c,pid))return;rmP(cid,'lec',pid);return}
-  addPerson(c,'lec',pid,'pick');delete c.errs.lec;c.daysManual=null;renderAll();
-}
-
 /* 人员选择 */
 function dd(cid,role){
   closeDd(cid+'_'+role);
   const c=card(cid),input=$('in_'+cid+'_'+role),box=$('dd_'+cid+'_'+role);if(!input||!box)return;
-  const q=input.value.trim(),src=role==='lec'?LECTURERS:ASSISTANTS;
-  const chosen=(role==='lec'?c.lec:c.ast).map(p=>p.id);
-  const list=src.filter(p=>!q||p.name.includes(q));
+  const q=input.value.trim(),chosen=c[role].map(p=>p.id);
+  const list=PEOPLE.filter(p=>p.role===role&&(!q||[p.name,p.phone,p.org].some(v=>v?.includes(q))));
   let h=list.map(p=>{const off=chosen.includes(p.id);
-    return `<div class="it ${off?'off':''}" ${off?'':`onclick="pick(${cid},'${role}','${p.id}')"`}><span>${p.name}${off?'（已选）':''}</span><small>${p.phone||'手机号待补充'}</small></div>`}).join('');
-  if(!list.length)h=`<div class="empty">${role==='lec'?'讲师运营系统中未找到该讲师':'未找到该助教'}</div>`;
-  if(role==='ast')h+=`<div class="it add" onclick="openAst(${cid})">＋ 新增助教${q?'「'+q+'」':''}</div>`;
+    return `<div class="it ${off?'off':''}" ${off?'':`onclick="pick(${cid},'${role}','${p.id}')"`}><span>${p.name}${off?'（已选）':''}</span><small>${payee(p)} · ${p.phone||'手机号待补充'}</small></div>`}).join('');
+  if(!list.length)h='<div class="empty">统一人员库中未找到匹配人员，请到讲师系统维护档案。</div>';
   box.innerHTML=h;box.classList.add('on');
 }
 function closeDd(except){document.querySelectorAll('.dd').forEach(d=>{if(!except||d.id!=='dd_'+except)d.classList.remove('on')})}
-function pick(cid,role,id){const c=card(cid);addPerson(c,role,id,'pick');if(role==='lec')delete c.errs.lec;c.daysManual=null;renderAll()}
-function rmP(cid,role,id){const c=card(cid);if(role==='lec')c.lec=c.lec.filter(p=>p.id!==id);else c.ast=c.ast.filter(p=>p.id!==id);delete c.rows[id];c.daysManual=null;renderAll()}
+function pick(cid,role,id){const c=card(cid);if(c.type!=='staff')return;addPerson(c,role,id,'pick');renderAll()}
+function rmP(cid,role,id){const c=card(cid);c[role]=c[role].filter(p=>p.id!==id);delete c.rows[id];renderAll()}
 document.addEventListener('click',()=>closeDd());
 
 /* 弹窗 */
 function showModal(h){$('modal').style.width='';$('modal').className='modal';$('modal').innerHTML=h;$('mask').classList.add('on')}
 function closeModal(){$('mask').classList.remove('on');$('modal').className='modal';$('modal').style.width=''}
-let astCid=null;
-function openAst(cid){
-  astCid=cid;closeDd();
-  const q=$('in_'+cid+'_ast').value.trim();
-  showModal(`<h4>新增助教</h4><div class="f"><label class="req">助教姓名</label><input type="text" id="nName" maxlength="20" value="${q}" placeholder="请输入姓名"></div>
-   <div class="f"><label>手机号 <span class="hint">（缺失将无法提交执行单，可稍后在讲师运营系统补充）</span></label><input type="text" id="nPhone" maxlength="11" placeholder="请输入11位手机号"></div>
-   <div class="err" id="nErr"></div><div class="ops"><button class="btn" onclick="closeModal()">取消</button><button class="btn pri" onclick="saveAst()">确定并选择</button></div>`);
-  setTimeout(()=>$('nName').focus(),0);
-}
-function saveAst(){
-  const name=$('nName').value.trim(),phone=$('nPhone').value.trim(),err=$('nErr');
-  if(!name){err.textContent='请填写助教姓名';return}
-  if(phone){if(!/^1\d{10}$/.test(phone)){err.textContent='手机号格式不正确';return}
-    if(ASSISTANTS.some(a=>a.phone===phone)){err.textContent='该手机号已被其他人员占用';return}}
-  const a={id:'A'+String(ASSISTANTS.length+1).padStart(3,'0'),name,phone};ASSISTANTS.push(a);
-  addPerson(card(astCid),'ast',a.id,'pick');closeModal();renderAll();toast('已新增助教并选择：'+name);
-}
 
 /* ================= 提交 ================= */
 function validate(){
@@ -614,7 +528,6 @@ function validate(){
     if(!c.owner)c.errs.owner=1;
     if(!c.course)c.errs.course=1;
     if(c.sched&&coursePrice(c)===null)c.errs.price=1;
-    if(!c.lec.length)c.errs.lec=1;
     if(Object.keys(c.errs).length){ok=false;first=first||('card_'+c.id)}
   });
   if(totalNow()>contractLeft()){ok=false;first=first||'foot'}
@@ -625,54 +538,63 @@ function validate(){
 function submit(kind){
   if(!validate()){toast(totalNow()>contractLeft()?'执行金额超过合同剩余可执行金额':'请先补全必填项');return}
   if(kind==='apply'){
-    if(!canInit()){toast('仅项目经理本人可发起付款申请');return}
+    if(!applyRows().length){toast('暂无可发起的人员，可只提交执行单');return}
     openApply();return;
   }
   openSaveConfirm();
 }
-/* 提交前强校验未通过：逐人列出需处理事项，处理完才能提交 */
-function openBlock(list){
-  $('modal').className='modal w';
-  $('modal').innerHTML=`<h4>还有 ${list.length} 人未满足提交条件</h4>
-   <div class="lead">以下校验项<b>任一不满足都不能提交</b>（手机号、机构账户、付款合同号及额度），请先处理。</div>
-   <table class="atb"><thead><tr><th>人员</th><th>所在执行单</th><th>需处理事项</th></tr></thead><tbody>${list.map(o=>`<tr><td><b>${o.x.p.name}</b> <span class="tag ${o.x.p.role==='lec'?'b':'g'}">${o.x.p.role==='lec'?'讲师':'助教'}</span></td><td>执行单 ${o.x.i+1}${o.x.c.course?' · '+o.x.c.course:''}</td><td>${o.iss.map(t=>`<div class="bad" style="color:#b42318">✗ ${t.m}</div>`).join('')}</td></tr>`).join('')}</tbody></table>
-   <div class="ops"><button class="btn pri" onclick="closeModal();backFixBlock()">去处理</button></div>`;
-  $('mask').classList.add('on');
+const statusText=b=>b.status==='待提交'?'待申请':b.status==='账期中'&&!b.credited?'账期中（历史）':b.status;
+let BQ=0;
+function billRecord({c,p,i,r},status,no){
+  return {no:no||'KB-'+String(++BQ).padStart(3,'0'),status,p:{...p},cardNo:i+1,course:c.course,customer:CONTRACT.final,project:CONTRACT.project,salesContract:CONTRACT.no,
+    amount:rowAmt(c,p.id),dates:rowDateList(c,p.id).slice(),qty:rowQty(c,p.id),detail:structuredClone(r)};
 }
-function backFixBlock(){const f=allRows().find(x=>!isSubmitted(x.c,x.p.id)&&blockIssues(x.c,x.p).length);if(f){const el=$('card_'+f.c.id);if(el)el.scrollIntoView({behavior:'smooth',block:'start'})}}
-/* 提交执行单二次确认：说明只生成课酬账单、不发起付款审批，并列出涉及的课酬人员 */
+function commitBills(rows,selected=new Set(),batch=''){
+  const keys=new Set(rows.map(x=>x.k));
+  for(const [k,b] of S.bills)if(b.status==='待提交'&&!keys.has(k))S.bills.delete(k);
+  let added=0,updated=0;
+  for(const x of rows){
+    const old=S.bills.get(x.k);
+    if(selected.has(x.k)){
+      const b=billRecord(x,'审批中',old?.no);
+      b.apply={no:batch+'-'+String(++added).padStart(2,'0'),batch,ch:APPLY.ch,reason:APPLY.ch==='紧急'?APPLY.reason.trim():'',riskNote:APPLY.riskNote.trim(),risks:risksOf([x])};
+      S.bills.set(x.k,b);
+    }else{
+      if(old)updated++;else if(!batch)added++;
+      S.bills.set(x.k,billRecord(x,'待提交',old?.no));
+    }
+  }
+  return {added,updated};
+}
 function openSaveConfirm(){
-  const rows=allRows().filter(x=>!isSubmitted(x.c,x.p.id));
+  const rows=applyRows(),staff=S.cards.some(c=>c.type==='staff');
   const tr=rows.map(x=>{const amt=rowAmt(x.c,x.p.id);
-    return `<tr><td>${x.p.name}</td><td>${x.p.role==='lec'?'讲师':'助教'}</td><td>${S.cards.length>1?'执行单 '+(x.i+1)+' · ':''}${x.c.course||'—'}</td><td>${x.c.rows[x.p.id].cat||'<span class="hint">未填</span>'}</td><td style="text-align:right">${amt===null?'<span class="hint">未填</span>':'¥'+amt.toLocaleString()}${rowOther(x.c,x.p.id)>0?'<div class="hint">含其他费用 ¥'+rowOther(x.c,x.p.id).toLocaleString()+(x.c.rows[x.p.id].otherNote?'（'+x.c.rows[x.p.id].otherNote+'）':'')+'</div>':''}</td></tr>`}).join('');
-  $('modal').className='modal w';
-  $('modal').innerHTML=`<h4>确认提交执行单</h4>
-   <div class="lead">提交后，系统将根据本执行单自动生成对应的<b>课酬账单</b>（状态：待提交，在课酬账单页「待申请」标签下）。<b>本次提交不会发起付款审批</b>，如需付款：可在「课酬账单」页的“待申请”标签勾选账单后发起结算申请（相当于课酬草稿，可先补齐信息再批量发起），也可在此直接发起付款申请。<br>账单将自动带入<b>最终客户名称（${CONTRACT.final}）</b>和<b>课程名称</b>（取各执行单课程），小程序按课程 / 服务客户展示。</div>
-   <div class="sec2">涉及课酬人员（共 ${rows.length} 人）</div>
-   <table class="atb"><thead><tr><th>人员</th><th>角色</th><th>课程</th><th>费用类别</th><th style="text-align:right">金额</th></tr></thead><tbody>${tr||'<tr><td colspan="5" style="text-align:center;color:#9ca3af">暂无需生成账单的人员</td></tr>'}</tbody></table>
+    return `<tr><td>${personHtml(x.p)}</td><td>${payee(x.p)}</td><td>执行单 ${x.i+1} · ${x.c.course}</td><td>${x.r.cat||'未填'}</td><td>${amt===null?'未填':'¥'+amt.toLocaleString()}${otherHtml(x)}</td></tr>`}).join('');
+  showModal(`<h4>确认${staff?'只':''}提交执行单</h4>
+   <div class="lead">执行单可进入月结。${staff?'本次不发起课酬审批；已有师资逐人生成或更新待申请账单并保留已填信息。课酬资料或评价缺项不影响执行单提交；无师资不生成账单。':''}</div>
+   ${rows.length?`<table class="atb"><thead><tr><th>实际授课 / 服务人</th><th>本笔收款主体</th><th>执行单 / 课程</th><th>费用类别</th><th>金额</th></tr></thead><tbody>${tr}</tbody></table>`:''}
    ${riskHtml(risksOf(rows))}
-   ${remindHtml(allRows())}
-   <div class="ops"><button class="btn" onclick="closeModal()">返回修改</button><button class="btn pri" onclick="saveOnly()">确认提交</button></div>`;
-  $('mask').classList.add('on');
+   ${remindHtml(rows)}
+   <div class="ops"><button class="btn" onclick="closeModal()">返回修改</button><button class="btn pri" onclick="saveOnly()">确认提交</button></div>`);
+  $('modal').className=staff?'modal w':'modal';
 }
 function remindHtml(rows){
-  const list=rows.filter(x=>!isSubmitted(x.c,x.p.id)).map(x=>({x,iss:blockIssues(x.c,x.p)})).filter(o=>o.iss.length);
+  const list=rows.map(x=>({x,iss:rowIssues(x.c,x.p,rows)})).filter(o=>o.iss.length);
   if(!list.length)return '';
-  return `<div class="remind"><b>以下人员存在付款申请卡点，不影响保存</b>：需到课酬账单页补齐，发起付款申请前须处理（另有“讲师未评价”也会拦截）。<ul>${list.slice(0,6).map(o=>`<li>${o.x.p.name}（执行单 ${o.x.i+1}）：${o.iss.map(t=>t.s).join('、')}</li>`).join('')}${list.length>6?`<li>……另有 ${list.length-6} 人</li>`:''}</ul></div>`;
+  return `<div class="remind"><b>以下事项只影响课酬审批，不影响提交执行单</b>。人员档案缺项请到讲师系统维护；费用信息可稍后补齐；相关讲师评价须在发起前完成。<ul>${list.slice(0,6).map(o=>`<li>${o.x.p.name}（执行单 ${o.x.i+1}）：${[...new Set(o.iss.map(t=>t.s))].join('、')}</li>`).join('')}${list.length>6?`<li>……另有 ${list.length-6} 条</li>`:''}</ul></div>`;
 }
-/* 仅保存执行单：全部人员生成课酬账单（待提交），不做校验 */
 function saveOnly(){
-  closeModal();
-  const rows=allRows(),added=rows.filter(x=>!x.r.status),exist=rows.filter(x=>x.r.status==='待提交'),locked=rows.filter(x=>isSubmitted(x.c,x.p.id));
-  added.forEach(x=>{x.r.status='待提交'});
-  const future=added.filter(x=>lastDate(x.c,x.p.id)>TODAY).length;
-  showModal(`<h4>${S.mode==='edit'?'保存成功':'提交成功'}</h4><ul>
-   <li>共 <b>${S.cards.length}</b> 份执行单${added.length?`，新生成课酬账单 <b>${added.length}</b> 张（状态：待提交）`:''}</li>
-   ${exist.length-added.length>0?`<li>同步更新待提交的课酬账单 <b>${exist.length-added.length}</b> 张</li>`:''}
-   ${locked.length?`<li>已进入审批、账期中或可提现的课酬账单 <b>${locked.length}</b> 张，不受本次修改影响</li>`:''}
-   ${future?`<li><b>${future}</b> 张账单最后执行日期晚于今天，执行日期到达前不能发起结算申请或付款申请</li>`:''}</ul>
+  if(!validate())return;
+  const rows=applyRows(),{added,updated}=commitBills(rows);
+  const locked=[...S.bills.values()].filter(b=>b.status!=='待提交').length;
+  renderAll();
+  showModal(`<h4>执行单已提交</h4><ul>
+   <li>共 <b>${S.cards.length}</b> 份执行单，可进入月结。</li>
+   ${added?`<li>新生成课酬账单 <b>${added}</b> 张（待申请），未发起审批。</li>`:''}
+   ${updated?`<li>已更新待申请账单 <b>${updated}</b> 张，保留已填信息。</li>`:''}
+   ${locked?`<li>已提交的 ${locked} 张课酬账单保留原内容和状态。</li>`:''}</ul>
    ${remindHtml(rows)}
-   <div class="ops"><button class="btn" onclick="closeModal();renderAll()">${S.mode==='edit'?'继续编辑':'继续添加'}</button><button class="btn pri" onclick="closeModal();renderAll();toast('演示：跳转课酬账单')">查看课酬账单</button></div>`);
+   <div class="ops"><button class="btn" onclick="closeModal()">${S.mode==='edit'?'继续编辑':'继续添加'}</button>${S.bills.size?'<button class="btn pri" onclick="openBills()">查看课酬账单（演示）</button>':''}</div>`);
 }
 
 /* ---------- 从排期生成执行单 ---------- */
@@ -686,7 +608,7 @@ function renderGen(){
   const head='<th>培训班（课程名称）</th><th>实际培训日期</th><th>培训方式</th><th>讲师</th><th>助教</th>';
   $('modal').className='modal w';
   $('modal').innerHTML=`<h4>从排期生成执行单</h4>
-   <div class="lead">一个排期（培训班）生成一张执行单：带入培训班名称（作为课程名称）、讲师、助教、培训方式和实际培训日期，<b>执行日期由项目经理自行选择</b>。已用过的排期不再出现在可选列表。</div>
+   <div class="lead">可同时选择多个排期，每个排期生成一张执行单。按所选排期预填课程、方式、人员及合作身份、执行时段和实际培训日；人员可留空，生成后可补选、更换及更正日期。已使用的排期不再重复生成。</div>
    ${free.length?`<table class="atb"><thead><tr><th style="width:30px"></th>${head}</tr></thead><tbody>${free.map(s=>`<tr><td><input type="checkbox" ${GEN.has(s.id)?'checked':''} onchange="gSel('${s.id}',this.checked)"></td>${cells(s)}</tr>`).join('')}</tbody></table>`:'<div class="banner ok">该合同下的排期均已生成执行单，没有可选排期。</div>'}
    ${used.length?`<div class="sec2">已使用的排期（不可再选）</div><table class="atb"><thead><tr>${head}<th>使用情况</th></tr></thead><tbody>${used.map(s=>`<tr class="lk">${cells(s)}<td><span class="tag k">${by(s.id)}</span></td></tr>`).join('')}</tbody></table>`:''}
    <div class="ops"><button class="btn" onclick="closeModal()">取消</button><button class="btn pri" ${GEN.size?'':'disabled'} onclick="genConfirm()">生成 ${GEN.size} 张执行单</button></div>`;
@@ -694,14 +616,14 @@ function renderGen(){
 }
 function genConfirm(){
   const picks=SCHEDS.filter(s=>GEN.has(s.id)&&!usedSched().has(s.id));
-  const blank=c=>!c.sched&&!c.from&&!c.to&&!c.lec.length&&!c.ast.length&&!c.owner&&!c.course;
+  const blank=c=>!c.sched&&c.type==='staff'&&c.content==='定制培训'&&c.method==='线下'&&!c.from&&!c.to&&!c.lec.length&&!c.ast.length&&!c.owner&&!c.course&&!c.daysManual&&!c.free&&!c.mid&&!c.note&&!(+c.ratio||+c.adj||+c.adjAmt);
   S.cards=S.cards.filter(c=>!blank(c));
   picks.forEach(s=>S.cards.push(cardFromSched(s)));
   if(picks.length&&!S.pm)S.pm=picks[0].pm;
   closeModal();renderAll();toast('已生成 '+picks.length+' 张执行单');
 }
 
-/* ---------- 风险提醒（预设规则，仅提醒、不拦截；规则与阈值待后续讨论） ---------- */
+/* ---------- 沿用原型已有风险提醒，不新增阈值 ---------- */
 const RISK_LONG=31;
 /* 该讲师 / 助教同费用类别的历史最高单价（演示数据，真实环境取课酬账单历史） */
 const HIST_PRICE={L001:{'授课费':3000},L002:{'授课费':4500},L003:{'授课费':3500},A001:{'线下助教费':300},A002:{'线下助教费':400}};
@@ -709,140 +631,179 @@ function spanDays(ds){if(!ds.length)return 0;const s=[...ds].sort();return Math.
 /* rows：本次涉及的行；返回风险文案列表 */
 function risksOf(rows){
   const out=[],cards=[...new Set(rows.map(x=>x.c))];
-  rows.forEach(x=>{const h=(HIST_PRICE[x.p.id]||{})[x.r.cat];
+  rows.forEach(x=>{const h=(HIST_PRICE[x.p.personId]||{})[x.r.cat];
     if(h&&+x.r.price>h)out.push(`${x.p.name}：${x.r.cat}单价 ¥${(+x.r.price).toLocaleString()}，高于历史最高 ¥${h.toLocaleString()}`)});
   cards.forEach((c,i)=>{const tag=S.cards.length>1?`执行单 ${S.cards.indexOf(c)+1}：`:'';
     const td=trainDates(c),sp=spanDays(td);
     if(sp>RISK_LONG)out.push(`${tag}服务日期跨度 ${sp} 天，超过 ${RISK_LONG} 天`);
     if(validRange(c)&&naturalDays(c)>RISK_LONG)out.push(`${tag}执行时段 ${naturalDays(c)} 天，超过 ${RISK_LONG} 天`);
-    if(td.length&&daysVal(c)!==td.length)out.push(`${tag}执行天数 ${daysVal(c)} 天与服务天数 ${td.length} 天不一致`);
-    rows.filter(x=>x.c===c&&x.r.unit==='天'&&td.length&&rowQty(c,x.p.id)!==td.length).forEach(x=>out.push(`${tag}${x.p.name} 数量 ${rowQty(c,x.p.id)} 天与服务天数 ${td.length} 天不一致`));
-    const a=cardAmount(c),sum=rows.filter(x=>x.c===c).reduce((n,x)=>n+(rowAmt(c,x.p.id)||0),0);
+    const days=autoDays(c);
+    if(days&&daysVal(c)!==days)out.push(`${tag}执行天数 ${daysVal(c)} 天与服务天数 ${days} 天不一致`);
+    rows.filter(x=>x.c===c&&x.r.unit==='天').forEach(x=>{const actual=personDays(c,x.p.id),qty=rowQty(c,x.p.id);if(actual&&qty!==actual)out.push(`${tag}${x.p.name} 数量 ${qty} 天与实际服务 ${actual} 天不一致`)});
+    const a=cardAmount(c),sum=paySum(c);
     if(a!==null&&sum>a)out.push(`${tag}课酬合计 ¥${sum.toLocaleString()} 超过执行金额 ¥${a.toLocaleString()}`)});
   return out;
 }
 function riskHtml(list,withNote){
   if(!list.length)return '';
-  return `<div class="banner warn"><b>风险提醒</b>（${list.length} 项，请确认信息无误后再提交）<ul>${list.slice(0,8).map(x=>`<li>${x}</li>`).join('')}${list.length>8?`<li>……另有 ${list.length-8} 项</li>`:''}</ul>${withNote?`<div style="margin-top:6px"><input type="text" maxlength="200" placeholder="风险说明（选填，将随结算单展示给审批人）" value="${APPLY.riskNote.replace(/"/g,'&quot;')}" onchange="APPLY.riskNote=this.value" style="width:100%"></div>`:''}</div>`;
+  return `<div class="banner warn"><b>风险提醒</b>（${list.length} 项，仅提醒，不拦截）<ul>${list.slice(0,8).map(x=>`<li>${x}</li>`).join('')}${list.length>8?`<li>……另有 ${list.length-8} 项</li>`:''}</ul>${withNote?`<div style="margin-top:6px"><input type="text" maxlength="200" placeholder="风险说明（选填，随结算单展示）" value="${esc(APPLY.riskNote)}" oninput="APPLY.riskNote=this.value" style="width:100%"></div>`:''}</div>`;
 }
 
-/* ---------- 发起付款申请弹窗 ---------- */
+/* ---------- 同时发起课酬审批 ---------- */
 const APPLY={ch:'常规',reason:'',riskNote:'',sel:new Set()};let SQ=0;
+const personHtml=p=>`<b>${p.name}</b> <span class="tag ${p.role==='lec'?'b':'g'}">${p.role==='lec'?'讲师':'助教'}</span>`;
+const otherHtml=x=>rowOther(x.c,x.p.id)?`<div class="hint">补助 ¥${rowOther(x.c,x.p.id).toLocaleString()} · ${esc(x.r.otherNote)||'未填写理由'}</div>`:'';
+const unevaluated=c=>[...new Map(cardPersons(c).filter(p=>p.role==='lec'&&!c.evaluated.has(p.personId)).map(p=>[p.personId,p])).values()];
 function openApply(){
   APPLY.ch='常规';APPLY.reason='';APPLY.riskNote='';
-  APPLY.sel=new Set(applyRows().map(x=>x.k));
+  APPLY.sel=new Set(applyRows().filter(x=>!rowIssues(x.c,x.p,[]).length).map(x=>x.k));
   renderApply();
 }
 function aSel(k,on){on?APPLY.sel.add(k):APPLY.sel.delete(k);renderApply()}
 function aAll(on){APPLY.sel=new Set(on?applyRows().map(x=>x.k):[]);renderApply()}
 function aCh(v){APPLY.ch=v;renderApply()}
-function aReason(v){APPLY.reason=v;renderApply()}
-function aEval(){S.evalDone=true;toast('演示：已完成讲师评价');renderApply()}
+function aReason(v){
+  APPLY.reason=v;
+  $('confirmApply').disabled=!!applyChecks().blocked;
+  $('reasonTip').textContent=v.trim()?'':'紧急结算须填写原因';
+}
+/* 缺项在其他页签 / 系统处理后，必须回到本弹窗点「刷新状态」才会重新校验（页面无法自动感知） */
+const FIXQ=new Set(),EVALQ=new Set();
+function goFix(personId){FIXQ.add(personId);toast('已打开讲师系统「提现信息」（演示）：补充后回到此处点「刷新状态」')}
+function refreshApply(){
+  FIXQ.forEach(pid=>{
+    const fix=p=>{if(p.personId!==pid)return;if(!p.org&&!String(p.realName||'').trim())p.realName=p.name;if(!/^1\d{10}$/.test(p.phone))p.phone='137'+String(10000000+(+String(pid).replace(/\D/g,'')||0)*7).slice(-8)};
+    PEOPLE.forEach(fix);S.cards.forEach(c=>cardPersons(c).forEach(fix));
+  });
+  EVALQ.forEach(cid=>{const c=card(cid);if(c)cardPersons(c).forEach(p=>c.evaluated.add(p.personId))});
+  const n=FIXQ.size+EVALQ.size;FIXQ.clear();EVALQ.clear();renderAll();renderApply();
+  toast(n?'状态已刷新，已按最新资料重新校验':'状态已刷新，暂无新变化');
+}
+function openEval(cid){
+  const c=card(cid),i=S.cards.indexOf(c),ps=c?unevaluated(c):[];
+  if(i<0||!ps.length){renderApply();return}
+  showModal(`<h4>讲师评价（演示，应在新页签打开）</h4>
+   <div class="lead">已定位到项目「${CONTRACT.project}」。评价在评价页完成后，回到「同时发起课酬审批」弹窗点击<b>刷新状态</b>，才会重新校验。</div>
+   <p><b>执行单 ${i+1} · ${c.course}</b><br>待评价讲师：${ps.map(p=>p.name).join('、')}</p>
+   <div class="ops"><button class="btn" onclick="renderApply()">返回审批申请</button><button class="btn pri" onclick="completeEval(${cid})">模拟在评价页完成评价</button></div>`);
+  $('modal').className='modal w';
+}
+function completeEval(cid){
+  const c=card(cid);if(!c)return;
+  EVALQ.add(cid);
+  renderApply();toast('评价已在评价页完成；请点击「刷新状态」更新校验结果');
+}
 function applyChecks(){
   const rows=applyRows(),sel=rows.filter(x=>APPLY.sel.has(x.k));
-  /* 3 项硬性卡点 */
-  const infoBad=sel.map(x=>({x,iss:blockIssues(x.c,x.p).filter(t=>INFO_K.includes(t.k))})).filter(o=>o.iss.length);
-  const pcBad=sel.map(x=>({x,iss:blockIssues(x.c,x.p).filter(t=>t.k==='pc')})).filter(o=>o.iss.length);
-  const hard=[
-    {k:'info',ok:!infoBad.length,t:'讲师 / 助教信息不完整，或账号未创建',list:infoBad},
-    {k:'pc',ok:!pcBad.length,t:'付款合同号为空',list:pcBad},
-    {k:'eval',ok:S.evalDone,t:'讲师未评价',fix:S.evalDone?'':'<a onclick="aEval()">去评价（演示）</a>'}
-  ];
-  /* 操作条件（非业务卡点）：发起人权限、紧急原因、至少勾选 1 人 */
-  const ops=[];
-  if(!canInit())ops.push(`仅执行单上的项目经理（${S.pm||'未选择'}）可发起付款申请`);
-  if(APPLY.ch==='紧急'&&!APPLY.reason.trim())ops.push('紧急结算须填写原因');
-  if(!sel.length)ops.push('请至少勾选 1 人发起');
-  /* 仅提醒：其余校验项 + 付款合同额度 */
-  const soft=sel.map(x=>({x,iss:rowIssues(x.c,x.p).filter(t=>!t.hard)})).filter(o=>o.iss.length);
-  const use={};sel.forEach(x=>{if(x.r.pc)use[x.r.pc]=(use[x.r.pc]||0)+(rowAmt(x.c,x.p.id)||0)});
-  const quota=Object.keys(use).filter(no=>use[no]>pcLeft(no)).map(no=>`付款合同 ${no} 额度不足：本次需 ¥${use[no].toLocaleString()}，剩余 ¥${pcLeft(no).toLocaleString()}`);
-  const nbad=hard.filter(x=>!x.ok).length+ops.length;
-  return {rows,sel,hard,ops,soft,quota,nbad};
+  const issues=new Map(rows.map(x=>[x.k,rowIssues(x.c,x.p,sel)]));
+  const blockedRows=sel.filter(x=>issues.get(x.k).length);
+  const evalu=Array.from(new Map(sel.map(x=>[x.c.id,x])).values()).filter(x=>unevaluated(x.c).length);
+  const needsReason=APPLY.ch==='紧急'&&!APPLY.reason.trim();
+  return {rows,sel,issues,blockedRows,evalu,needsReason,blocked:!sel.length||blockedRows.length||evalu.length||needsReason};
 }
 function renderApply(){
-  const {rows,sel,hard,ops,soft,quota,nbad}=applyChecks();
-  const total=sel.reduce((n,x)=>n+(rowAmt(x.c,x.p.id)||0),0),keep=rows.length-sel.length,hf=hard.some(x=>!x.ok);
-  const hardBox=hf?`<div class="banner bad" id="hardBox"><b>以下事项需先处理后方可发起付款</b>${hard.filter(h=>!h.ok).map(h=>`<div style="margin-top:6px"><b>✗ ${h.t}</b>${h.fix||''}${(h.list||[]).map(o=>`<div style="padding-left:22px;color:#7a271a">${o.x.p.name}（${o.x.p.role==='lec'?'讲师':'助教'}）${S.cards.length>1?' · 执行单 '+(o.x.i+1):''}：${o.iss.map(t=>t.m).join('；')}</div>`).join('')}${h.k==='eval'?`<div style="padding-left:22px;color:#7a271a">本项目讲师${sel.filter(x=>x.p.role==='lec').length?'（'+[...new Set(sel.filter(x=>x.p.role==='lec').map(x=>x.p.name))].join('、')+'）':''}尚未评价</div>`:''}</div>`).join('')}</div>`:'';
-  const opsBox=ops.length?`<div class="banner warn"><b>还需完成</b><ul>${ops.map(t=>`<li>${t}</li>`).join('')}</ul></div>`:'';
-  const softBox=(soft.length||quota.length)?`<div class="remind" style="margin:0 0 10px"><b>以下事项仅提醒，不影响发起</b><ul>${quota.map(t=>`<li>${t}</li>`).join('')}${soft.slice(0,6).map(o=>`<li>${o.x.p.name}：${o.iss.map(t=>t.m).join('；')}</li>`).join('')}${soft.length>6?`<li>……另有 ${soft.length-6} 人</li>`:''}</ul></div>`:'';
+  const {rows,sel,issues,blockedRows,evalu,needsReason,blocked}=applyChecks();
+  const total=sel.reduce((n,x)=>n+(rowAmt(x.c,x.p.id)||0),0),keep=rows.length-sel.length;
+  const evalBox=evalu.length?`<div class="banner bad"><b>所选执行单发起前须完成相关讲师评价</b><ul>${evalu.map(x=>`<li>执行单 ${x.i+1} · ${x.c.course}：${unevaluated(x.c).map(p=>p.name).join('、')} <a onclick="openEval(${x.c.id})">去评价</a></li>`).join('')}</ul></div>`:'';
   const tr=rows.map(x=>{
-    const dis=false,on=APPLY.sel.has(x.k),iss=on?rowIssues(x.c,x.p):[],amt=rowAmt(x.c,x.p.id),hi=iss.filter(t=>t.hard),si=iss.filter(t=>!t.hard);
-    const st=(on?(hi.length?`<span class="bad" title="${hi.map(t=>t.m).join('；')}">✗ ${hi.map(t=>t.s).join('、')}</span>`:(si.length?`<span style="color:var(--orange)" title="${si.map(t=>t.m).join('；')}">✓ 提醒 ${si.length}</span>`:'<span style="color:var(--green)">✓</span>')):'<span class="hint">不发起，保存为账单</span>');
-    return `<tr class="${dis?'lk':''}"><td><input type="checkbox" ${on?'checked':''} ${dis?'disabled':''} onchange="aSel('${x.k}',this.checked)"></td>
-      <td><b>${x.p.name}</b> <span class="tag ${x.p.role==='lec'?'b':'g'}">${x.p.role==='lec'?'讲师':'助教'}</span><div class="hint">${x.c.course||'—'}</div></td>
-      <td>${rowDatesText(x.c,x.p)}</td><td>${x.r.cat||'<span class="hint">未选</span>'}</td><td style="text-align:right">${x.r.price===''?'<span class="hint">未填</span>':(+x.r.price).toLocaleString()}</td><td style="text-align:right">${rowQty(x.c,x.p.id)}</td><td>${x.r.unit}</td>
-      <td style="text-align:right">${rowOther(x.c,x.p.id)>0?'¥'+rowOther(x.c,x.p.id).toLocaleString()+'<div class="hint">'+(x.r.otherNote||'<span class="bad">未说明</span>')+'</div>':'<span class="hint">—</span>'}</td>
-      <td style="text-align:right"><b>${amt===null?'<span class="hint">—</span>':'¥'+amt.toLocaleString()}</b></td><td>${x.r.pc||(needContract(x.c,x.p)?'<span class="bad">为空</span>':'<span class="hint">无需填写</span>')}</td><td>${st}</td></tr>`}).join('');
+    const on=APPLY.sel.has(x.k),iss=issues.get(x.k),amt=rowAmt(x.c,x.p.id);
+    const st=(on?iss.length?'处理后方可发起':'已选发起':'不发起，保存为待申请');
+    return `<tr><td><input type="checkbox" ${on?'checked':''} aria-label="发起 ${x.p.name} 的课酬审批" onchange="aSel('${x.k}',this.checked)"></td>
+      <td>${personHtml(x.p)}<div class="hint">执行单 ${x.i+1} · ${x.c.course}</div></td><td>${payee(x.p)}</td>
+      <td>${rowDatesText(x.c,x.p)}</td><td>${x.r.cat||'未选'}</td><td>${x.r.price===''?'未填':'¥'+(+x.r.price).toLocaleString()}</td><td>${rowQty(x.c,x.p.id)} ${x.r.unit}</td>
+      <td><b>${amt===null?'—':'¥'+amt.toLocaleString()}</b>${otherHtml(x)}</td>
+      <td>${st}${iss.map(t=>`<div class="${on?'bad':'hint'}">${t.m}${t.k==='phone'||t.k==='realName'?` <a style="color:var(--blue);cursor:pointer" onclick="goFix('${x.p.personId}')">去讲师系统补充</a>`:''}</div>`).join('')}</td></tr>`}).join('');
   const allOn=rows.length>0&&rows.every(x=>APPLY.sel.has(x.k));
-  $('modal').className='modal xw';
-  $('modal').innerHTML=`<h4>发起付款申请</h4>
-   <div class="sumcard"><span>本次发起 <b>${sel.length}</b> 人 · 合计 <b>¥${total.toLocaleString()}</b></span></div>
-   ${hardBox}${opsBox}
+  showModal(`<h4>同时发起课酬审批</h4>
+   <div class="sumcard"><span>已勾选 <b>${sel.length}</b> 条 · 合计 <b>¥${total.toLocaleString()}</b></span></div>
+   ${evalBox}
+   ${blockedRows.length||evalu.length||rows.some(x=>issues.get(x.k).length)?`<div class="banner bad">存在卡点（真实姓名 / 手机号 / 讲师评价）：请到对应页面处理，<b>处理完回到此处点「刷新状态」</b>；也可取消勾选，留待后续发起。<a style="margin-left:12px" onclick="refreshApply()">刷新状态</a></div>`:''}
    <div class="chpick">
-     <label class="${APPLY.ch==='常规'?'on':''}"><input type="radio" name="apch" ${APPLY.ch==='常规'?'checked':''} onchange="aCh('常规')"><div><b>常规结算</b><span>审批通过后，到期才可提现</span></div></label>
-     <label class="urg ${APPLY.ch==='紧急'?'on':''}"><input type="radio" name="apch" ${APPLY.ch==='紧急'?'checked':''} onchange="aCh('紧急')"><div><b>紧急结算</b><span>审批通过后，可直接提现（须填写紧急结算原因）</span></div></label>
+     <label class="${APPLY.ch==='常规'?'on':''}"><input type="radio" name="apch" ${APPLY.ch==='常规'?'checked':''} onchange="aCh('常规')"><div><b>常规结算</b><span>账期到后，由收款方在每月 1–10 日主动提现，预计当月月底前付款</span></div></label>
+     <label class="urg ${APPLY.ch==='紧急'?'on':''}"><input type="radio" name="apch" ${APPLY.ch==='紧急'?'checked':''} onchange="aCh('紧急')"><div><b>紧急结算</b><span>免账期、免窗口，收款方仍需主动提现。优先处理，具体以实际付款为准</span></div></label>
    </div>
-   ${APPLY.ch==='紧急'?`<div class="f" style="margin:-4px 0 10px"><input type="text" maxlength="100" placeholder="请填写紧急结算原因（必填）" value="${APPLY.reason.replace(/"/g,'&quot;')}" onchange="aReason(this.value)" style="width:100%"></div>`:''}
-   <div class="lead" style="margin:0 0 10px">每位师资将各生成一张结算单，单独走审批（项目主管 → 财务，两位财务均需通过），可单独通过、单独驳回；只包含本次提交的执行单。</div>
-   <table class="atb"><thead><tr><th style="width:30px"><input type="checkbox" ${allOn?'checked':''} onchange="aAll(this.checked)" title="全选"></th><th>人员</th><th>授课/服务日期</th><th>费用类别</th><th style="text-align:right">单价</th><th style="text-align:right">数量</th><th>单位</th><th style="text-align:right">其他费用</th><th style="text-align:right">总金额</th><th>付款合同号</th><th>状态</th></tr></thead><tbody>${tr||'<tr><td colspan="11" style="text-align:center;color:#9ca3af">暂无可发起的人员</td></tr>'}</tbody></table>
-   ${softBox?`<div style="margin-top:10px">${softBox}</div>`:''}
+   ${APPLY.ch==='紧急'?`<div class="f" style="margin:-4px 0 10px"><label for="urgentReason">紧急原因（必填）</label><input id="urgentReason" type="text" maxlength="100" value="${esc(APPLY.reason)}" oninput="aReason(this.value)"><div class="err" id="reasonTip">${needsReason?'紧急结算须填写原因':''}</div></div>`:''}
+   <div class="lead">每位选中的师资分别生成结算单，各自审批（项目主管 → 财务，两位财务均需通过）。资料齐全即可发起，须真实姓名、手机号齐备且已完成讲师评价；账号在确认发起、校验通过时生成，审批通过时才发送登录邀请短信（驳回不发）。账户未开通不阻塞审批。讲师、助教及机构均须签年度协议（机构由对接人签），未签可入账，只在实际收款方提现前拦截。</div>
+   <div style="overflow-x:auto"><table class="atb"><thead><tr><th><input type="checkbox" ${allOn?'checked':''} onchange="aAll(this.checked)" title="全选"></th><th>实际授课 / 服务人</th><th>本笔收款主体</th><th>实际日期</th><th>费用类别</th><th>单价</th><th>数量 / 单位</th><th>总金额（含补助）</th><th>状态</th></tr></thead><tbody>${tr||'<tr><td colspan="9">暂无可发起的人员</td></tr>'}</tbody></table></div>
    <div style="margin-top:10px">${riskHtml(risksOf(sel),true)}</div>
-   ${keep>0?`<div class="hint" style="margin-top:8px">未勾选的 ${keep} 人不会发起，保存后进入课酬账单（待提交）。</div>`:''}
-   <div class="ops" style="margin-top:16px"><button class="btn" onclick="closeModal()">取消</button><button class="btn pri" ${nbad?'disabled':''} onclick="confirmApply()">确认发起</button></div>`;
-  $('mask').classList.add('on');
-}
-function backFix(){
-  const {hard}=applyChecks();closeModal();renderAll();
-  const f=hard.flatMap(h=>h.list||[])[0];if(f){const el=$('card_'+f.x.c.id);if(el)el.scrollIntoView({behavior:'smooth',block:'start'})}
+   ${keep?`<div class="hint">未勾选的 ${keep} 条将保存为待申请账单，保留已填信息。</div>`:''}
+   <div class="ops"><button class="btn" onclick="closeModal()">返回执行单</button><button class="btn" onclick="openSaveConfirm()">只提交执行单</button><button id="confirmApply" class="btn pri" ${blocked?'disabled':''} onclick="confirmApply()">确认发起</button></div>`);
+  $('modal').className='modal xw';
 }
 function confirmApply(){
-  const {rows,sel,nbad}=applyChecks();if(nbad||!sel.length)return;
-  const no='FK-SQ'+TODAY.replace(/-/g,'').slice(2)+String(++SQ).padStart(3,'0');
-  const total=sel.reduce((n,x)=>n+(rowAmt(x.c,x.p.id)||0),0),rk=risksOf(sel);
-  rows.forEach(x=>{if(APPLY.sel.has(x.k)){x.r.status='审批中';x.r.apply=no}else if(!x.r.status)x.r.status='待提交'});
-  const rest=rows.filter(x=>!APPLY.sel.has(x.k));
-  $('modal').className='modal';
-  showModal(`<h4>结算申请已发起</h4><ul>
-   <li>提交批号：<b>${no}</b>（每位师资一张结算单，单独审批；${APPLY.ch}结算${APPLY.ch==='紧急'?'，紧急结算原因：'+APPLY.reason:''}）</li>
-   <li>生成结算单 <b>${sel.length}</b> 张（对应课酬账单 ${sel.length} 张），合计 <b>¥${total.toLocaleString()}</b>，状态：<b>审批中</b></li>
-   <li>审批链：项目主管 → 财务（两位财务均需通过；每张结算单单独通过 / 驳回，在合同系统完成，钉钉为审批入口）</li>
-   ${rk.length?`<li>已识别 <b>${rk.length}</b> 项风险提醒，将在审批抽屉的「风险提示」中展示给审批人${APPLY.riskNote?'，并附你的说明':''}</li>`:''}
-   ${rest.length?`<li>其余 <b>${rest.length}</b> 人已保存为课酬账单（待提交），可到课酬账单页“待申请”标签补齐后批量发起结算申请</li>`:''}</ul>
-   ${remindHtml(rest)}
-   <div class="ops"><button class="btn" onclick="closeModal();renderAll()">${S.mode==='edit'?'继续编辑':'继续添加'}</button><button class="btn pri" onclick="closeModal();renderAll();toast('演示：到课酬账单页“审批中”标签查看 ${no}')">查看审批进度</button></div>`);
+  const {rows,sel,blocked}=applyChecks();if(blocked||!validate())return;
+  const no='JS'+TODAY.replace(/-/g,'').slice(2)+String(++SQ).padStart(3,'0');
+  const total=sel.reduce((n,x)=>n+(rowAmt(x.c,x.p.id)||0),0);
+  const keys=new Set(sel.map(x=>x.k));
+  commitBills(rows,keys,no);renderAll();
+  const rest=rows.filter(x=>!keys.has(x.k));
+  showModal(`<h4>执行单已提交，课酬审批已发起</h4><ul>
+   <li>提交批号：<b>${no}</b>（${APPLY.ch}结算${APPLY.ch==='紧急'?'，原因：'+esc(APPLY.reason.trim()):''}）</li>
+   <li>分别生成 <b>${sel.length}</b> 张结算单，合计 <b>¥${total.toLocaleString()}</b>，逐人独立审批。</li>
+   ${rest.length?`<li>未发起的 <b>${rest.length}</b> 条保留为待申请，已填信息不丢失。</li>`:''}</ul>
+   <div class="ops"><button class="btn" onclick="closeModal()">返回执行单</button><button class="btn pri" onclick="openBills('${no}')">查看审批进度（演示）</button></div>`);
+}
+
+function openBills(batch=''){
+  const list=[...S.bills.values()].filter(b=>!batch||b.apply?.batch===batch);
+  showModal(`<h4>${batch?'审批进度':'课酬账单'}（本页演示）</h4><div class="lead">审批通过即入账，实际收款方主动提现。讲师、助教和机构都须签年度协议，机构由对接人签；未签仅阻止提现，不阻止入账。</div>
+   <table class="atb"><thead><tr><th>账单 / 结算单</th><th>实际授课 / 服务人</th><th>本笔收款主体</th><th>执行单 / 课程</th><th>金额</th><th>进度</th></tr></thead><tbody>
+   ${list.map(b=>`<tr><td>${b.no}${b.apply?`<div>${b.apply.no} · ${b.apply.ch}</div>`:''}</td><td>${personHtml(b.p)}</td><td>${payee(b.p)}</td><td>执行单 ${b.cardNo} · ${b.course}<div class="hint">${b.customer}</div></td><td>${b.amount===null?'未填':'¥'+b.amount.toLocaleString()}</td><td>${b.credited?`已通过 · 已入账<div class="hint">${statusText(b)}${b.due?' · 账期到期 '+b.due:''}</div>`:statusText(b)}${b.credited&&b.p.agreed===false?'<div class="hint">提现前须签年度协议</div>':''}${b.invite?`<div class="hint">审批通过，已向${b.p.org?'机构对接人':'实际收款人'}发送登录邀请短信（模拟）</div>`:''}${b.apply&&b.status==='审批中'?`<div><button class="btn sm" onclick="simulateApproval('${b.no}','${batch}')">模拟本单审批通过</button></div>`:''}</td></tr>`).join('')||'<tr><td colspan="6">暂无账单</td></tr>'}</tbody></table>
+   <div class="ops">${batch?'<button class="btn" onclick="openBills()">查看全部课酬账单</button>':''}<button class="btn pri" onclick="closeModal()">返回执行单</button></div>`);
+  $('modal').className='modal xw';
+}
+function simulateApproval(no,batch){
+  const b=[...S.bills.values()].find(x=>x.no===no);
+  if(!b?.apply||b.status!=='审批中')return;
+  b.credited=true;
+  if(b.apply.ch==='紧急')b.status='可提现（不受窗口限制）';
+  else{
+    const last=[...b.dates].sort().at(-1),days=b.p.termDays??(b.p.org?null:b.p.role==='ast'?30:60);
+    const due=last&&days!=null?new Date(Date.parse(last+'T00:00:00Z')+days*864e5).toISOString().slice(0,10):'';
+    b.due=due>=TODAY?due:'';
+    b.status=!b.due?'待财务核定账期':b.due>TODAY?'账期中':Number(TODAY.slice(8,10))<=10?'可提现':'已到期，待常规提现窗口';
+  }
+  const id=payeeId(b.p);
+  if(b.p.account===false&&!S.invited.has(id)){S.invited.add(id);b.invite=true}
+  renderAll();openBills(batch);
 }
 
 /* ================= 演示状态 ================= */
 function setWho(v){S.user=v;$('curUser').textContent=USERS[v].name+' ('+USERS[v].id+')';renderAll()}
 function setDemo(v){
-  PAYC_ON=v!=='nopay';if(v==='nopay')v='ready';
-  $('demo').value=PAYC_ON?v:'nopay';
-  S.mode=v==='edit'?'edit':'new';S.errPm=false;S.nid=1;warnsOpen=false;S.evalDone=false;
+  $('demo').value=v;closeModal();
+  S.mode=v==='edit'?'edit':'new';S.errPm=false;S.nid=1;S.bills.clear();S.invited.clear();SQ=0;BQ=0;
   $('pageTitle').textContent=v==='edit'?'编辑执行单':'添加执行单';
-  S.hasSched=v!=='nosched';
+  S.hasSched=v!=='nosched'&&v!=='nonstaff';
   S.pm=S.hasSched?SCHEDS[0].pm:'';
   S.cards=[];
-  const fill=(c,pid,cat,price,pc)=>{const r=c.rows[pid];r.cat=cat;r.price=String(price);if(pc)r.pc=pc};
+  const fill=(c,pid,cat,price)=>{const r=c.rows[pid];r.cat=cat;r.price=String(price)};
   if(v==='nosched'){S.cards=[newCard()]}
+  else if(v==='nonstaff'){
+    const c=newCard();c.type='nonstaff';c.course=COURSES[0].n;c.from='2026-11-09';c.to='2026-11-09';c.owner='华东一部';
+    S.pm=PMS[0];S.cards=[c];
+  }
   else if(v==='ready'){
-    const c=cardFromSched(SCHEDS[1]);c.from='2026-11-09';c.to='2026-11-09';c.owner='华东一部';
-    fill(c,'L002','授课费',6000,'FK-2026-0381');fill(c,'A001','线下助教费',400);
-    c.rows.L002.other='500';c.rows.L002.otherNote='往返交通费（实报实销）';
+    const c=cardFromSched(SCHEDS[1]);c.owner='华东一部';
+    addPerson(c,'lec','L005-ORG','pick');
+    fill(c,'L002','授课费',6000);fill(c,'A001','线下助教费',400);fill(c,'L005-ORG','咨询费',3500);
+    c.rows.L002.dates=[{s:'2026-11-23',e:''},{s:'2026-11-25',e:''}];
+    c.rows.L002.other='500';c.rows.L002.otherNote='异地授课往返交通补助';
+    c.rows['L005-ORG'].unit='批';
     S.cards=[c];
   }else if(v==='risk'){
-    const c=cardFromSched(SCHEDS[1]);c.from='2026-11-09';c.to='2026-11-10';c.owner='华东一部';
-    c.trainDates=['2026-11-23','2026-11-24','2026-11-25','2026-12-28'];c.daysManual='5';
-    fill(c,'L002','授课费',6000,'FK-2026-0381');fill(c,'A001','线下助教费',400);
-    S.cards=[c];S.evalDone=true;
+    const c=cardFromSched(SCHEDS[1]);c.owner='华东一部';
+    c.trainDates.push('2026-12-28');c.to=c.trainDates.at(-1);c.daysManual='5';
+    fill(c,'L002','授课费',6000);fill(c,'A001','线下助教费',400);
+    c.rows.L002.dates=[{s:'2026-11-23',e:''},{s:'2026-11-25',e:''}];c.rows.L002.qty='4';
+    S.cards=[c];c.evaluated.add('L002');
   }else if(v==='edit'){
-    const c=cardFromSched(SCHEDS[0]);c.from='2026-11-09';c.to='2026-11-12';c.owner='华东一部';
+    const c=cardFromSched(SCHEDS[0]);c.owner='华东一部';
     addPerson(c,'ast','A001','pick');
-    fill(c,'L001','授课费',1000);c.rows.L001.status='待提交';
-    fill(c,'L002','授课费',2000,'FK-2026-0381');c.rows.L002.status='审批中';c.rows.L002.qty=String(personDays(c,'L002'));
-    fill(c,'A002','线下助教费',500);c.rows.A002.status='账期中';c.rows.A002.qty=String(personDays(c,'A002'));
-    fill(c,'A001','线下助教费',400);c.rows.A001.status='待提交';
+    fill(c,'L001','授课费',1000);fill(c,'L002','授课费',2000);fill(c,'A002','线下助教费',500);fill(c,'A001','线下助教费',400);
     S.cards=[c];
+    const statuses={L001:'待提交',L002:'审批中',A002:'账期中',A001:'待提交'};
+    allRows().forEach(x=>S.bills.set(x.k,billRecord(x,statuses[x.p.id])));
   }else{
     /* 合同下有几个未用过的排期，就自动生成几张执行单 */
     freeScheds().forEach(s=>S.cards.push(cardFromSched(s)));
